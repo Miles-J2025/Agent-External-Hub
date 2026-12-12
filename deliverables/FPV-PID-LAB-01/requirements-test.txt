@@ -1,0 +1,6 @@
+# Optional, isolated Windows browser tests and deterministic video capture only.
+playwright==1.56.0
+pyee==13.0.1
+greenlet==3.5.6
+typing_extensions==4.16.0
+imageio-ffmpeg==0.6.0

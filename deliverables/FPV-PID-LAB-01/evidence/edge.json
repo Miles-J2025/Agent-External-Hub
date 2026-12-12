@@ -1,0 +1,117 @@
+{
+  "application_sha256": "7369d774b015682542be2648d2c1884ca61cff535b5bfc88f2c2395e5cb7223c",
+  "channel": "msedge",
+  "mode": "isolated headless, simulated input",
+  "checks": [
+    {
+      "name": "offline cold start",
+      "result": {
+        "secure": true,
+        "hid": true,
+        "gamepad": true,
+        "wasm": true,
+        "viewport": [
+          1232,
+          753,
+          "webgl2"
+        ]
+      }
+    },
+    {
+      "name": "undo, apply is volatile, explicit save persists, factory restore",
+      "result": true
+    },
+    {
+      "name": "camera tilt and field of view round-trip",
+      "result": true
+    },
+    {
+      "name": "immersive camera fills the physical test viewport",
+      "result": true
+    },
+    {
+      "name": "single-variable live A/B and independent readout",
+      "result": "俯仰 D 46 → 0。回中反向峰值 14.5 → 83.1°/s，超调 0.0 → 53.7%。"
+    },
+    {
+      "name": "trace scrub, eight chart modes, invalid input rejected, CSV byte-identical after JSON import",
+      "result": {
+        "rows": 8800,
+        "B_csv_sha256": "761fa68e4f53f2fccc60fc789491ea57bf3a7dc01461d9d237aa2c5869d0cb2d"
+      }
+    },
+    {
+      "name": "reject two-field comparison, edit P and fly computed B",
+      "result": true
+    },
+    {
+      "name": "keyboard real-time flight, event dispatch to draw submission (excludes scan-out and USB)",
+      "result": {
+        "Frames": "281 / 60.2 FPS",
+        "FrameTime": "16.60 / 16.70 ms",
+        "Events": "23",
+        "Latency": "10.80 / 15.40 ms"
+      }
+    },
+    {
+      "name": "keyboard takeoff, pitch and exact final tick replay",
+      "result": {
+        "ticks": 18679,
+        "frames": 1168,
+        "max_z_m": 1.7289925
+      }
+    },
+    {
+      "name": "live gain event recorded and blocked from single-variable experiment",
+      "result": true
+    },
+    {
+      "name": "32 s FPV route, banked turn and finish",
+      "result": true
+    },
+    {
+      "name": "viewport layout from 390×844 to 1600×900",
+      "result": true
+    },
+    {
+      "name": "synthetic system calibration, polarity, ARM edge, timeout/disconnect, reconnect interlock",
+      "result": true
+    },
+    {
+      "name": "synthetic hid calibration, polarity, ARM edge, timeout/disconnect, reconnect interlock",
+      "result": true
+    },
+    {
+      "name": "no outbound web requests or uncaught JS errors",
+      "result": true
+    }
+  ],
+  "png": {
+    "home": {
+      "width": 1600,
+      "height": 900,
+      "sha256": "56d7e2343eaa9f18a84379e4407c3c71fb1028687a79618b995ff3ec93593414"
+    },
+    "rebound": {
+      "width": 1600,
+      "height": 900,
+      "sha256": "22c8097d7dbe961569c83bae8a303e3e628d9d37132d13367eed168d32a3e25a"
+    },
+    "flight": {
+      "width": 1600,
+      "height": 900,
+      "sha256": "0c7d15ba5c5b6c5a9ba10547c624a2d9e595aa32d7774a03be900f547a5020e6"
+    },
+    "small": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "59368b16d44cb731374bef3b42ec1ba57162c4f5bd771d848b0dbb359fe0d000"
+    },
+    "calibration-synthetic": {
+      "width": 1440,
+      "height": 900,
+      "sha256": "8f176eaf819f2c0dcf35b98f15653374a9543ba0f428c71c90f84832605bb59f"
+    }
+  },
+  "version": "159.0.4402.55"
+}

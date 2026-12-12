@@ -56,7 +56,7 @@
   const model = Object.freeze({
     name:'Kestrel 5 · 6S', id:'k5-1', mass:0.68, wheelbase:0.222,
     inertia:Object.freeze([0.00225,0.0027,0.00435]), rotorJ:0.0000014,
-    maxRpm:26500, thrustN:13.229, yawArm:0.0135, motorUp:0.015, motorDown:0.019,
+    maxRpm:26500, thrustN:13.239, yawArm:0.0135, motorUp:0.015, motorDown:0.019,
     loadCurve:0.62, cells:6, volts:24.6, resistance:0.032, currentFull:31,
     drag:Object.freeze([0.017,0.019,0.046]), linearDrag:0.055,
     damping:Object.freeze([0.0026,0.003,0.004]), angularDrag:0.00016,
@@ -91,6 +91,7 @@
       this.raw.set(flatten(config));
       if(this.config) this.e.lab_apply(); else this.e.lab_init(this.standby);
       this.e.lab_read();
+      if(this.e.lab_motors()!==4) throw Error('QUADX 混控初始化失败');
       if(flatten(config).some((v,i)=>this.raw[i]!==v)) throw Error('控制器参数回读不一致');
       this.config=config;
     }

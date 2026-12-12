@@ -1,13 +1,13 @@
 PASS 1 WASM 4 kHz • 31 parameter readbacks & constraints
 PASS 2 free fall, zero external moment and idle
 PASS 3 QUADX motor arm, rotation sign, and finite spool-up
-PASS 4 10 s hover without altitude feedback {"throttle":0.2665,"drift_m":[0.11876,0.00263,-0.03219]}
+PASS 4 10 s hover without altitude feedback {"throttle":0.2665,"drift_m":[0.11885,-0.00012,-0.00941]}
 PASS 5 three independent axes and hot P/I/D/FF routing
-PASS 6 fixed seed / cold reset / frame scheduler 24, 30, 60, 90, 144 Hz f27377d59ea2bfcca20edf614533693c25d9463680c3b67cd266e1f95de480d3
+PASS 6 fixed seed / cold reset / frame scheduler 24, 30, 60, 90, 144 Hz 8b1272054b4c278b007aeb8e5d180e217c9a0625266392d1ca662bc6669584df
 PASS 7 script validation and strict one-key A/B
-PASS 8 saturation, noise, maximum settings and recovery {"saturated":1279,"frames":9600,"stop":"end"}
-PASS 9 camera direction from quaternion, no smoothing, analytic 90° and time series {"samples":3000,"forwardError":4.767351180490209e-9,"integral_deg":358.96289}
-PASS 10 12 physical gates • open-loop four-channel tape {"seconds":32,"gates":12,"sha256":"b81935e52d4e0c231cbcd2dd8db70a6774c2f1fe7c9907a49d7765c8ec3bd848"}
+PASS 8 saturation, noise, maximum settings and recovery {"saturated":6672,"frames":9600,"stop":"end"}
+PASS 9 camera direction from quaternion, no smoothing, analytic 90° and time series {"samples":3000,"forwardError":4.741641634886662e-9,"integral_deg":359.50866}
+PASS 10 12 physical gates • open-loop four-channel tape {"seconds":32,"gates":12,"sha256":"990f5ed533ca219a774051f6558a35ee059709133d901cf81d96766e3b5f6611"}
 PASS 11 EdgeTX Classic synthetic 19/20 byte reports, buttons, deadband, polarity, endpoints
 PASS 12 Gamepad disconnect, stale HID, high-throttle ARM inhibit and reconnect
 PASS 13 synthetic line FFT at 187.5 Hz, threshold suppresses tiny motion

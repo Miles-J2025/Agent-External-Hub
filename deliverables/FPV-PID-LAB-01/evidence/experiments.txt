@@ -1,0 +1,15 @@
+PASS step roll 14 trials ac4b6a37724ca85d
+PASS load roll 4 trials 7c80e570e1d383b0
+PASS sweep roll 5 trials b51f982f5be0db7f
+PASS step pitch 14 trials 84fc79c42518e52d
+PASS load pitch 4 trials 1df443a501af73cd
+PASS sweep pitch 5 trials 7643aebec2230adc
+PASS step yaw 12 trials 67049ad9444b64a5
+PASS load yaw 4 trials 2c407da5cf3853cc
+PASS sweep yaw 5 trials 560838a5dab0c43b
+PASS punch roll 5 trials a1544ab9b7b0636a
+PASS step pitch 5 trials 84fc79c42518e52d
+PASS step pitch 4 trials 5b495ece1a26ab42
+PASS step pitch 5 trials 84fc79c42518e52d
+PASS course pitch 3 trials 5d1aa1885cae57e8
+PASS total 89 trajectories

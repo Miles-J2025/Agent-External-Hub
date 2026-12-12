@@ -60,6 +60,11 @@
         throw Error('无效的摇杆或扰动帧');
       result.frames.push(f.slice());
     }
+    if(o.ticks!==undefined) {
+      if(!Number.isInteger(o.ticks) || o.ticks<=(result.frames.length-1)*DIV ||
+        o.ticks>result.frames.length*DIV || o.name!=='live') throw Error('无效的录制时长');
+      result.ticks=o.ticks;
+    }
     let prev=-1, cfg=result.profile;
     for(const event of o.changes) {
       const profile=L.validate(event.profile);
@@ -94,11 +99,12 @@
       this.trace=new L.Trace(['live','course','hover'].includes(record.name)?1000:HZ);
       this.craft=new L.Craft(record.profile,record.initial,this.trace);
       this.event=0;
+      this.endTick=record.ticks??record.frames.length*DIV;
     }
-    get done(){return !!this.craft.stop || this.craft.tick>=this.record.frames.length*DIV;}
+    get done(){return !!this.craft.stop || this.craft.tick>=this.endTick;}
     runTo(target) {
       const c=this.craft,r=this.record;
-      const end=Math.min(Math.floor(target),r.frames.length*DIV);
+      const end=Math.min(Math.floor(target),this.endTick);
       while(!c.stop && c.tick<end) {
         const i=Math.floor(c.tick/DIV);
         if(c.tick%DIV===0 && this.event<r.changes.length && r.changes[this.event].at===i) {

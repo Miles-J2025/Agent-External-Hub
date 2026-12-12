@@ -3,8 +3,8 @@
   'use strict';
   const L=globalThis.Lab;
   // The transform never estimates frequency from the video frame cadence.
-  function spectrum(trace,col,end=trace.length) {
-    const max=Math.min(4096,end-trace.first);
+  function spectrum(trace,col,end=trace.length,earliest=trace.first) {
+    const max=Math.min(4096,end-Math.max(earliest,trace.first));
     if(max<256) return null;
     const n=2**Math.floor(Math.log2(max));
     const re=new Float64Array(n), im=new Float64Array(n);
@@ -104,7 +104,7 @@
     // A peak is only reported for neutral-tail tests, and only from
     // body truth. A gyro line by itself need not be a rigid-body motion.
     if(['step','load','hover'].includes(name) && !result.stop && full && n>=at(2)) {
-      const spec=spectrum(t,body);
+      const spec=spectrum(t,body,n,at(name==='load'?1.9:name==='step'?1.1:0));
       result.hz=spec?.hz??null;
     }
     return result;

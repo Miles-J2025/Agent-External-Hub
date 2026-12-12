@@ -177,6 +177,9 @@ API(lab_init) void lab_init(float standby) {
     mixerInit(MIXER_QUADX);
     mixerInitProfile();
     mixerResetDisarmedMotors();
+    // pidInit runs with zero registered motors on a fresh instance.
+    // Allocate and schedule all motor-specific notches after QUADX exists.
+    rpmFilterInit(rpmFilterConfig(), DT_US);
     ENABLE_ARMING_FLAG(ARMED);
     pidStabilisationState(PID_STABILISATION_ON);
     updateActivatedModes();
@@ -195,6 +198,7 @@ API(lab_init) void lab_init(float standby) {
     pidResetIterm();
     lab_read();
 }
+API(lab_motors) int lab_motors(void) { return getMotorCount(); }
 
 // Gains and rates take effect on the next update. Filter topology changes
 // are replayed by the host from initial state instead of a mid-air reset.
