@@ -1,0 +1,75 @@
+{
+  "revision": "G01-R1",
+  "unit": "mm",
+  "motor": {
+    "reference": "M1",
+    "diameter": 46,
+    "length": 25,
+    "shaft_od": 7,
+    "shaft_id": 5,
+    "mass_g": 104.7,
+    "wire_g": 5,
+    "rotor_fraction": 0.43,
+    "rotor_pcd": 22,
+    "stator_pcd": 22,
+    "rotor_phase_deg": 0,
+    "stator_phase_deg": 0,
+    "screw_clearance": 3.5,
+    "engagement": 3,
+    "pole_pairs": 11
+  },
+  "phone": {
+    "reference": "P1",
+    "length": 164.05,
+    "width": 75.28,
+    "thickness": 8.91,
+    "mass_g": 225,
+    "case_side": 1.5,
+    "case_front": 0.6,
+    "case_back": 1.5,
+    "case_mass_g": 23,
+    "lens_from_top": 35.5,
+    "lens_diameter": 62,
+    "lens_height": 6.5,
+    "lens_z": 0,
+    "buttons_from_top": [
+      34,
+      78
+    ],
+    "buttons_height": 1.5,
+    "usb_width": 18,
+    "usb_height": 7,
+    "com_x": -4,
+    "com_y": 0.5,
+    "com_z": 0
+  },
+  "encoder": {
+    "reference": "E2",
+    "pcb_width": 22,
+    "pcb_height": 28,
+    "pcb_thickness": 1.6,
+    "pitch_u": 18,
+    "pitch_v": 11,
+    "chip_height": 1.2,
+    "magnet_d": 6,
+    "magnet_h": 2.5,
+    "air_gap": 1.5
+  },
+  "print": {
+    "hole_series": [
+      3.2,
+      3.4,
+      3.6,
+      3.8
+    ],
+    "insert_series": [
+      3.9,
+      4,
+      4.1,
+      4.2
+    ],
+    "insert_bore": 4,
+    "mat_density_g_cm3": 1.27,
+    "infill": 0.4
+  }
+}
