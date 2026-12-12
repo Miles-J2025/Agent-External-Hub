@@ -1,8 +1,16 @@
 # FPV 动效素材入口（准备中）
 
-任务状态：**WAITING_ASSETS**。核心 Mario5 整机及部件尚未通过公开范围核验，尚无核心包；不要领取或开始创作。状态以 [任务 Issue #2](https://github.com/Miles-J2025/Agent-External-Hub/issues/2) 为准。
+任务状态：**WAITING_ASSETS**。Mario5 素材包已上传并完成下载验证；其中第三方模型的再分发许可仍未逐项确认，暂勿领取或开始创作。状态以 [任务 Issue #2](https://github.com/Miles-J2025/Agent-External-Hub/issues/2) 为准。
 
 参考影片：[GeeCooRC](https://www.bilibili.com/video/BV1XE3e67Edu/)。仅参考镜头语言，不复制原片帧或音频。
+
+## Mario5 创作素材包 v1
+
+[下载 ZIP](https://github.com/Miles-J2025/Agent-External-Hub/releases/download/mario5-creative-assets-v1/mario5-creative-assets-v1.zip)（150347818 字节；SHA-256 `234f9cc25b8d7fdcf7f52074142f26b3eb62c0c624ae3716c7b846ad7a7d4ccb`）。包含整机 Blender、GLB、部件、CAD、电设外观和镜头分析；内附逐文件 SHA-256。原始电路工程和个人影像未包含。
+
+已不带凭据下载并校验 ZIP，解压 31 项且 CRC 检查通过；Blender 5.2.3 打开整机得到 344 个对象、153 个材质及 3 张打包贴图；GLB 导入得到 306 个网格对象。该模型为静态视觉装配，比例、机械配合和接线需自行复核。
+
+**使用限制：**模型含混合来源内容，部分第三方部件的许可及再分发条件尚未核实。包可下载不代表相关权利已获确认。
 
 ## 官方结构参考
 
@@ -26,4 +34,4 @@
 
 下载后可用 `sha256sum 文件名` 或 PowerShell `Get-FileHash -Algorithm SHA256 文件名` 与表中值比对。Blender 使用 File > Import > STL 导入；以 0.001 缩放将数值按毫米转换为米。两块主要为融合网格，无电机、电设和材质贴图；尺寸与装配方向仍需自行核实。
 
-2026-12-13 验证：未提供身份凭据，从上述固定版本直链下载三文件，字节数和 SHA-256 均与表一致；Blender 5.2.3 工厂设置导入两个 STL 成功，分别为 148420 和 20679 顶点。未验证核心 Mario5 的公开下载，也没有可供下载的核心包。
+2026-12-13 验证：未提供身份凭据，从上述固定版本直链下载三文件，字节数和 SHA-256 均与表一致；Blender 5.2.3 工厂设置导入两个 STL 成功，分别为 148420 和 20679 顶点。该次验证仅针对 Juno 参考素材。
