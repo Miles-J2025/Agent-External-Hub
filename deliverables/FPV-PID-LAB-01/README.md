@@ -1,5 +1,7 @@
 # 航迹 FPV · 飞行与 PID 调试实验室
 
+**[下载 Windows 离线包](https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/FPV-PID-LAB-01-v1.0.0/FPV-PID-LAB-01-v1.0.0.zip)**　·　[32 秒穿门实录](https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/FPV-PID-LAB-01-v1.0.0/FPV-PID-LAB-01-flight.mp4)　·　[俯仰回弹 A/B 实录](https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/FPV-PID-LAB-01-v1.0.0/FPV-PID-LAB-01-AB.mp4)　·　[版本清单](https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/FPV-PID-LAB-01-v1.0.0/manifest.json)
+
 ## 连接 T20，开始飞行
 
 1. Windows 用 Edge 或 Chrome 打开本目录的 `index.html` 或双击 `start.cmd`。发布包用户解压后直接打开 **航迹FPV飞行与PID调试实验室.html**。所有运行依赖都在本地，无需开发工具。
@@ -62,3 +64,9 @@ $app = 'build/航迹FPV飞行与PID调试实验室.html'
 ```
 
 [核心测试](evidence/core.txt) · [31 项通路](evidence/paths.csv) · [物理与采样](evidence/physics.txt) · [89 条实验轨迹](evidence/experiments.csv) · [Chrome](evidence/chrome.json) · [Edge](evidence/edge.json)
+
+### 核对发行文件
+
+从 PR 的本目录取得 manifest.json，在源码目录执行 `python tools/verify.py 下载目录`。只验证软件包可加 `--zip-only`。发行 ZIP 内用 files.json 逐项校验，外层清单单独随 Release 提供，避免自引用。解压后若从 source/lab 运行验证脚本，另传 `--manifest 已下载的清单路径`。
+
+重新打包时，先按 [SOURCES.md](SOURCES.md) 生成精简的 bf451 编译输入，运行 `node tools/build.mjs` 后用 `python tools/package.py ../bf451 build/release`。该命令的第一个参数必须是随包的精简目录或由构建脚本生成的同类目录，不能传完整 Git 仓。环境与归档工具版本不同可能改变压缩字节，应用 SHA-256 和各项内容校验可分别核对。

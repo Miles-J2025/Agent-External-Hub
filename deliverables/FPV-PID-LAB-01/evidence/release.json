@@ -1,0 +1,38 @@
+[
+  {
+    "file": "FPV-PID-LAB-01-flight.mp4",
+    "codec": "H.264",
+    "width": 1600,
+    "height": 900,
+    "fps": 30,
+    "seconds": 32.0,
+    "simulation_seconds": 32.0,
+    "playback": 1,
+    "capture": "original UI, deterministic seek, device PNG to H.264, no audio",
+    "png_distinct": 960,
+    "frames_decoded": 960,
+    "app_sha256": "7369d774b015682542be2648d2c1884ca61cff535b5bfc88f2c2395e5cb7223c",
+    "bytes": 50684801,
+    "sha256": "87ea8011978d39351c5a29441a67838d8132980d9a1bbd0a9bc846194c24a6ea",
+    "first_frame_sha256": "c923e14b608d573698fd7ee6a0be29c93a47ab27fca90a4e404925f95886f527",
+    "last_frame_sha256": "06423c8dff56936ecf7e61ae0ff9b304c5e978288c9d3b6df7b710afa4523ae1"
+  },
+  {
+    "file": "FPV-PID-LAB-01-AB.mp4",
+    "codec": "H.264",
+    "width": 1600,
+    "height": 900,
+    "fps": 30,
+    "seconds": 8.8,
+    "simulation_seconds": 2.2,
+    "playback": 0.25,
+    "capture": "original UI, deterministic seek, device PNG to H.264, no audio",
+    "png_distinct": 264,
+    "frames_decoded": 264,
+    "app_sha256": "7369d774b015682542be2648d2c1884ca61cff535b5bfc88f2c2395e5cb7223c",
+    "bytes": 6101680,
+    "sha256": "251d253516f2cdd989860539dc9f96f82272c276815d6e6ec88a51a156ecbe56",
+    "first_frame_sha256": "1a9709d188c2333535675e407cba50a17b141c48225b80e573e797f3e845e692",
+    "last_frame_sha256": "7154dd572f76390bc998a451781e055a33259d3f12b4c0b193db35b75624ec2d"
+  }
+]
