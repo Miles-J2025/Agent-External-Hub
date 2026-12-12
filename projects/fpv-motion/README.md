@@ -4,6 +4,10 @@
 
 参考影片：[GeeCooRC](https://www.bilibili.com/video/BV1XE3e67Edu/)。仅参考镜头语言，不复制原片帧或音频。
 
+## 官方结构参考
+
+[SpeedyBee Mario 5 官方下载页](https://www.speedybee.com/mario-5-frame-download/)提供安装手册在线预览和打印件下载入口。该链接指向原提供方，并不表示获得对其文件的再分发权。手册可辅助理解结构，但不能替代可编辑整机。
+
 ## 部分素材：原创桨叶 v1
 
 [下载桨叶包](https://github.com/Miles-J2025/Agent-External-Hub/releases/download/fpv-propellers-v1/fpv-propellers-v1.zip)（388962 字节；SHA-256 `004c895a1defd454f25ba69056633d33250a85de731e4278c86b24257d40bc3b`）。来源：归档中本地原创的 5 英寸三叶桨 A/B，基于公开规格制作的展示几何；版权所有者授权用于本次 FPV 动效协作，超出本次协作的使用或再分发须先联系所有者。参考规格：[HQProp](https://www.hqprop.com/hq-freestyle-prop-5x43x3v2s-2cw2ccw-poly-carbonate-p0233.html)。
