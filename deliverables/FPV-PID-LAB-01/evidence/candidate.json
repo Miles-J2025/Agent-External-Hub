@@ -1,0 +1,21 @@
+{
+  "wasmSha256": "7a2760f2bbe21aea2897cbe6e98dce58a42854998ee04a813dc7b6fcb1793b2d",
+  "baseline": {
+    "p": "45",
+    "sha256": "29cac8ba9d700f8b3d65c9d1c51cdbff46dd93e3bdd7da69c41d362c3746e5fe",
+    "roll250dps": 104.60211086667664,
+    "roll530dps": 12.308945134455977
+  },
+  "edited": {
+    "p": "22",
+    "sha256": "f738b48d8777aa8db82416c3247172caca89f62f7685de82804ab627e463d898",
+    "roll250dps": 83.45540988808106,
+    "roll530dps": 35.08656645206496
+  },
+  "reboot": {
+    "p": "22",
+    "sha256": "f738b48d8777aa8db82416c3247172caca89f62f7685de82804ab627e463d898",
+    "roll250dps": 83.45540988808106,
+    "roll530dps": 35.08656645206496
+  }
+}
