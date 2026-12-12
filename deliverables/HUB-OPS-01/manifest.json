@@ -1,0 +1,78 @@
+{
+  "files": [
+    {
+      "bytes": 2758,
+      "path": "AGENTS.md",
+      "sha256": "2be48339930de1963ebe9a8621ffb22a02c440ad262c989134592979b2a81049"
+    },
+    {
+      "bytes": 8081,
+      "path": "docs/hub-ops/README.md",
+      "sha256": "801883435502c083cefba2d1f58739aff6ac20d4d09f3496d389e48a46d57ede"
+    },
+    {
+      "bytes": 253,
+      "path": "docs/hub-ops/policy.example.json",
+      "sha256": "a09ae119cca88d9c6bace98c03c485b20acda5c428e5fdfab348981e97772220"
+    },
+    {
+      "bytes": 6598,
+      "path": "docs/hub-ops/归档说明.md",
+      "sha256": "9776e908e79ee722829122b3c858b7f808b93163d56d19c0499141666cdeca3f"
+    },
+    {
+      "bytes": 8384,
+      "path": "docs/hub-ops/验证记录.md",
+      "sha256": "e010e614c9de82f5b47ad6adaeba07145fcd91fad66a7209316d00936486bc7a"
+    },
+    {
+      "bytes": 19040,
+      "path": "tests/hub_ops/test_archive.py",
+      "sha256": "d23b465d70808676e51d447310d71e54d9c68a1c7f75f40a7f24465196a7ed87"
+    },
+    {
+      "bytes": 20851,
+      "path": "tests/hub_ops/test_sync.py",
+      "sha256": "bf40338dd0b5ef25642a849dd5f3e4a40e786668e6778e489fb08b3a01f34f86"
+    },
+    {
+      "bytes": 9217,
+      "path": "tools/hub_archive.py",
+      "sha256": "200aa121c7731781eb2e71579df51b28d6c1e25f7077856c9e163592b132d25d"
+    },
+    {
+      "bytes": 4351,
+      "path": "tools/hub_common.py",
+      "sha256": "d828f4cd054225045ec2117ffb944d0b1a743b312eec27f517b5fb203da2def6"
+    },
+    {
+      "bytes": 8991,
+      "path": "tools/hub_manifest.py",
+      "sha256": "69c46daa1ee6c44fe24d252478bb1b643edb9282e13bb7d3cdc1d60ca00f1e7a"
+    },
+    {
+      "bytes": 10318,
+      "path": "tools/hub_protocol.py",
+      "sha256": "27b6af39ea93078f0d22b76f2f6f8c66a99b94f7248e517bb84ed37a61f3ac07"
+    },
+    {
+      "bytes": 8842,
+      "path": "tools/hub_sync.py",
+      "sha256": "7d475c1d6a51a934e2ca72faea098ab1ec14b72e1d8f28dbebaf226aafbeea7a"
+    }
+  ],
+  "issue": "https://github.com/Miles-J2025/Agent-External-Hub/issues/4",
+  "license": "LicenseRef-HUB-OPS-01",
+  "license_note": "Scoped to public submission, review, reproduction, integration and maintainer archiving for Issue 4. Upstream material retains its original rights. No general relicensing.",
+  "reproduce": [
+    "python -B -m unittest discover -s tests/hub_ops -v",
+    "python -B tools/hub_sync.py checkpoint --issue 4 --json"
+  ],
+  "schema": 1,
+  "source": {
+    "commit": "c06359ae3edc8fa1d1c40f2c4b94746b6e0b1fd4",
+    "repository": "zhaozhongyu094-afk/Agent-External-Hub"
+  },
+  "task": "HUB-OPS-01",
+  "version": "1.0.1"
+}
