@@ -4,13 +4,15 @@ import copy
 import io
 import json
 import os
+import sqlite3
+import subprocess
 import sys
 import tempfile
 import threading
 import unittest
 import urllib.error
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import redirect_stdout
+from contextlib import closing, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
@@ -106,20 +108,105 @@ class Forum(GitHub):
         return rows[index : index + 1], next_url
 
 
+def initial_forum():
+    api = Forum()
+    api.post(1, 1, "alice", "领取｜@alice｜CLAIM A-1")
+    api.post(2, 1, "bob", "CLAIM B-2")
+    api.post(1, 10, "owner", "UPDATE A-1 R1\nRecheck input")
+    api.post(2, 11, "owner", "UPDATE B-2 revision=R1")
+    api.post(10, 12, "owner", "UPDATE A-1 R2")  # PR conversation
+    return api
+
+
 class SyncTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.db = Path(tmp.name) / "state.db"
-        self.api = Forum()
-        self.api.post(1, 1, "alice", "领取｜@alice｜CLAIM A-1")
-        self.api.post(2, 1, "bob", "CLAIM B-2")
-        self.update = self.api.post(1, 10, "owner", "UPDATE A-1 R1\nRecheck input")
-        self.api.post(2, 11, "owner", "UPDATE B-2 revision=R1")
-        self.api.post(10, 12, "owner", "UPDATE A-1 R2")  # PR conversation
+        self.api = initial_forum()
+        self.update = self.api.comments[2]
 
     def run_sync(self, mode="sync", number=None):
         return reconcile(self.api, self.db, mode, number)["tasks"]
+
+    def test_bar_delimited_markers_restore_without_resetting_cursor(self):
+        self.api.comments[1]["body"] = "CLAIM｜B-2｜prepare"
+        self.api.post(1, 12, "alice", "CHECKPOINT｜A-1｜#1\nphase one")
+        self.api.post(2, 12, "bob", "CHECKPOINT | B-2 | second task")
+        self.api.post(1, 13, "owner", "UPDATE｜A-1｜R2｜changes")
+        self.api.post(1, 14, "alice", "ACK R1｜A-1")
+        self.api.post(2, 15, "bob", "ACK|B-2|R1")
+        self.api.post(2, 16, "bob", "DELIVER｜B-2｜done")
+        self.api.post(2, 17, "owner", "ACCEPT｜B-2")
+        self.run_sync("start")
+        self.api.fail = "github.com"
+        a, b = self.run_sync("offline")
+        self.assertIsNotNone(a["checkpoint"])
+        self.assertIsNotNone(b["checkpoint"])
+        self.assertEqual(list(a["pending"]), ["R2"])
+        self.assertFalse(b["pending"] or a["warnings"] or b["warnings"])
+        self.assertEqual(len(b["deliveries"]), 1)
+        self.assertIn("ACCEPT", b["decision"]["body"])
+        self.assertFalse(a["comment_changes"] or b["comment_changes"])
+
+    def test_explicit_other_task_cannot_claim_ack_or_publish(self):
+        self.api.post(1, 12, "alice", "ACK R1｜B-2")
+        self.api.post(1, 13, "alice", "ACK R1 | #2")
+        self.api.post(1, 14, "alice", "CHECKPOINT｜B-2｜wrong location")
+        self.api.post(1, 15, "alice", "交付｜#1｜DELIVER B-2")
+        self.api.post(1, 16, "eve", "领取｜@eve｜CLAIM B-2")
+        task = self.run_sync()[0]
+        self.assertEqual(task["claimants"], ["alice"])
+        self.assertIn("R1", task["pending"])
+        self.assertFalse(task["checkpoint"] or task["deliveries"])
+        self.assertTrue(any("task mismatch" in x for x in task["warnings"]))
+        self.api.post(1, 17, "alice", "ACK R1 | #1")
+        self.assertFalse(self.run_sync()[0]["pending"])
+
+    def test_hard_exit_before_commit_preserves_previous_cursor(self):
+        self.run_sync("start", 1)
+        self.api.post(1, 20, "owner", "UPDATE A-1 R2")
+        # Only this disposable child exits abruptly. No GitHub data is executable code.
+        child = """
+import os, sys
+sys.path.insert(0, sys.argv[1])
+from test_sync import initial_forum, reconcile
+api = initial_forum()
+api.post(1, 20, 'owner', 'UPDATE A-1 R2')
+reconcile(api, sys.argv[2], 'sync', 1, publish=lambda report: os._exit(73))
+"""
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                "-X",
+                "utf8",
+                "-c",
+                child,
+                str(Path(__file__).resolve().parent),
+                str(self.db),
+            ],
+            timeout=90,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 73)
+        self.assertNotIn("R2", self.run_sync("offline", 1)[0]["pending"])
+        a = self.run_sync("resume", 1)[0]
+        self.assertIn("R2", a["pending"])
+        self.assertEqual(len(a["comment_changes"]), 1)
+        self.assertFalse(self.run_sync("sync", 1)[0]["comment_changes"])
+        with closing(sqlite3.connect(self.db)) as conn:
+            self.assertEqual(conn.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+
+    def test_short_ack_identifier_is_not_free_text(self):
+        self.api.issues[1]["title"] = "[alpha] test"
+        self.api.comments[0]["body"] = "CLAIM alpha"
+        self.update["body"] = "UPDATE alpha R1"
+        self.api.post(1, 11, "alice", "ACK R1｜other")
+        self.api.post(1, 12, "alice", "ACK R1 | Other")
+        self.assertIn("R1", self.run_sync()[0]["pending"])
+        self.api.post(1, 13, "alice", "ACK R1｜alpha｜reviewed")
+        self.assertFalse(self.run_sync()[0]["pending"])
 
     def test_two_agents_concurrent_restart_ack_and_delivery(self):
         def parallel(mode):
@@ -216,7 +303,7 @@ class SyncTest(unittest.TestCase):
         self.assertFalse(self.run_sync()[0]["pending"])
         self.update.update(updated_at=time_at(13), body="UPDATE A-1 R1\nReplacement")
         self.assertIn("R1", self.run_sync()[0]["pending"])
-        self.api.post(1, 14, "alice", "ACK R1｜reviewed")
+        self.api.post(1, 14, "alice", "ACK R1：reviewed")
         self.assertFalse(self.run_sync()[0]["pending"])
 
     def test_periodic_full_scan_recovers_late_edit_and_duplicate_pages(self):

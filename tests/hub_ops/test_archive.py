@@ -7,8 +7,10 @@ import os
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 import urllib.error
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
@@ -229,6 +231,36 @@ class ArchiveTest(unittest.TestCase):
         with self.assertRaisesRegex(HubError, "local git"):
             self.apply()
         self.assertEqual(before, self.git("show-ref"))
+
+    def test_two_concurrent_importers_publish_one_ref(self):
+        self.init_target()
+        self.check(quarantine=self.dest)
+        barrier = threading.Barrier(2)
+        native = subprocess.run
+
+        def together(args, **kwargs):
+            if "update-ref" in args:
+                barrier.wait(timeout=90)
+            return native(args, **kwargs)
+
+        def import_once(_):
+            try:
+                return self.apply().splitlines()[0]
+            except HubError as err:
+                if "update-ref failed" not in str(err):
+                    raise
+                return "guarded"
+
+        # Both importers must reach the final creation step. The real Git
+        # processes, not a mocked response, decide who creates the branch.
+        with patch("subprocess.run", together), ThreadPoolExecutor(2) as pool:
+            self.assertEqual(sorted(pool.map(import_once, range(2))), ["guarded", "imported"])
+        refs = self.git("for-each-ref", "--format=%(refname)", "refs/heads/archive").splitlines()
+        self.assertEqual(len(refs), 1)
+        self.assertTrue(self.apply().startswith("duplicate"))
+        self.assertEqual(self.git("rev-parse", "HEAD").decode().strip(), self.rule["base"])
+        self.assertEqual(self.git("status", "--porcelain"), b"")
+        self.git("fsck", "--strict", "--no-dangling")
 
     def test_wrong_hash_truncation_download_failure_and_blob_id(self):
         self.item["sha256"] = "a" * 64

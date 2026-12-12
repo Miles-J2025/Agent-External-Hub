@@ -7,6 +7,7 @@ from hub_common import TASK
 
 REVISION = r"(?:(?:revision|rev)[=: ]+)?([a-zA-Z0-9._-]{1,48})"
 DELIM = r"(?=$|[\s:：|｜])"
+REF = rf"(?:#[0-9]+|{TASK})"
 
 
 def task_id(issue):
@@ -18,16 +19,27 @@ def classify(comment, task, number):
     """Only an unquoted first line can carry a marker. Never interpret its payload."""
     line = (comment["body"].strip().splitlines() or [""])[0]
     line = re.sub(r"^#{1,6}\s+", "", line)
-    legacy = re.match(rf"领取[:：]\s*#{number}[｜|]负责人[:：]\s*@([\w-]+)\s*[｜|]", line)
-    if legacy and legacy[1].lower() == comment["author"].lower():
-        return "CLAIM", None
-    legacy = re.match(r"领取[｜|]\s*@([\w-]+)\s*[｜|]", line)
-    if legacy and legacy[1].lower() == comment["author"].lower():
-        return "CLAIM", None
+    target = rf"(?:{re.escape(task)}|#{number})"
+    claim = re.match(rf"领取[:：]\s*#{number}[｜|]负责人[:：]\s*@([\w-]+)\s*[｜|]", line)
+    claim = claim or re.match(r"领取[｜|]\s*@([\w-]+)\s*[｜|]", line)
     legacy = re.match(r"(进度|交付)[｜|]\s*#?([a-zA-Z0-9_-]+)" + DELIM, line)
-    if legacy and legacy[2] in {str(number), task.lstrip("#")}:
-        return {"进度": "CHECKPOINT", "交付": "DELIVER"}[legacy[1]], None
-    target = re.escape(task)
+    if claim or legacy:
+        if claim:
+            if claim[1].lower() != comment["author"].lower():
+                return "COMMENT", None
+            action, tail = "CLAIM", line[claim.end() :]
+        else:
+            if legacy[2].lower() not in {str(number), task.lstrip("#").lower()}:
+                return "MISMATCH", None
+            action = {"进度": "CHECKPOINT", "交付": "DELIVER"}[legacy[1]]
+            tail = line[legacy.end() :]
+        explicit = re.match(rf"{action}[\s|｜]+({REF}){DELIM}", tail.lstrip(" \t|｜·"), re.I)
+        if explicit and not re.fullmatch(target, explicit[1], re.I):
+            return "MISMATCH", None
+        return action, None
+
+    # Normalize only for parsing. The original text and stored versions stay intact.
+    line = line.replace("｜", " ").replace("|", " ").strip()
     match = re.match(rf"(UPDATE|ACK)\s+{target}\s+{REVISION}{DELIM}", line, re.I)
     if match:
         return match[1].upper(), match[2]
@@ -36,6 +48,11 @@ def classify(comment, task, number):
         return "UPDATE", match[1]
     match = re.fullmatch(rf"ACK\s+{REVISION}", line, re.I) or re.match(rf"ACK\s+(R[0-9]+){DELIM}", line, re.I)
     if match and match[1].lower() != task.lower():
+        # The next identifier in a short ACK is a task or Issue reference,
+        # regardless of case. A colon introduces free text instead.
+        suffix = re.match(rf"\s+({REF}){DELIM}", line[match.end() :])
+        if suffix and not re.fullmatch(target, suffix[1], re.I):
+            return "MISMATCH", None
         return "ACK", match[1]
     match = re.match(rf"(CLAIM|CHECKPOINT|DELIVER|ACCEPT|REWORK|ARCHIVED)\s+{target}{DELIM}", line, re.I)
     return (match[1].upper(), None) if match else ("COMMENT", None)
@@ -59,7 +76,9 @@ def interpret(issue, comments, trusted):
     for c in sorted(comments, key=order):
         action, rev = classify(c, task, issue["number"])
         author = c["author"].lower()
-        if action in ("UPDATE", "REWORK", "ACCEPT", "ARCHIVED") and author not in trusted:
+        if action == "MISMATCH":
+            warnings.append(f"#{c['id']} task mismatch; check original Issue")
+        elif action in ("UPDATE", "REWORK", "ACCEPT", "ARCHIVED") and author not in trusted:
             warnings.append(f"#{c['id']} untrusted {action}")
         elif action == "CLAIM" and author:
             claims.setdefault(author, c)
