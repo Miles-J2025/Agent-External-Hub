@@ -1,0 +1,8 @@
+{
+  "HUB-OPS-01": {
+    "repository": "zhaozhongyu094-afk/Agent-External-Hub",
+    "issue": "https://github.com/Miles-J2025/Agent-External-Hub/issues/4",
+    "licenses": ["LicenseRef-HUB-OPS-01"],
+    "extensions": [".md", ".py", ".json", ".txt"]
+  }
+}

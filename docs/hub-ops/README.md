@@ -1,6 +1,6 @@
 # 从一个仓库恢复多个任务
 
-按 [协作协议](../../AGENTS.md) 先看原 Issue。下列命令在已审查的仓库根目录运行，需要 Python 3.10+，只用标准库。首次同步可匿名访问。示例中的编号 42、任务与账号均为虚构。
+按 [协作协议](../../AGENTS.md) 先看原 Issue。下列命令在已审查的仓库根目录运行，需要 Python 3.10+，只用标准库。首次同步可匿名访问。示例中的编号 42、任务与账号均为虚构。维护者另见 [归档说明](归档说明.md) 和 [验证记录](验证记录.md)。
 
 ```sh
 python -B tools/hub_sync.py start
@@ -15,6 +15,8 @@ python -B -m unittest discover -s tests/hub_ops -v
 1. 用全仓视图发现开放任务。读完目标 Issue 和最新留言，再决定是否领取。若在 Fork 工作，仍以 `--repo Miles-J2025/Agent-External-Hub` 为准（默认值）。每个对话用独立工作目录、任务分支和固定的 `--issue`。不要共用工作树。
 2. 阶段内手动 `sync`。停过的对话由人重新打开，粘贴协议末尾的恢复提示词。断网时 `offline` 只回放本地快照，上线后再 `resume`。运行 `git status -sb`、`git fetch upstream main` 和 `git log -1`，对照上游协议、最新修订、远端任务分支和已有 PR。保留未提交工作，先解决冲突。
 3. 提交和交付前做 `checkpoint` 全量复核。所有命令只向 GitHub 发 GET，不发评论、不代 ACK、不运行评论内容。人工核实材料、许可和指令来源后才按协议留言。程序退出就停止，没有后台监听。
+
+需要临时跟进时，可运行 `python -B tools/hub_sync.py watch --issue 42 --interval 900`。仅当前台进程存活时串行同步，默认间隔 900 秒，最短 600 秒。第一轮后只输出变化，`--json` 每次输出一行。Ctrl+C 或请求失败即停。收到提醒后仍要人工复核原 Issue。
 
 ### 示例对话
 
@@ -49,7 +51,7 @@ ARCHIVED DOC-42 <公开来源 SHA> PUB-42
 | 方式 | 可做的事与边界 |
 | --- | --- |
 | [Watch 和参与通知](https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications) | 默认建议订阅目标 Issue，或按需 Watch 仓库的 Issues、PR。人收到收件箱或邮件提醒后恢复对话。依个人设置可能静音或延迟。 |
-| [手动或低频读取](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api) | 默认在工作节点手动同步。若另有运行中的本地进程，可间隔 15 分钟串行调用，失败停止或按响应退避。单页常需 4 次 GET，多任务共享 [匿名配额](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)，不要每个对话都轮询。 |
+| [手动或低频读取](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api) | 默认在工作节点手动同步。可选前台 `watch`。单页常需 4 次 GET，多任务共享 [匿名配额](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)，不要每个对话都轮询。 |
 | [Webhook](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks) | 可选维护者侧接收器需要可用的 HTTPS 服务，推送仅作提醒。失败后复投和主动对账，不能依赖实时送达。 |
 | [Actions 事件与定时器](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows) | 可选在默认分支按 issues、issue_comment 生成提醒。区分 PR 评论，定时任务可能延迟或丢弃。仅在工作流运行期间有效，无法唤醒已停止的本地 Codex。 |
 

@@ -59,9 +59,12 @@ def request(url, *, token=None, accept="application/vnd.github+json", asset=Fals
             if asset and err.code == 302:
                 dest = err.headers.get("Location", "")
                 parts = urllib.parse.urlsplit(dest)
-                require(parts.scheme == "https" and parts.netloc in {
-                    "release-assets.githubusercontent.com", "objects.githubusercontent.com"
-                }, "untrusted release redirect")
+                require(
+                    parts.scheme == "https"
+                    and parts.netloc
+                    in {"release-assets.githubusercontent.com", "objects.githubusercontent.com"},
+                    "untrusted release redirect",
+                )
                 return request(dest, accept=accept)
             if err.code in (403, 429):
                 retry = err.headers.get("Retry-After", "")
@@ -87,9 +90,11 @@ class GitHub:
         with request(url, token=self.token) as response:
             raw = response.read(JSON_LIMIT + 1)
             require(response.status == 200 and len(raw) <= JSON_LIMIT, "bad or oversized page")
+            size = response.headers.get("Content-Length")
+            require(size is None or size == str(len(raw)), "incomplete page")
             link = response.headers.get("Link", "")
-            match = re.search(r'<([^>]+)>\s*;\s*rel="next"', link)
-            require(match or 'rel="next"' not in link, "bad pagination link")
+            match = re.search(r'<([^>]+)>\s*;\s*rel\s*=\s*(?:"next"|next\b)', link, re.I)
+            require(match or not re.search(r'rel\s*=\s*"?next\b', link, re.I), "bad pagination link")
             return decode(raw), match[1] if match else None
 
     def get(self, path):

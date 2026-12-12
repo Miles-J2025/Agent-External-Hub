@@ -2,18 +2,22 @@
 
 import copy
 import io
+import json
+import os
 import sys
 import tempfile
 import threading
 import unittest
 import urllib.error
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from hub_common import API, GitHub, HubError, request
+import hub_sync
+from hub_common import API, GitHub, HubError, NoRedirect, request
 from hub_protocol import render
 from hub_sync import reconcile
 
@@ -23,27 +27,49 @@ def time_at(minute):
 
 
 def issue(n, name):
-    return dict(number=n, id=1000 + n, title=f"[{name}] Test", body="状态：READY",
-                user={"login": "owner"}, updated_at=time_at(0), state="open",
-                labels=[{"name": "待领取"}], assignees=[], comments=0)
+    return dict(
+        number=n,
+        id=1000 + n,
+        title=f"[{name}] Test",
+        body="状态：READY",
+        user={"login": "owner"},
+        updated_at=time_at(0),
+        state="open",
+        labels=[{"name": "待领取"}],
+        assignees=[],
+        comments=0,
+    )
 
 
 class Forum(GitHub):
     """Page size one, newest first; the client must follow links, not page length."""
+
     def __init__(self, repo="owner/hub"):
         super().__init__(repo)
         self.issues = {1: issue(1, "A-1"), 2: issue(2, "B-2")}
         self.comments = []
-        self.pr = dict(issue(10, "A-1"), pull_request={}, body="Refs #1", merged_at=None,
-                       head={"sha": "b" * 40}, base={"ref": "main"})
+        self.pr = dict(
+            issue(10, "A-1"),
+            pull_request={},
+            body="Refs #1",
+            merged_at=None,
+            head={"sha": "b" * 40},
+            base={"ref": "main"},
+        )
         self.main = "a" * 40
         self.calls = []
         self.fail = None
         self.barrier = None
 
     def post(self, n, minute, who, body):
-        c = dict(id=2000 + len(self.comments), issue_url=self.base + f"issues/{n}",
-                 updated_at=time_at(minute), created_at=time_at(minute), user={"login": who}, body=body)
+        c = dict(
+            id=2000 + len(self.comments),
+            issue_url=self.base + f"issues/{n}",
+            updated_at=time_at(minute),
+            created_at=time_at(minute),
+            user={"login": who},
+            body=body,
+        )
         self.comments.append(c)
         if n in self.issues:
             self.issues[n]["comments"] += 1
@@ -64,15 +90,20 @@ class Forum(GitHub):
         elif parts.path == "pulls":
             rows = [self.pr]
         elif parts.path.endswith("comments"):
-            rows = [c for c in reversed(self.comments)
-                    if c["updated_at"] > params.get("since", [""])[0]
-                    and (parts.path == "issues/comments"
-                         or c["issue_url"].endswith(parts.path.removesuffix("/comments")))]
+            rows = [
+                c
+                for c in reversed(self.comments)
+                if c["updated_at"] > params.get("since", [""])[0]
+                and (
+                    parts.path == "issues/comments"
+                    or c["issue_url"].endswith(parts.path.removesuffix("/comments"))
+                )
+            ]
         else:
             return self.issues[int(parts.path.split("/")[1])], None
         index = int(params.get("page", [1])[0]) - 1
-        next_url = (url.split("&page=")[0] + f"&page={index+2}" if index + 1 < len(rows) else None)
-        return rows[index:index + 1], next_url
+        next_url = url.split("&page=")[0] + f"&page={index + 2}" if index + 1 < len(rows) else None
+        return rows[index : index + 1], next_url
 
 
 class SyncTest(unittest.TestCase):
@@ -180,6 +211,80 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(result["comment_changes"][0]["change"], "removed")
         self.assertFalse(result["pending"])
 
+    def test_edit_in_ack_second_needs_reconfirmation(self):
+        self.api.post(1, 13, "alice", "ACK A-1 R1")
+        self.assertFalse(self.run_sync()[0]["pending"])
+        self.update.update(updated_at=time_at(13), body="UPDATE A-1 R1\nReplacement")
+        self.assertIn("R1", self.run_sync()[0]["pending"])
+        self.api.post(1, 14, "alice", "ACK R1｜reviewed")
+        self.assertFalse(self.run_sync()[0]["pending"])
+
+    def test_periodic_full_scan_recovers_late_edit_and_duplicate_pages(self):
+        self.api.post(2, 40, "bob", "progress")
+        self.run_sync()
+        self.update.update(updated_at=time_at(12), body="UPDATE A-1 R1\nLate edit")
+        self.api.comments.append(copy.deepcopy(self.update))
+        for _ in range(5):
+            self.assertFalse(self.run_sync()[0]["comment_changes"])
+        self.assertEqual(self.run_sync()[0]["comment_changes"][0]["change"], "edited")
+        self.api.comments[-1]["body"] += " inconsistent"
+        with self.assertRaisesRegex(HubError, "conflicting page"):
+            self.run_sync("resume")
+        self.assertNotIn("inconsistent", self.run_sync("offline")[0]["pending"]["R1"]["body"])
+
+    def test_cli_json_resume_offline_and_explicit_maintainer(self):
+        self.api.post(1, 18, "editor", "UPDATE A-1 revision=R2\nTest")
+        self.api.post(1, 19, "alice", "DELIVER A-1\nEvidence")
+        self.api.post(1, 20, "owner", "REWORK A-1")
+        args = ["hub_sync.py", "--issue", "1", "--db", str(self.db), "--maintainer", "editor"]
+        output = io.StringIO()
+        with (
+            patch("hub_sync.GitHub", return_value=self.api),
+            redirect_stdout(output),
+            patch.object(sys, "argv", args + ["resume", "--json", "--token-env", "DEMO_TOKEN"]),
+            patch.dict(os.environ, {"DEMO_TOKEN": "synthetic-private-value"}),
+        ):
+            hub_sync.main()
+        self.assertIn("R2", json.loads(output.getvalue())["tasks"][0]["pending"])
+        self.assertNotIn(b"synthetic-private-value", self.db.read_bytes())
+        self.api.fail = "github.com"
+        with (
+            patch("hub_sync.GitHub", return_value=self.api),
+            redirect_stdout(output),
+            patch.object(sys, "argv", args + ["offline"]),
+        ):
+            hub_sync.main()
+        self.assertIn("PENDING ACK R2", output.getvalue())
+        self.assertIn("DECISION @owner", output.getvalue())
+        self.assertIn("DELIVER @alice", output.getvalue())
+
+    def test_foreground_watch_suppresses_unchanged_rounds_and_stops_on_failure(self):
+        args = ["hub_sync.py", "watch", "--json", "--db", str(self.db)]
+        output, delays = io.StringIO(), []
+
+        def wait(seconds):
+            delays.append(seconds)
+            if len(delays) == 2:
+                self.api.post(2, 17, "owner", "UPDATE B-2 R2")
+            if len(delays) == 3:
+                self.api.fail = "commits/main"
+            self.assertLessEqual(len(delays), 3)
+
+        with (
+            patch("hub_sync.GitHub", return_value=self.api),
+            redirect_stdout(output),
+            patch.object(sys, "argv", args),
+            patch("hub_sync.time.sleep", side_effect=wait),
+            self.assertRaisesRegex(HubError, "injected"),
+        ):
+            hub_sync.main()
+        self.assertEqual(delays, [900, 900, 900])
+        lines = [json.loads(line) for line in output.getvalue().splitlines()]
+        self.assertEqual(len(lines), 2)
+        self.assertIn("R2", lines[-1]["tasks"][1]["pending"])
+        with patch.object(sys, "argv", args + ["--interval", "1"]), self.assertRaises(HubError):
+            hub_sync.main()
+
     def test_scope_isolation_closed_and_legacy_formats(self):
         self.api.issues[2]["body"] = "**状态：WAITING_ASSETS**"
         self.api.comments[1]["body"] = "领取：#2｜负责人：@bob｜计划：test"
@@ -228,6 +333,43 @@ class SyncTest(unittest.TestCase):
 
 
 class ReadOnlyTransportTest(unittest.TestCase):
+    def test_real_link_header_including_numeric_repository_route(self):
+        class Page(io.BytesIO):
+            status = 200
+
+        next_url = API + "/repositories/123/issues?page=2"
+        one, two = Page(b"[1]"), Page(b"[2]")
+        one.headers = {"Link": f'<{next_url}>; rel="next", <{next_url}>; rel="last"'}
+        two.headers = {"Content-Length": "3"}
+        with patch("hub_common.request", side_effect=[one, two]) as get:
+            self.assertEqual(list(GitHub("owner/hub").items("issues")), [1, 2])
+            self.assertEqual(get.call_args.args[0], next_url)
+        partial = Page(b"[]")
+        partial.headers = {"Content-Length": "99"}
+        with (
+            patch("hub_common.request", return_value=partial),
+            self.assertRaisesRegex(HubError, "incomplete"),
+        ):
+            list(GitHub("owner/hub").items("issues"))
+
+    def test_network_errors_and_redirects_are_not_retried(self):
+        self.assertIsNone(NoRedirect().redirect_request())
+        for error, pattern in [
+            (OSError("hidden"), "network failure"),
+            (urllib.error.HTTPError(API, 404, "", {}, io.BytesIO()), "HTTP 404"),
+            (
+                urllib.error.HTTPError(
+                    API, 429, "", {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "500"}, io.BytesIO()
+                ),
+                "401s",
+            ),
+        ]:
+            with patch("urllib.request.build_opener") as opener, patch("time.time", return_value=100):
+                opener.return_value.open.side_effect = error
+                with self.assertRaisesRegex(HubError, pattern):
+                    request(API + "/repos/owner/hub")
+                self.assertEqual(opener.return_value.open.call_count, 1)
+
     def test_rate_limit_no_leaks_or_unrequested_retry(self):
         for status in (403, 429):
             err = urllib.error.HTTPError(API, status, "", {"Retry-After": "95"}, io.BytesIO(b"secret"))
@@ -241,8 +383,10 @@ class ReadOnlyTransportTest(unittest.TestCase):
 
     def test_pagination_loop_and_cross_origin_refused(self):
         api = GitHub("owner/hub", "secret")
-        with patch.object(api, "page", side_effect=lambda url: ([], url)):
-            with self.assertRaisesRegex(HubError, "loop"):
-                list(api.items("issues"))
+        with (
+            patch.object(api, "page", side_effect=lambda url: ([], url)),
+            self.assertRaisesRegex(HubError, "loop"),
+        ):
+            list(api.items("issues"))
         with self.assertRaises(HubError):
             api.page("https://api.github.com.example.invalid/repos/owner/hub")
