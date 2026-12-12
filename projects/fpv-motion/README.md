@@ -4,6 +4,12 @@
 
 参考影片：[GeeCooRC](https://www.bilibili.com/video/BV1XE3e67Edu/)。仅参考镜头语言，不复制原片帧或音频。
 
+## 部分素材：原创桨叶 v1
+
+[下载桨叶包](https://github.com/Miles-J2025/Agent-External-Hub/releases/download/fpv-propellers-v1/fpv-propellers-v1.zip)（388962 字节；SHA-256 `004c895a1defd454f25ba69056633d33250a85de731e4278c86b24257d40bc3b`）。来源：归档中本地原创的 5 英寸三叶桨 A/B，基于公开规格制作的展示几何；版权所有者授权用于本次 FPV 动效协作，超出本次协作的使用或再分发须先联系所有者。参考规格：[HQProp](https://www.hqprop.com/hq-freestyle-prop-5x43x3v2s-2cw2ccw-poly-carbonate-p0233.html)。
+
+包内含可编辑 Blender、GLB 和说明；几何为展示模型，左右旋向需制作时复核。材质与贴图已移除；不含整机。2026-12-13 从 Release 无凭据下载并解压，包哈希匹配；Blender 5.2.3 打开 .blend 和导入 .glb 均得到两个非空网格。此部分素材不解除核心模型的阻塞。
+
 ## 可选参考：Juno-2 Wide 开源机架
 
 这是一副 2.5 英寸机架，**并非 Mario5，也不是完整飞机**，不能满足本任务核心要求。来源为 [Blacksheep909 的固定版本](https://github.com/Blacksheep909/Juno-1-FPV-Frame/tree/9d9f58917ddf8ebadc1ce465d33b3e5eed272341)，上游 [MIT 许可](https://raw.githubusercontent.com/Blacksheep909/Juno-1-FPV-Frame/9d9f58917ddf8ebadc1ce465d33b3e5eed272341/LICENSE)，Copyright (c) 2026 Blacksheep909；再分发时保留完整版权及许可声明。
