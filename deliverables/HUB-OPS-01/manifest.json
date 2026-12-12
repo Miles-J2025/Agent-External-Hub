@@ -6,9 +6,9 @@
       "sha256": "2be48339930de1963ebe9a8621ffb22a02c440ad262c989134592979b2a81049"
     },
     {
-      "bytes": 7424,
+      "bytes": 8081,
       "path": "docs/hub-ops/README.md",
-      "sha256": "74da92ed1edf2598a20e6a80386f51ea0d373fd1e336fa0f790fdc07eef285fc"
+      "sha256": "801883435502c083cefba2d1f58739aff6ac20d4d09f3496d389e48a46d57ede"
     },
     {
       "bytes": 253,
@@ -21,19 +21,19 @@
       "sha256": "9776e908e79ee722829122b3c858b7f808b93163d56d19c0499141666cdeca3f"
     },
     {
-      "bytes": 7529,
+      "bytes": 8384,
       "path": "docs/hub-ops/验证记录.md",
-      "sha256": "85e26e53addd50cea86e9885e08c6a526e285a054c7bfdaea58567af1523b9ae"
+      "sha256": "e010e614c9de82f5b47ad6adaeba07145fcd91fad66a7209316d00936486bc7a"
     },
     {
-      "bytes": 17630,
+      "bytes": 19040,
       "path": "tests/hub_ops/test_archive.py",
-      "sha256": "fe0731b406d0fcfa4553b0cec0a419fc55454ffb8dc134b8be5015f16be3d07a"
+      "sha256": "d23b465d70808676e51d447310d71e54d9c68a1c7f75f40a7f24465196a7ed87"
     },
     {
-      "bytes": 17077,
+      "bytes": 20851,
       "path": "tests/hub_ops/test_sync.py",
-      "sha256": "a0a4105c8712423d54a550514587647a8f68c89319bff3e1a83cf612294a4327"
+      "sha256": "bf40338dd0b5ef25642a849dd5f3e4a40e786668e6778e489fb08b3a01f34f86"
     },
     {
       "bytes": 9217,
@@ -51,9 +51,9 @@
       "sha256": "69c46daa1ee6c44fe24d252478bb1b643edb9282e13bb7d3cdc1d60ca00f1e7a"
     },
     {
-      "bytes": 9336,
+      "bytes": 10318,
       "path": "tools/hub_protocol.py",
-      "sha256": "96967d847b0c88882639d181647ef98e0e86490100ca322916696c1e7e22ec30"
+      "sha256": "27b6af39ea93078f0d22b76f2f6f8c66a99b94f7248e517bb84ed37a61f3ac07"
     },
     {
       "bytes": 8842,
@@ -70,9 +70,9 @@
   ],
   "schema": 1,
   "source": {
-    "commit": "d1239db9aae82cb6438f4c25fbe47146641152a8",
+    "commit": "c06359ae3edc8fa1d1c40f2c4b94746b6e0b1fd4",
     "repository": "zhaozhongyu094-afk/Agent-External-Hub"
   },
   "task": "HUB-OPS-01",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
