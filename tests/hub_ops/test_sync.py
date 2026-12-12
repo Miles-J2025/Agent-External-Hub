@@ -1,0 +1,248 @@
+"""Offline GitHub-shaped fixtures. No network or real Issue writes."""
+
+import copy
+import io
+import sys
+import tempfile
+import threading
+import unittest
+import urllib.error
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+from hub_common import API, GitHub, HubError, request
+from hub_protocol import render
+from hub_sync import reconcile
+
+
+def time_at(minute):
+    return f"2025-01-01T12:{minute:02d}:00Z"
+
+
+def issue(n, name):
+    return dict(number=n, id=1000 + n, title=f"[{name}] Test", body="状态：READY",
+                user={"login": "owner"}, updated_at=time_at(0), state="open",
+                labels=[{"name": "待领取"}], assignees=[], comments=0)
+
+
+class Forum(GitHub):
+    """Page size one, newest first; the client must follow links, not page length."""
+    def __init__(self, repo="owner/hub"):
+        super().__init__(repo)
+        self.issues = {1: issue(1, "A-1"), 2: issue(2, "B-2")}
+        self.comments = []
+        self.pr = dict(issue(10, "A-1"), pull_request={}, body="Refs #1", merged_at=None,
+                       head={"sha": "b" * 40}, base={"ref": "main"})
+        self.main = "a" * 40
+        self.calls = []
+        self.fail = None
+        self.barrier = None
+
+    def post(self, n, minute, who, body):
+        c = dict(id=2000 + len(self.comments), issue_url=self.base + f"issues/{n}",
+                 updated_at=time_at(minute), created_at=time_at(minute), user={"login": who}, body=body)
+        self.comments.append(c)
+        if n in self.issues:
+            self.issues[n]["comments"] += 1
+        return c
+
+    def page(self, url):
+        self.calls.append(url)
+        if self.fail and self.fail in url:
+            raise HubError("injected page error")
+        parts = urlsplit(url.removeprefix(self.base))
+        params = parse_qs(parts.query)
+        if parts.path == "commits/main":
+            if self.barrier:
+                self.barrier.wait(timeout=10)
+            return {"sha": self.main}, None
+        if parts.path == "issues":
+            rows = [*self.issues.values(), self.pr]
+        elif parts.path == "pulls":
+            rows = [self.pr]
+        elif parts.path.endswith("comments"):
+            rows = [c for c in reversed(self.comments)
+                    if c["updated_at"] > params.get("since", [""])[0]
+                    and (parts.path == "issues/comments"
+                         or c["issue_url"].endswith(parts.path.removesuffix("/comments")))]
+        else:
+            return self.issues[int(parts.path.split("/")[1])], None
+        index = int(params.get("page", [1])[0]) - 1
+        next_url = (url.split("&page=")[0] + f"&page={index+2}" if index + 1 < len(rows) else None)
+        return rows[index:index + 1], next_url
+
+
+class SyncTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.db = Path(tmp.name) / "state.db"
+        self.api = Forum()
+        self.api.post(1, 1, "alice", "领取｜@alice｜CLAIM A-1")
+        self.api.post(2, 1, "bob", "CLAIM B-2")
+        self.update = self.api.post(1, 10, "owner", "UPDATE A-1 R1\nRecheck input")
+        self.api.post(2, 11, "owner", "UPDATE B-2 revision=R1")
+        self.api.post(10, 12, "owner", "UPDATE A-1 R2")  # PR conversation
+
+    def run_sync(self, mode="sync", number=None):
+        return reconcile(self.api, self.db, mode, number)["tasks"]
+
+    def test_two_agents_concurrent_restart_ack_and_delivery(self):
+        def parallel(mode):
+            self.api.barrier = threading.Barrier(2)
+            with ThreadPoolExecutor(2) as pool:
+                result = list(pool.map(lambda n: self.run_sync(mode, n)[0], (1, 2)))
+            self.api.barrier = None
+            return result
+
+        a, b = parallel("start")
+        self.assertEqual((a["claimants"], b["claimants"]), (["alice"], ["bob"]))
+        self.assertEqual(list(a["pending"]), ["R1"])
+        self.assertEqual(list(b["pending"]), ["R1"])
+        self.assertEqual((len(a["pulls"]), len(b["pulls"])), (1, 0))
+        self.api.post(1, 13, "alice", "ACK A-1 R1")
+        self.api.post(2, 14, "bob", "CHECKPOINT B-2\n" + "b" * 40)
+        self.api.post(1, 15, "owner", self.update["body"])  # retransmission after ACK
+        a, b = parallel("sync")
+        self.assertEqual(a["pending"], {})
+        self.assertEqual(list(b["pending"]), ["R1"])
+        self.assertTrue(any("since=" in u for u in self.api.calls))
+        self.api = copy.deepcopy(self.api)  # no open connection, only on-disk cursors
+        self.api.post(2, 16, "bob", "ACK R1")
+        self.api.post(1, 17, "alice", "DELIVER A-1\nSHA256 " + "e" * 64)
+        self.api.post(1, 18, "alice", "交付｜#1\nSHA256 " + "e" * 64)
+        a, b = parallel("resume")
+        self.assertFalse(b["pending"])
+        self.assertEqual(b["checkpoint"]["id"], 2006)
+        self.assertEqual(len(a["deliveries"]), 1)
+        self.assertEqual(len(a["comment_changes"]), 2)
+        self.assertEqual(len(b["comment_changes"]), 1)
+        a, b = parallel("checkpoint")
+        self.assertFalse(a["comment_changes"] or b["comment_changes"])
+        self.assertEqual(len(a["deliveries"]), 1)
+
+    def test_same_view_concurrent_writer_cannot_erase_newer_cursor(self):
+        self.api.barrier = threading.Barrier(2)
+
+        def sync(_):
+            try:
+                self.run_sync()
+                return "committed"
+            except HubError as err:
+                return str(err)
+
+        with ThreadPoolExecutor(2) as pool:
+            outcomes = sorted(pool.map(sync, range(2)))
+        self.assertEqual(outcomes, ["another sync won this view; repeat sync", "committed"])
+        self.assertEqual(self.run_sync("offline")[0]["pending"]["R1"]["id"], 2002)
+
+    def test_failure_mid_pagination_and_output_do_not_consume(self):
+        self.run_sync()
+        self.api.post(1, 20, "owner", "UPDATE A-1 R2")
+        self.api.fail = "page=2"
+        with self.assertRaises(HubError):
+            self.run_sync()
+        self.assertNotIn("R2", self.run_sync("offline")[0]["pending"])
+        self.api.fail = None
+        with self.assertRaises(BrokenPipeError):
+            reconcile(self.api, self.db, "sync", publish=lambda _: self._broken())
+        self.assertNotIn("R2", self.run_sync("offline")[0]["pending"])
+        self.assertEqual(len(self.run_sync()[0]["comment_changes"]), 1)
+
+    @staticmethod
+    def _broken():
+        raise BrokenPipeError
+
+    def test_late_id_edited_update_invalidates_ack_and_stale_page_cannot_regress(self):
+        self.api.post(1, 14, "alice", "ACK A-1 R1")
+        self.assertFalse(self.run_sync()[0]["pending"])
+        older = copy.deepcopy(self.update)
+        self.update.update(updated_at=time_at(15), body="UPDATE A-1 R1\nEdited")
+        self.api.comments.append(older)
+        a, b = self.run_sync()
+        self.assertIn("Edited", a["pending"]["R1"]["body"])
+        self.assertEqual(a["comment_changes"][0]["change"], "edited")
+        self.api.comments.remove(self.update)
+        self.assertIn("Edited", self.run_sync("resume")[0]["pending"]["R1"]["body"])
+        self.api.post(1, 2, "owner", "UPDATE A-1 R0")  # before overlap: count repair
+        self.assertIn("R0", self.run_sync()[0]["pending"])
+
+    def test_same_second_body_change_and_deletion(self):
+        self.run_sync()
+        self.update["body"] += " v2"
+        self.assertEqual(self.run_sync()[0]["comment_changes"][0]["change"], "edited")
+        self.api.comments.remove(self.update)
+        self.api.issues[1]["comments"] -= 1
+        result = self.run_sync()[0]
+        self.assertEqual(result["comment_changes"][0]["change"], "removed")
+        self.assertFalse(result["pending"])
+
+    def test_scope_isolation_closed_and_legacy_formats(self):
+        self.api.issues[2]["body"] = "**状态：WAITING_ASSETS**"
+        self.api.comments[1]["body"] = "领取：#2｜负责人：@bob｜计划：test"
+        self.api.comments[3]["body"] = "## UPDATE · R2：change"
+        a, b = self.run_sync()
+        self.assertEqual(b["claimants"], ["bob"])
+        self.assertTrue(b["waiting"])
+        self.assertIn("R2", b["pending"])
+        self.assertEqual(len(a["comment_changes"]), 2)
+        self.assertEqual(len(self.run_sync(number=1)[0]["comment_changes"]), 2)
+        self.api.issues[1]["state"] = "closed"
+        self.api.post(1, 22, "owner", "ARCHIVED A-1 PUB-1")
+        self.assertIn("ARCHIVED", self.run_sync()[0]["decision"]["body"])
+        self.assertEqual(len(self.run_sync()), 1)
+        with self.assertRaises(HubError):
+            reconcile(Forum("owner/another"), self.db, "offline")
+
+    def test_spoofed_commands_ack_order_conflicts_and_control_characters(self):
+        self.api.post(1, 12, "bob", "ACK A-1 R1")
+        self.api.post(1, 13, "eve", "UPDATE A-1 R2\n\x1b[2Jmalicious\u202e")
+        self.api.post(1, 14, "owner", "UPDATE B-2 R2")
+        self.api.post(1, 15, "alice", "ACK A-1 R3")
+        self.api.post(1, 16, "owner", "UPDATE A-1 R3")
+        self.api.post(1, 17, "owner", "> UPDATE A-1 R4")
+        report = reconcile(self.api, self.db, "start")
+        self.assertEqual(set(report["tasks"][0]["pending"]), {"R1", "R3"})
+        self.assertNotIn("\x1b", render(report))
+        self.assertNotIn("\u202e", render(report))
+        self.api.post(1, 20, "owner", "UPDATE A-1 R3 changed")
+        self.api.post(1, 21, "eve", "CLAIM A-1")
+        warnings = self.run_sync()[0]["warnings"]
+        self.assertIn("revision conflict: R3", warnings)
+        self.assertTrue(any("CLAIM conflict" in w for w in warnings))
+
+    def test_main_pr_changes_and_unrecoverable_mismatch(self):
+        self.run_sync()
+        self.api.main = "f" * 40
+        self.api.pr["head"]["sha"] = "c" * 40
+        self.api.issues[1]["comments"] += 1
+        with self.assertRaises(HubError):
+            self.run_sync()
+        self.api.issues[1]["comments"] -= 1
+        report = reconcile(self.api, self.db, "sync")
+        self.assertTrue(report["main_changed"])
+        self.assertEqual(report["tasks"][0]["pull_changes"][0]["head"], "c" * 40)
+
+
+class ReadOnlyTransportTest(unittest.TestCase):
+    def test_rate_limit_no_leaks_or_unrequested_retry(self):
+        for status in (403, 429):
+            err = urllib.error.HTTPError(API, status, "", {"Retry-After": "95"}, io.BytesIO(b"secret"))
+            with patch("urllib.request.build_opener") as opener:
+                opener.return_value.open.side_effect = err
+                with self.assertRaisesRegex(HubError, "95s") as caught:
+                    request(API + "/repos/owner/hub", token="secret")
+                self.assertNotIn("secret", str(caught.exception))
+                self.assertEqual(opener.return_value.open.call_count, 1)
+                self.assertEqual(opener.return_value.open.call_args.args[0].method, "GET")
+
+    def test_pagination_loop_and_cross_origin_refused(self):
+        api = GitHub("owner/hub", "secret")
+        with patch.object(api, "page", side_effect=lambda url: ([], url)):
+            with self.assertRaisesRegex(HubError, "loop"):
+                list(api.items("issues"))
+        with self.assertRaises(HubError):
+            api.page("https://api.github.com.example.invalid/repos/owner/hub")
