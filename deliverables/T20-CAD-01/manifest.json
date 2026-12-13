@@ -1,0 +1,276 @@
+{
+  "task": "T20-CAD-01",
+  "issue": "https://github.com/Miles-J2025/Agent-External-Hub/issues/5",
+  "title": "Jumper T20 · 2023 年 6 月样机",
+  "version": "1.0.0",
+  "tag": "T20-CAD-01-v1.0.0",
+  "release": "https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/tag/T20-CAD-01-v1.0.0",
+  "primary": "T20-2023-06.blend",
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "rights": "Original model, code, materials, renders and motion. Third-party sources and trademarks excluded.",
+  "baseline": "RcBoy 2023-06 / 2.4 GHz T20 / single folding rod / silver handle / green board set / black non-VS-M gimbal housings",
+  "references": "参考与尺度.md",
+  "instructions": "验证与使用.md",
+  "source": "https://github.com/zhaozhongyu094-afk/Agent-External-Hub/tree/T20-CAD-01-v1.0.0/deliverables/T20-CAD-01",
+  "principal_references": [
+    "https://www.bilibili.com/video/BV1cN411C7Tm/?t=682",
+    "https://www.bilibili.com/video/BV1cX4y1t7FB/?t=302",
+    "https://www.bilibili.com/video/BV1uj411L7kU/?t=545"
+  ],
+  "scope": "Visual reconstruction. No physical measurements, electrical nets, manufacturing accuracy or independent certification. Inferred components are replaceable. Cables switch poses.",
+  "open": "Blender 5.2.4 LTS, scene 01 for editing, scene 04 frame 1 for playback. No external dependencies or auto-run required.",
+  "rebuild": "blender -b -t 3 --factory-startup --disable-autoexec --python-exit-code 7 -P src/build.py -- --out out",
+  "units": "mm in Blender, metres in glTF. +X operator right, +Y antenna, +Z toward operator.",
+  "optional_tools": {
+    "offline_check_and_pack": "Python 3.10+ standard library",
+    "validator": "gltf-validator 2.0.0-dev.3.10",
+    "movie": "FFmpeg 9.0.2 libx264"
+  },
+  "scenes": [
+    "01 | T20 • 2023.06",
+    "02 | PCB • paired faces",
+    "03 | Service • open housings",
+    "04 | Motion • teardown"
+  ],
+  "timeline": {
+    "fps": 24,
+    "assembly": 1,
+    "controls": 24,
+    "neutral": 48,
+    "cover": 72,
+    "tray": 94,
+    "open": 119,
+    "exploded": 164,
+    "end": 168
+  },
+  "assets": [
+    {
+      "name": "T20-2023-06.blend",
+      "title": "Blender 主工程",
+      "content": "四场景与完整拆解时间线",
+      "url": "https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/T20-CAD-01-v1.0.0/T20-2023-06.blend",
+      "bytes": 4918594,
+      "sha256": "1227b4eb880fd546e03cf908b8160a8b442352a7c30769a7c3213a083cdeb96c"
+    },
+    {
+      "name": "T20-2023-06.glb",
+      "title": "GLB 通用模型",
+      "content": "米制层级与 48 帧操作动作",
+      "url": "https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/T20-CAD-01-v1.0.0/T20-2023-06.glb",
+      "bytes": 41750408,
+      "sha256": "8cbaa39867111f8f3838c8983a025e7bc56abb8839512e85354235349e33675b"
+    },
+    {
+      "name": "T20-hero.png",
+      "title": "整机封面",
+      "content": "2560 × 2125 原尺寸 PNG",
+      "url": "https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/T20-CAD-01-v1.0.0/T20-hero.png",
+      "bytes": 4703606,
+      "sha256": "78d756f2ac563d353966650ce1bbbb9a2ab6cb3b9b7326bac5a6fb8c5a521e85"
+    },
+    {
+      "name": "T20-previews.zip",
+      "title": "17 张渲染图",
+      "content": "外观、内部、板组正反面、局部与爆炸图",
+      "url": "https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/T20-CAD-01-v1.0.0/T20-previews.zip",
+      "bytes": 55637901,
+      "sha256": "3a8e56d1beb946b282715cd52fd7d3f83be6d47448760cc2aef4cb18109462b0"
+    },
+    {
+      "name": "T20-motion.mp4",
+      "title": "7 秒拆解",
+      "content": "1200 × 768，24 fps，H.264",
+      "url": "https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/T20-CAD-01-v1.0.0/T20-motion.mp4",
+      "bytes": 2291124,
+      "sha256": "a503fb05075032679b70ad2df6717d577184801442aec209a3ee0ca2f0adfd57"
+    }
+  ],
+  "repository_files": [
+    {
+      "path": "checks/assembly.json",
+      "bytes": 6292,
+      "sha256": "ab52d8c37dd7e75e3f19ad90fdf303a2b15fa8eca981d322f7480b40571a7fa7"
+    },
+    {
+      "path": "checks/framing.json",
+      "bytes": 871,
+      "sha256": "f3f8013c66660e9740d2dec4005c19829e64cf44769b8b17d41de6d2655fecaf"
+    },
+    {
+      "path": "checks/glb.json",
+      "bytes": 213,
+      "sha256": "e1b86fddd6639ddb98a6912918d54bb65120e52df9f90323cd1f2953bb8201f2"
+    },
+    {
+      "path": "checks/landmarks.json",
+      "bytes": 8226,
+      "sha256": "c68d17856d3e257499d82cc9d70bfdef7205a967f138c7fc24966724da3c817e"
+    },
+    {
+      "path": "checks/motion.json",
+      "bytes": 462,
+      "sha256": "6fabeb6ac3945d2c5c37d54ac19aeba19132455b8de16d70d464a830a3d18e3e"
+    },
+    {
+      "path": "checks/previews.json",
+      "bytes": 4040,
+      "sha256": "8c3658fd924d0645b27328beb75e6e6176c9f5b5fa2483ef18c63daef00cae1e"
+    },
+    {
+      "path": "checks/service.json",
+      "bytes": 420,
+      "sha256": "a4c6cfac8711ccc3b920b987db5ca1f5e0b655e8044134d9d27d02521635cae6"
+    },
+    {
+      "path": "checks/transfer.json",
+      "bytes": 462,
+      "sha256": "d92ec53f0b88609021bd3136ba3afe9a4ecc0df627742e121d6e267197524ab4"
+    },
+    {
+      "path": "checks/validator.json",
+      "bytes": 860,
+      "sha256": "9e3bd15ccb1e581d5d559a08ccf4a5ffe65ed84f1b73aae3ea8bf0840460c39b"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1075,
+      "sha256": "2373109e76eb7d8137fad0484759d59df718de2c018d91afe937fa11d31d8d00"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4186,
+      "sha256": "a7c04f0d86921b9f5694ab8f3e7bdc4e9a6b7ca5866f7b1febe69db6fed226be"
+    },
+    {
+      "path": "src/build.py",
+      "bytes": 3412,
+      "sha256": "8f3f198074797d49e09958a31c30be3a34f548c29b6db90321baae4a6894f002"
+    },
+    {
+      "path": "src/calibrate.py",
+      "bytes": 3853,
+      "sha256": "e375f4c1ddb3fa76225aae674e0e8c2909d90d04a8c74837b80ebdd18db3a9a1"
+    },
+    {
+      "path": "src/console.py",
+      "bytes": 11437,
+      "sha256": "ad3b2b986462483c8b8681ccc31dc68bd1d93387075119394e461602bee1dd82"
+    },
+    {
+      "path": "src/core.py",
+      "bytes": 20934,
+      "sha256": "eed35af31d23051327599028164e26cbd05a632e37945b09ef123c739b1d2e62"
+    },
+    {
+      "path": "src/crown.py",
+      "bytes": 7528,
+      "sha256": "4b3cf431f0ec16db467686dc2d572b859fd36e029ad0d96106e7ad0c06c0f155"
+    },
+    {
+      "path": "src/detailing.py",
+      "bytes": 13460,
+      "sha256": "16f18b00c3d0f591583160a8ccea6a0706352a53448af5d87269dbd6da821a2b"
+    },
+    {
+      "path": "src/gimbals.py",
+      "bytes": 12108,
+      "sha256": "1aa77234714e1ef6027bb3de1ccc1c3ba0f5c81eb2f9bdcdba7eef26cbb5b947"
+    },
+    {
+      "path": "src/glb.py",
+      "bytes": 7716,
+      "sha256": "dae660b810dfe3383f43ccd93d0c0a23ca26353c20033d65543c1f2b7a90e9a4"
+    },
+    {
+      "path": "src/harness.py",
+      "bytes": 7552,
+      "sha256": "30df45b0d86e631a1dc36b9fe1eaea78553414bdafb5022d149acd2c0f9e4790"
+    },
+    {
+      "path": "src/housing.py",
+      "bytes": 12476,
+      "sha256": "957678a1b1a325e220841c082160219681f65e143834362e2fccecd289bdd034"
+    },
+    {
+      "path": "src/import_check.py",
+      "bytes": 1962,
+      "sha256": "42b43bd7dbde2c1f5f3ece450fad1d3bf23674b7a80ecc42813cd86a25a26ab3"
+    },
+    {
+      "path": "src/motion.py",
+      "bytes": 6743,
+      "sha256": "f165a0190ca7c73b984aa3f0a163529db178203d008c7ef7891dfb884f3c43f7"
+    },
+    {
+      "path": "src/motion_preview.py",
+      "bytes": 1763,
+      "sha256": "9409317e5cb5e6d3372b8d03d17109a160e1c90885809039e11cee4a63eb2ae9"
+    },
+    {
+      "path": "src/pack_previews.py",
+      "bytes": 6022,
+      "sha256": "555a326bd9c617ca8b81973f091f355308622cf7f4181702b8b80a266cffbc39"
+    },
+    {
+      "path": "src/pcb.py",
+      "bytes": 33774,
+      "sha256": "e767851b1ca27487e1f4558700e4516c38d7c22446ad551f97c0886f6c5e67e5"
+    },
+    {
+      "path": "src/rear.py",
+      "bytes": 14443,
+      "sha256": "bf143e3799e704324c1c20d5efd72d5f4095b3e45b385179685782cd3a0d90ef"
+    },
+    {
+      "path": "src/relief.py",
+      "bytes": 5368,
+      "sha256": "76f42ccd3943173661bfdaea1f0dccb07d0d6c837a15577b17d3c68a4e874c3b"
+    },
+    {
+      "path": "src/render.py",
+      "bytes": 3874,
+      "sha256": "e526c3bf83f7f5eaddab2a7122b3da5b233f82e6b51d54cca44055e9540c041a"
+    },
+    {
+      "path": "src/studio.py",
+      "bytes": 10165,
+      "sha256": "31c7e7412a5abb87c821ded0ce42378f00a6171b6e3bc3733d379503d9f20d10"
+    },
+    {
+      "path": "src/verify.py",
+      "bytes": 10994,
+      "sha256": "a8ef120eae22ac252e031f33cbe4df9077653207f9d5c30421abc5b1ce1006f3"
+    },
+    {
+      "path": "src/verify_files.py",
+      "bytes": 1557,
+      "sha256": "7a032509f4f93f5644b533d54cf78bd71c9c64a0b4f2a2bc2afa8951e4685b1f"
+    },
+    {
+      "path": "src/verify_framing.py",
+      "bytes": 2452,
+      "sha256": "f67c2193b841570d781d7d231c2d7e2d6515f7bb30db943959f20acbd423f759"
+    },
+    {
+      "path": "src/verify_service.py",
+      "bytes": 3637,
+      "sha256": "c2b1e1d5920b86102669891cd7eff28474c8c8caede1d8b11dc8822c204fdb6c"
+    },
+    {
+      "path": "src/verify_transfer.py",
+      "bytes": 4602,
+      "sha256": "80e734380234b4e1729246b7d863a8d4aa23b1bc5d875e5a2a915025447e3a02"
+    },
+    {
+      "path": "参考与尺度.md",
+      "bytes": 9656,
+      "sha256": "14a75a3cd7144273cc0d8f7391b22ba6a43b0262582245a022efef7758504ee5"
+    },
+    {
+      "path": "验证与使用.md",
+      "bytes": 10538,
+      "sha256": "f5e382255c6a0ddffc2ae0a83b714e0ba28c336891e4f4fa9a60385f86b5280d"
+    }
+  ]
+}

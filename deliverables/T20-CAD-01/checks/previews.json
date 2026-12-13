@@ -1,0 +1,164 @@
+[
+  {
+    "view": 1,
+    "name": "T20-hero.png",
+    "width": 2560,
+    "height": 2125,
+    "max_samples": 28,
+    "bytes": 4703606,
+    "sha256": "78d756f2ac563d353966650ce1bbbb9a2ab6cb3b9b7326bac5a6fb8c5a521e85"
+  },
+  {
+    "view": 2,
+    "name": "02_正视.png",
+    "width": 2048,
+    "height": 1761,
+    "max_samples": 18,
+    "bytes": 3169646,
+    "sha256": "13d6465540fba92f69437525bc14c60183454d43a3b8aa6addaf40048a5a798a"
+  },
+  {
+    "view": 3,
+    "name": "03_提手与散热片.png",
+    "width": 2240,
+    "height": 1859,
+    "max_samples": 22,
+    "bytes": 3509500,
+    "sha256": "86fd8f4193fc946d6111e5dff04a56dd8aab7ca84df9fae3d905769674dba1c3"
+  },
+  {
+    "view": 4,
+    "name": "04_后视.png",
+    "width": 2048,
+    "height": 1761,
+    "max_samples": 18,
+    "bytes": 2929611,
+    "sha256": "8792c9942b5471f51a9cf1f65b6bba191cb0e2731d1fced321429dd71226aca9"
+  },
+  {
+    "view": 5,
+    "name": "05_肩部与顶盖.png",
+    "width": 2048,
+    "height": 1393,
+    "max_samples": 20,
+    "bytes": 2538526,
+    "sha256": "938abd7fedfe7dfd62977e1d0cad6e8450c75e9d4e73dd5aa9b98fb1bb875db1"
+  },
+  {
+    "view": 6,
+    "name": "06_控制面板.png",
+    "width": 2048,
+    "height": 1208,
+    "max_samples": 22,
+    "bytes": 2453290,
+    "sha256": "e9f16b0deaeede3d7ecc8882ee91e9a6036f0be2be5272c663c3c2deae02f58f"
+  },
+  {
+    "view": 7,
+    "name": "07_前壳内装.png",
+    "width": 2240,
+    "height": 1747,
+    "max_samples": 20,
+    "bytes": 3718080,
+    "sha256": "63ea240fa65d1ddc5734e9054b5e115f6d189aa953cd19ce3be85258e9d06010"
+  },
+  {
+    "view": 8,
+    "name": "08_后壳内装.png",
+    "width": 2048,
+    "height": 1577,
+    "max_samples": 20,
+    "bytes": 2743054,
+    "sha256": "79d5e8d7f9cef2069982cbe8735f96b128bc5f7f312ec035d4584e036c8326b7"
+  },
+  {
+    "view": 9,
+    "name": "09_九板主控侧.png",
+    "width": 2400,
+    "height": 1896,
+    "max_samples": 20,
+    "bytes": 3834957,
+    "sha256": "9384eded821705be8bad5cc078acecf2ef261411a4cee18134f4742017729372"
+  },
+  {
+    "view": 10,
+    "name": "10_九板显示侧.png",
+    "width": 2400,
+    "height": 1896,
+    "max_samples": 20,
+    "bytes": 3745862,
+    "sha256": "aad3a7d8467d3b00097d6f0698297df0998425776b4bcba34e55fb4a3c6b3341"
+  },
+  {
+    "view": 11,
+    "name": "11_拆解全景.png",
+    "width": 2880,
+    "height": 1843,
+    "max_samples": 20,
+    "bytes": 4408334,
+    "sha256": "a854112204b42da9ba193f36e5b3b49da4f3f9efffeb7982712fcfb1ad16ce4c"
+  },
+  {
+    "view": 12,
+    "name": "12_摇杆机构.png",
+    "width": 2048,
+    "height": 1577,
+    "max_samples": 22,
+    "bytes": 3081297,
+    "sha256": "a7e0dc1eafdd11c207f84d0fcb50951a8af4b72f98e292082e50518a59fce265"
+  },
+  {
+    "view": 13,
+    "name": "13_主控与线束.png",
+    "width": 2240,
+    "height": 1747,
+    "max_samples": 24,
+    "bytes": 4262352,
+    "sha256": "ff02af30efd9ac52c59b6b725d41ee0e3e2181610bd958dd15bf7816b73ea8b4"
+  },
+  {
+    "view": 14,
+    "name": "14_右视.png",
+    "width": 1728,
+    "height": 1728,
+    "max_samples": 18,
+    "bytes": 2275529,
+    "sha256": "69fda58940e9dd95227544c31245ec85bcf0d9cd51ecb3cf30ceda419d2bd4ef"
+  },
+  {
+    "view": 15,
+    "name": "15_电池托架.png",
+    "width": 2048,
+    "height": 1577,
+    "max_samples": 20,
+    "bytes": 2654418,
+    "sha256": "f0881505e94ea80354de0cd7d722d929efd576a935d5bc988f16db153e0fbc00"
+  },
+  {
+    "view": 16,
+    "name": "16_双壳展开.png",
+    "width": 2880,
+    "height": 1382,
+    "max_samples": 20,
+    "bytes": 3695921,
+    "sha256": "b3b8867101bfd3718b7a331a1a789240cd9cd2a5dbb42dc61d2e23cc9e0e5646"
+  },
+  {
+    "view": 17,
+    "name": "17_操作姿态.png",
+    "width": 2048,
+    "height": 1802,
+    "max_samples": 18,
+    "bytes": 3166690,
+    "sha256": "24d41918cb2f9d8ead43bd0d22ce8fcc35786aa898d901983325e9899c2269fb"
+  },
+  {
+    "view": 18,
+    "name": "18_主板显示侧.png",
+    "width": 2048,
+    "height": 1966,
+    "max_samples": 20,
+    "bytes": 3446614,
+    "sha256": "4406453c3936fa81de202a5c4a6459daa40bfd2e1b5c4510176192e7aa3969ba"
+  }
+]

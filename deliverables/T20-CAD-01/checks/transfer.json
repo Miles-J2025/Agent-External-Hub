@@ -1,0 +1,13 @@
+{
+  "nodes": 1821,
+  "changed_parents": [],
+  "rest_bounds_checked": 1608,
+  "unmatched_geometry": [],
+  "bounds_max_abs_mm": 1.6450881958007812e-05,
+  "axes": 32,
+  "frames": 48,
+  "unmatched_controls": [],
+  "origin_max_abs_mm": 7.62939453125e-06,
+  "basis_max_abs": 2.682209014892578e-07,
+  "method": "Compare min/max world coordinates of evaluated geometry at rest and control world transforms at all 48 samples. No shader or per-triangle identity claim."
+}

@@ -1,0 +1,361 @@
+{
+  "absolute_file_browser_directories": 0,
+  "animation_frames": {
+    "01 • Assembled": 1,
+    "02 • Controls": 24,
+    "03 • Neutral": 48,
+    "04 • Cover": 72,
+    "05 • Cradle": 94,
+    "06 • Open": 119,
+    "07 • Exploded": 164
+  },
+  "base_faces": 287387,
+  "base_vertices": 268018,
+  "blender": "5.2.4 LTS",
+  "cameras": 18,
+  "check_scope": "Base solids, excluding pixel faces. Evaluated mesh surfaces for boards and keyed controls. 0.015 mm AABB threshold. No cable flex, full containment, tolerance, force or continuous sweep certification.",
+  "collections": 36,
+  "component_crossings": {
+    "base": {},
+    "evaluated": {}
+  },
+  "component_scope": "Frame 1, non-adjacent triangles within one connected mesh component. Separate islands in one package excluded.",
+  "dimension_mm": {
+    "assembly_XYZ": [
+      186.9269,
+      164.045,
+      95.0484
+    ],
+    "nominal_cell_XYZ": [
+      70.0,
+      21.0,
+      21.0
+    ],
+    "pixel_field_XY": [
+      29.317,
+      14.071
+    ],
+    "shell_XYZ": [
+      184.83,
+      127.28,
+      64.6543
+    ],
+    "stick_centres": 104.0
+  },
+  "editable_modifiers": 1208,
+  "errors": [],
+  "external_dependency_count": 0,
+  "external_fonts": [],
+  "external_libraries": 0,
+  "frame": 1,
+  "frame_119": {
+    "B.Case": [
+      0.0,
+      0.0,
+      -119.0
+    ],
+    "B36 • slide cover": [
+      0.0,
+      -52.27,
+      -216.63
+    ],
+    "B41 • cradle": [
+      0.0,
+      -38.1,
+      -166.38
+    ],
+    "P • quick panel": [
+      0.0,
+      -37.0,
+      18.0
+    ],
+    "PCB.1.Main | logic": [
+      0.0,
+      19.28,
+      6.37
+    ]
+  },
+  "frame_164": {
+    "B.Case": [
+      0.0,
+      0.0,
+      -258.0
+    ],
+    "B36 • slide cover": [
+      0.0,
+      -63.25,
+      -438.2
+    ],
+    "B41 • cradle": [
+      0.0,
+      -52.76,
+      -350.32
+    ],
+    "P • quick panel": [
+      0.0,
+      -67.0,
+      120.0
+    ],
+    "PCB.1.Main | logic": [
+      -5.0,
+      -27.72,
+      -173.63
+    ]
+  },
+  "frame_72": {
+    "B.Case": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "B36 • slide cover": [
+      0.0,
+      -52.25,
+      -69.2
+    ],
+    "B41 • cradle": [
+      0.0,
+      -33.76,
+      -14.32
+    ],
+    "P • quick panel": [
+      0.0,
+      -37.0,
+      18.0
+    ],
+    "PCB.1.Main | logic": [
+      0.0,
+      19.28,
+      6.37
+    ]
+  },
+  "frame_94": {
+    "B.Case": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "B36 • slide cover": [
+      0.0,
+      -52.25,
+      -84.68
+    ],
+    "B41 • cradle": [
+      0.0,
+      -33.76,
+      -47.32
+    ],
+    "P • quick panel": [
+      0.0,
+      -37.0,
+      18.0
+    ],
+    "PCB.1.Main | logic": [
+      0.0,
+      19.28,
+      6.37
+    ]
+  },
+  "materials": 47,
+  "mesh_graphics": 1,
+  "mesh_solids": 1429,
+  "model_objects": 1860,
+  "motion_axes": 32,
+  "mount_groups": 41,
+  "moving_contacts": {
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [],
+    "6": [],
+    "7": [],
+    "8": [],
+    "9": [],
+    "10": [],
+    "11": [],
+    "12": [],
+    "13": [],
+    "14": [],
+    "15": [],
+    "16": [],
+    "17": [],
+    "18": [],
+    "19": [],
+    "20": [],
+    "21": [],
+    "22": [],
+    "23": [],
+    "24": [],
+    "25": [],
+    "26": [],
+    "27": [],
+    "28": [],
+    "29": [],
+    "30": [],
+    "31": [],
+    "32": [],
+    "33": [],
+    "34": [],
+    "35": [],
+    "36": [],
+    "37": [],
+    "38": [],
+    "39": [],
+    "40": [],
+    "41": [],
+    "42": [],
+    "43": [],
+    "44": [],
+    "45": [],
+    "46": [],
+    "47": [],
+    "48": []
+  },
+  "moving_pair_count_per_sample": 215347,
+  "nonfinite": [],
+  "nonreturning": [],
+  "objects_by_type": {
+    "CURVE": 172,
+    "EMPTY": 219,
+    "FONT": 39,
+    "MESH": 1430
+  },
+  "orphan_parts": [],
+  "pcb": {
+    "1.Main": {
+      "envelope_mm": [
+        59.4,
+        59.13,
+        1.4
+      ],
+      "holes": 4,
+      "other_openings": 0,
+      "source": "D4 P1 S1 M3 M4 R1"
+    },
+    "2.IO": {
+      "envelope_mm": [
+        62.5,
+        25.38,
+        1.4
+      ],
+      "holes": 2,
+      "other_openings": 0,
+      "source": "D4 P1 S1"
+    },
+    "3.Panel": {
+      "envelope_mm": [
+        92.36,
+        42.53,
+        1.4
+      ],
+      "holes": 3,
+      "other_openings": 1,
+      "source": "D1 D4 P1"
+    },
+    "4.Encoder": {
+      "envelope_mm": [
+        22.57,
+        40.25,
+        1.4
+      ],
+      "holes": 3,
+      "other_openings": 1,
+      "source": "D4"
+    },
+    "5.Menu": {
+      "envelope_mm": [
+        27.75,
+        30.6,
+        1.4
+      ],
+      "holes": 2,
+      "other_openings": 0,
+      "source": "D4 P1 U4"
+    },
+    "6.RF": {
+      "envelope_mm": [
+        44.65,
+        27.16,
+        1.4
+      ],
+      "holes": 1,
+      "other_openings": 0,
+      "source": "D3"
+    },
+    "7.Ext": {
+      "envelope_mm": [
+        45.9,
+        12.97,
+        1.4
+      ],
+      "holes": 2,
+      "other_openings": 0,
+      "source": "D3 S2"
+    },
+    "8.Left": {
+      "envelope_mm": [
+        34.37,
+        16.718,
+        1.19
+      ],
+      "holes": 3,
+      "other_openings": 0,
+      "source": "D3 S1"
+    },
+    "9.Right": {
+      "envelope_mm": [
+        34.37,
+        16.718,
+        1.19
+      ],
+      "holes": 3,
+      "other_openings": 0,
+      "source": "D3 S1"
+    }
+  },
+  "pcb_surface_pairs": [],
+  "scenes": [
+    "01 | T20 • 2023.06",
+    "02 | PCB • paired faces",
+    "03 | Service • open housings",
+    "04 | Motion • teardown"
+  ],
+  "topology_errors": [],
+  "travel": {
+    "B6L.SL": 65.0,
+    "B6L.push": 0.61,
+    "B6R.SR": 65.0,
+    "B6R.push": 0.61,
+    "E10.Navigation wheel": 78.0,
+    "E20.nav": 0.5,
+    "E21.nav": 0.5,
+    "E22.nav": 0.5,
+    "GL.X | fore aft": 16.0,
+    "GL.Y | across": 14.0,
+    "GR.X | fore aft": 12.9999,
+    "GR.Y | across": 14.0,
+    "H10.trim": 0.53,
+    "H11.trim": 0.53,
+    "H12.trim": 0.53,
+    "H13.trim": 0.53,
+    "H20.Power": 0.41,
+    "P.K1.FBWA": 0.42,
+    "P.K2.ACRO": 0.42,
+    "P.K3.AUTO": 0.42,
+    "P.K4.LAND": 0.42,
+    "P.K5.CRUISE": 0.42,
+    "P.K6.QRTL": 0.42,
+    "P.L.S1": 75.0,
+    "P.R.S2": 75.0,
+    "P.S3.lever": 18.9999,
+    "P.S4.lever": 18.9999,
+    "SA | throw": 18.9999,
+    "SB | throw": 19.0,
+    "SC | throw": 19.0,
+    "SD | throw": 19.0,
+    "T29 | fold": 45.0
+  },
+  "unit_mm": 1.0000000474974513,
+  "unpacked_file_images": []
+}

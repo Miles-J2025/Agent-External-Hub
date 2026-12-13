@@ -1,0 +1,17 @@
+{
+  "file": "T20-motion.mp4",
+  "scene": "04 | Motion • teardown",
+  "width": 1200,
+  "height": 768,
+  "fps": 24,
+  "frames_decoded": 168,
+  "seconds": 7,
+  "unique_decoded_frames": 168,
+  "source": "Blender Cycles RGB PNG",
+  "max_samples": 10,
+  "encoding": "H.264 CRF 16 yuv420p",
+  "encoder": "9.0.2-essentials_build-www.gyan.dev",
+  "pixel_check": "Per-frame decoded RGB vs corresponding source render",
+  "worst_psnr_db": 41.9,
+  "mean_psnr_db": 43.14
+}
