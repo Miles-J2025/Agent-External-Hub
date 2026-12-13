@@ -1,0 +1,31 @@
+{
+  "preset": "nazgulf5v3-6s",
+  "hid": {
+    "axes": [
+      -1,
+      -0.75,
+      -0.5,
+      -0.25,
+      0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "buttons": 8388608
+  },
+  "base": {
+    "ticks": 702,
+    "roll250dps": 97.7483559425241,
+    "sha256": "0a31d2fbd613a51a1c3f14354769353d8d0bd30a5c2a1c9c243178ceb10f0687"
+  },
+  "again": {
+    "ticks": 702,
+    "roll250dps": 97.7483559425241,
+    "sha256": "0a31d2fbd613a51a1c3f14354769353d8d0bd30a5c2a1c9c243178ceb10f0687"
+  },
+  "center": {
+    "ticks": 702,
+    "roll250dps": 0,
+    "sha256": "a8cf1381abf0c1206ebb2da624715b740d86c369592ca94a99be4249fc18faa8"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "application_sha256": "7369d774b015682542be2648d2c1884ca61cff535b5bfc88f2c2395e5cb7223c",
+  "trials": [
+    {
+      "retained_armed": true,
+      "stop": "已上锁 · 4.582 s"
+    },
+    {
+      "retained_armed": true,
+      "stop": "已上锁 · 4.421 s"
+    },
+    {
+      "retained_armed": true,
+      "stop": "已上锁 · 4.688 s"
+    }
+  ],
+  "blur": "窗口失焦，已上锁 · 0.236 s",
+  "stall": "刷新中断 306 ms，已上锁 · 0.230 s"
+}

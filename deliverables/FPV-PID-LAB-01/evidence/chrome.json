@@ -1,0 +1,117 @@
+{
+  "application_sha256": "7369d774b015682542be2648d2c1884ca61cff535b5bfc88f2c2395e5cb7223c",
+  "channel": "chrome",
+  "mode": "isolated headless, simulated input",
+  "checks": [
+    {
+      "name": "offline cold start",
+      "result": {
+        "secure": true,
+        "hid": true,
+        "gamepad": true,
+        "wasm": true,
+        "viewport": [
+          1232,
+          753,
+          "webgl2"
+        ]
+      }
+    },
+    {
+      "name": "undo, apply is volatile, explicit save persists, factory restore",
+      "result": true
+    },
+    {
+      "name": "camera tilt and field of view round-trip",
+      "result": true
+    },
+    {
+      "name": "immersive camera fills the physical test viewport",
+      "result": true
+    },
+    {
+      "name": "single-variable live A/B and independent readout",
+      "result": "俯仰 D 46 → 0。回中反向峰值 14.5 → 83.1°/s，超调 0.0 → 53.7%。"
+    },
+    {
+      "name": "trace scrub, eight chart modes, invalid input rejected, CSV byte-identical after JSON import",
+      "result": {
+        "rows": 8800,
+        "B_csv_sha256": "761fa68e4f53f2fccc60fc789491ea57bf3a7dc01461d9d237aa2c5869d0cb2d"
+      }
+    },
+    {
+      "name": "reject two-field comparison, edit P and fly computed B",
+      "result": true
+    },
+    {
+      "name": "keyboard real-time flight, event dispatch to draw submission (excludes scan-out and USB)",
+      "result": {
+        "Frames": "308 / 60.2 FPS",
+        "FrameTime": "16.60 / 16.70 ms",
+        "Events": "22",
+        "Latency": "8.70 / 14.80 ms"
+      }
+    },
+    {
+      "name": "keyboard takeoff, pitch and exact final tick replay",
+      "result": {
+        "ticks": 20484,
+        "frames": 1281,
+        "max_z_m": 1.7564211
+      }
+    },
+    {
+      "name": "live gain event recorded and blocked from single-variable experiment",
+      "result": true
+    },
+    {
+      "name": "32 s FPV route, banked turn and finish",
+      "result": true
+    },
+    {
+      "name": "viewport layout from 390×844 to 1600×900",
+      "result": true
+    },
+    {
+      "name": "synthetic system calibration, polarity, ARM edge, timeout/disconnect, reconnect interlock",
+      "result": true
+    },
+    {
+      "name": "synthetic hid calibration, polarity, ARM edge, timeout/disconnect, reconnect interlock",
+      "result": true
+    },
+    {
+      "name": "no outbound web requests or uncaught JS errors",
+      "result": true
+    }
+  ],
+  "png": {
+    "home": {
+      "width": 1600,
+      "height": 900,
+      "sha256": "4952815d50ce2b91a26c235b3e91bf8ab37f94f13a1aabf1312ffa417958127c"
+    },
+    "rebound": {
+      "width": 1600,
+      "height": 900,
+      "sha256": "268613213a6fca1ebf0c01ada4342e9c1a849db798fd7b6dc1a95429710b1e15"
+    },
+    "flight": {
+      "width": 1600,
+      "height": 900,
+      "sha256": "3bdef7fa63560673309bb640c9f168ad21f57e0385d24dc51feb43844f390f7d"
+    },
+    "small": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "ca060d0c348117bb77dd2a7203d0849799888a81a2b679f60729bcfdb2b8f338"
+    },
+    "calibration-synthetic": {
+      "width": 1440,
+      "height": 900,
+      "sha256": "94792401f236bcb44d193f0aee99d57403b2861cde03fc31c80884bb7183214b"
+    }
+  },
+  "version": "159.0.8154.58"
+}

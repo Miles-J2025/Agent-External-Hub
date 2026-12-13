@@ -1,0 +1,78 @@
+{
+  "release": "https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/tag/FPV-PID-LAB-01-v1.0.0",
+  "source_commit": "22322ee62c1aaa561d5d6d42507681ffd684fcc2",
+  "acquisition": "Anonymous HTTPS download, archive and videos verified against pinned manifest. Fresh directory, isolated offline browser profiles, synthetic devices only.",
+  "manifest_sha256": "df1620a57503b5994bc1eac2e0403f955a1ece24fa9e43a3f664f7016507ac6f",
+  "archive_members_excluding_index": 217,
+  "release_and_rebuilt_html_sha256": "7369d774b015682542be2648d2c1884ca61cff535b5bfc88f2c2395e5cb7223c",
+  "recomputed_sha256": {
+    "core": "9f7903f9d816906c57dbfd4ec206bed5bbbb7985f4dbbfbe7603dd95f11236a2",
+    "physics": "0370200ce3f7fee6a5ef9dc017c4ca39c9a4647886c2631e3e7ff6e82cfdd68a",
+    "paths": "da2152cfc8f8a4437e5f4902b31c15db8ee227dea3b2226daa83f8d167026d29",
+    "experiments.csv": "c80b1082c0eb22dc346350f707907102a56593acbfbb4e08566966940211b5cf",
+    "oscillation.json": "d2c277315c57a05044c2e463fa9687c7900ec92ee19946413e8f5e875f0b45a3",
+    "rebound.csv": "dedb8f313738a70d24f12557bd9e3771317634a2b12c3f25ae590099a29bfc0b",
+    "rebound.json": "e1cac5290b05c3c5fd57798c107ab52c1e538d598eb5657bbe02ef83a85ba7c2"
+  },
+  "comparison": "core, physics, paths: stdout matches recorded data with LF newlines. Four experiment artifacts: byte-identical.",
+  "seek_investigation": {
+    "browser": "msedge",
+    "screen_px": [
+      1600,
+      900
+    ],
+    "zoom_seconds": 0.5,
+    "cursor_seconds": 0.954,
+    "plot_click_px": [
+      110,
+      53
+    ],
+    "trials": 30,
+    "immediate_still_at_cursor": 30,
+    "after_refresh_at_0_740_seconds": 30
+  },
+  "browser_test": "PR tests/browser.py waits for the plotted axis and refreshed cursor. Application bytes remain those of the published ZIP.",
+  "browser_test_sha256_lf": "0503ecca8a81adf488f161bc8c6ef80bcfe8347564555dc646364e79a8dc3ef7",
+  "browser_results": [
+    {
+      "browser": "msedge",
+      "version": "159.0.4402.55",
+      "passed": 15,
+      "B_replay": {
+        "rows": 8800,
+        "B_csv_sha256": "761fa68e4f53f2fccc60fc789491ea57bf3a7dc01461d9d237aa2c5869d0cb2d"
+      },
+      "keyboard_event_to_draw_submission": {
+        "Frames": "269 / 60.2 FPS",
+        "FrameTime": "16.60 / 16.70 ms",
+        "Events": "22",
+        "Latency": "9.40 / 14.10 ms"
+      },
+      "keyboard_flight": {
+        "ticks": 17865,
+        "frames": 1117,
+        "max_z_m": 1.7051263
+      }
+    },
+    {
+      "browser": "chrome",
+      "version": "159.0.8154.58",
+      "passed": 15,
+      "B_replay": {
+        "rows": 8800,
+        "B_csv_sha256": "761fa68e4f53f2fccc60fc789491ea57bf3a7dc01461d9d237aa2c5869d0cb2d"
+      },
+      "keyboard_event_to_draw_submission": {
+        "Frames": "271 / 60.2 FPS",
+        "FrameTime": "16.60 / 16.70 ms",
+        "Events": "22",
+        "Latency": "6.70 / 12.60 ms"
+      },
+      "keyboard_flight": {
+        "ticks": 18017,
+        "frames": 1127,
+        "max_z_m": 1.6761787
+      }
+    }
+  ]
+}

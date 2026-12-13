@@ -1,0 +1,81 @@
+{
+  "airframe": {
+    "name": "Kestrel 5 · 6S",
+    "id": "k5-1",
+    "mass": 0.68,
+    "wheelbase": 0.222,
+    "inertia": [
+      0.00225,
+      0.0027,
+      0.00435
+    ],
+    "rotorJ": 0.0000014,
+    "maxRpm": 26500,
+    "thrustN": 13.239,
+    "yawArm": 0.0135,
+    "motorUp": 0.015,
+    "motorDown": 0.019,
+    "loadCurve": 0.62,
+    "cells": 6,
+    "volts": 24.6,
+    "resistance": 0.032,
+    "currentFull": 31,
+    "drag": [
+      0.017,
+      0.019,
+      0.046
+    ],
+    "linearDrag": 0.055,
+    "damping": [
+      0.0026,
+      0.003,
+      0.004
+    ],
+    "angularDrag": 0.00016,
+    "floor": 0.075,
+    "radius": 0.155,
+    "gravity": 9.80665,
+    "rpmIdle": 0.055
+  },
+  "profile": {
+    "roll": {
+      "p": 45,
+      "i": 80,
+      "d": 40,
+      "ff": 120,
+      "dMin": 30,
+      "center": 160,
+      "max": 680,
+      "expo": 15
+    },
+    "pitch": {
+      "p": 47,
+      "i": 84,
+      "d": 46,
+      "ff": 125,
+      "dMin": 34,
+      "center": 160,
+      "max": 680,
+      "expo": 15
+    },
+    "yaw": {
+      "p": 75,
+      "i": 55,
+      "d": 0,
+      "ff": 180,
+      "dMin": 0,
+      "center": 140,
+      "max": 560,
+      "expo": 15
+    },
+    "gyroHz": 250,
+    "dHz": 95,
+    "tpa": 65,
+    "breakUs": 1350,
+    "tpaPD": 0,
+    "rpm": 3,
+    "notch": 0
+  },
+  "hz": 4000,
+  "rx": 250
+}

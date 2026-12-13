@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>航迹 FPV · 飞行与 PID 调试实验室</title>
+  <link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+<div id="desk">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 42 35" width="39" height="34" aria-hidden="true"><path fill="currentColor" d="M1 30 18 3h9L10 30zm14 0L30 6l10 16H29l-1.6-3L21 30z"/></svg>
+      航迹 <b>FPV</b>
+    </div>
+    <nav aria-label="工作模式">
+      <button id="free" aria-pressed="true" data-icon="fly">自由飞行</button>
+      <button id="lab" data-icon="flask" aria-pressed="false">对比实验</button>
+    </nav>
+    <div class="spacer"></div>
+    <button id="radio" data-icon="radio" title="连接和校准 T20 或通用手柄"><span id="radioName">连接遥控器</span></button>
+    <div class="divider"></div>
+    <button class="icon" id="audio" title="电机音效" aria-label="电机音效" data-icon="mute" aria-pressed="false"></button>
+    <button class="icon" id="settings" title="相机和场景" aria-label="相机和场景" data-icon="settings"></button>
+    <button class="icon" id="help" title="操作指南" aria-label="操作指南" data-icon="help"></button>
+    <button class="icon" id="full" title="沉浸全屏 (F)" aria-label="沉浸全屏" data-icon="full"></button>
+  </header>
+  <main>
+    <section id="work">
+      <div id="viewport">
+        <canvas id="scene" aria-label="机载第一视角"></canvas>
+        <canvas id="osd" aria-label="同步飞行仪表"></canvas>
+        <div id="overlap" hidden></div>
+        <div id="notice" role="status" hidden></div>
+        <button id="exitFull" class="icon" data-icon="exit" aria-label="退出全屏" title="退出全屏 (F)" hidden></button>
+      </div>
+      <div id="flightbar" class="bar">
+        <button class="primary" id="arm" data-icon="power">解锁 <kbd>空格</kbd></button>
+        <button id="reset" data-icon="reset">重置 <kbd>R</kbd></button>
+        <button id="demo" data-icon="play">试飞航线</button>
+        <button id="takeoff" hidden>练习起飞 <kbd>T</kbd></button>
+        <button id="replayLast" hidden>重飞我的记录</button>
+        <div class="spacer"></div>
+        <span class="sub" id="inputMode">键盘 · 美手</span>
+        <button id="diagToggle" data-icon="wave" aria-pressed="false">诊断</button>
+        <button id="sideToggle" class="icon" aria-label="收起调参台" title="收起调参台 (G)" data-icon="panel"></button>
+      </div>
+      <div id="playbar" class="bar" hidden>
+        <button id="play" data-icon="play" class="primary icon" aria-label="播放或暂停" title="播放或暂停 (空格)"></button>
+        <span id="elapsed" class="number">0.00</span>
+        <input id="timeline" type="range" aria-label="回放位置" min="0" max="2.2" step=".00025" value="0">
+        <span id="end" class="number">2.20 s</span>
+        <select id="speed" aria-label="回放速度">
+          <option value="0.1">0.1×</option><option value="0.25">0.25×</option>
+          <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+        </select>
+        <select id="view" aria-label="视图"><option value="split">双画面</option><option>A</option><option>B</option></select>
+        <button id="fromDemo" hidden>回到飞行</button>
+        <button id="diagPlay" data-icon="wave" class="icon" title="切换诊断" aria-label="切换诊断"></button>
+        <button id="logs" data-icon="export" title="下载输入、日志或载入记录">数据</button>
+      </div>
+      <section id="diagnostics" hidden>
+        <div id="plotHead">
+          <select id="channel" aria-label="诊断信号">
+            <option value="track">跟踪响应</option><option value="error">跟踪误差</option>
+            <option value="pid">控制项</option><option value="motor">电机与饱和</option>
+            <option value="input">四通道输入</option><option value="pose">机体姿态</option>
+            <option value="gyro">传感器</option><option value="fft">频谱</option>
+          </select>
+          <div id="legend"></div><div class="spacer"></div>
+          <select id="inspect" aria-label="明细轨迹" hidden><option value="a">明细 A</option><option value="b">明细 B</option></select>
+          <select id="zoom" aria-label="时间窗"><option value="0">全程</option><option value="2">2 s</option><option value=".5">500 ms</option><option value=".12">120 ms</option></select>
+          <button id="metricsHelp" class="icon" title="指标口径" aria-label="指标口径" data-icon="help"></button>
+        </div>
+        <div id="scope">
+          <div id="graphWrap"><canvas id="plot" aria-label="同步诊断曲线，单击定位"></canvas></div>
+          <div id="scores"></div>
+        </div>
+        <div id="readout" class="number"></div>
+      </section>
+    </section>
+    <aside id="tune">
+      <section id="labSetup" hidden>
+        <div class="row between"><h2>实验输入</h2><button id="options" class="plain" data-icon="settings">条件</button></div>
+        <div class="row"><select id="test" aria-label="实验场景">
+          <option value="step">阶跃与回中</option><option value="load">持续扰动</option>
+          <option value="sweep">扫频跟踪</option><option value="punch">拉升与转向</option>
+          <option value="roll">拉升翻滚</option><option value="course">穿门航线</option>
+          <option value="hover">平杆悬停</option><option value="live">我的飞行</option>
+        </select><button id="runA">重录 A</button></div>
+        <p id="summary"></p>
+      </section>
+      <div class="row between"><h2 id="tuneTitle">飞控调参</h2><span id="dirty">已应用</span></div>
+      <div class="tabs" id="axes" aria-label="选择控制轴">
+        <button data-index="0">横滚</button><button data-index="1" aria-pressed="true">俯仰</button><button data-index="2">偏航</button>
+      </div>
+      <div class="tabs underline" id="page" aria-label="参数组">
+        <button data-page="pid" aria-pressed="true">PID + FF</button><button data-page="rates">Rates</button><button data-page="filter">滤波 / TPA</button>
+      </div>
+      <div id="adjustments"></div>
+      <div class="row tools">
+        <button id="undo" title="撤销上次调整" data-icon="undo">撤销</button>
+        <button id="factory" title="将整套默认值载入编辑区">恢复默认</button>
+        <button id="save" data-icon="save" title="保存当前编辑值到此设备">保存</button>
+      </div>
+      <div id="applyArea"><button id="apply" class="primary wide">应用参数</button></div>
+      <section id="compare" hidden>
+        <div id="difference"></div>
+        <div class="row"><button id="clone">还原 A</button><button class="primary" id="compareB">同杆量重飞 B</button></div>
+        <div class="row between"><button class="plain" id="suggest">试一组单项对比</button>
+          <button class="plain" id="flyB" hidden>带 B 试飞 →</button></div>
+        <p id="finding"></p>
+      </section>
+      <section id="quick">
+        <div class="row between"><h3>开始飞行</h3><button class="plain" id="keys">全部按键</button></div>
+        <div class="guide">
+          <span><kbd>W</kbd> <kbd>S</kbd> 油门</span><span><kbd>↑</kbd> <kbd>↓</kbd> 俯仰</span>
+          <span><kbd>A</kbd> <kbd>D</kbd> 偏航</span><span><kbd>←</kbd> <kbd>→</kbd> 横滚</span>
+        </div>
+        <p>空格解锁，按 T 练习起飞。H 置悬停油门，回中后保持当前倾角。</p>
+        <button id="tryAB" class="wide" data-icon="flask">体验回弹对比</button>
+      </section>
+      <section id="rig"><div class="row between"><span>Kestrel 5 · 6S</span><button class="plain" id="machine">机型参数</button></div></section>
+    </aside>
+  </main>
+  <footer>
+    <span id="filename">index.html</span><span>Betaflight 4.5.1</span><span>4 kHz</span>
+    <span class="spacer"></span><span id="state"></span><button class="plain" id="fps" title="查看最近一次飞行的性能">性能</button>
+  </footer>
+</div>
+<dialog id="dialog">
+  <div class="row between modalTitle"><h2 id="dialogTitle"></h2><button id="close" class="icon" data-icon="close" aria-label="关闭"></button></div>
+  <div id="content"></div>
+</dialog>
+<noscript>请启用 JavaScript，并用最新版 Edge 或 Chrome 打开本文件。</noscript>
+<script src="app/controller.js"></script>
+<script src="app/course.js"></script>
+<script src="app/config.js"></script>
+<script src="app/world.js"></script>
+<script src="app/sim.js"></script>
+<script src="app/experiments.js"></script>
+<script src="app/analysis.js"></script>
+<script src="app/radio.js"></script>
+<script src="app/terrain.js"></script>
+<script src="app/scene.js"></script>
+<script src="app/instruments.js"></script>
+<script src="app/ui.js"></script>
+</body>
+</html>

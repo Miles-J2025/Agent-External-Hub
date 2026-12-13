@@ -1,0 +1,8 @@
+PASS battery sag, equal rotors and 19 ms decay {"loadedV":21.584043,"remaining":0.367879}
+PASS 90 deg pitch rotates thrust into horizontal acceleration only {}
+PASS seven alternate hover seeds {"seconds":10,"throttle":0.2665,"noiseOff_dz_m":-0.13498,"maxAbsZ_m":0.010544,"maxLateral_m":0.093689}
+PASS takeoff, one hot event, exact 250 us stop and reload {"height_m":1.512975,"tick":19189}
+PASS continuous yaw and unit attitude {"end_deg":[-0.003686,-0.000318,38.377454]}
+PASS camera/pose synchronization, expected folding for a narrow line (not measured display refresh) {"bodyPeak_Hz":23.4375,"resolution_Hz":0.9765625,"aliases":[{"fps":24,"count":53,"maxError":1.1102230246251565e-16,"folded_Hz":0.5625},{"fps":30,"count":66,"maxError":1.1102230246251565e-16,"folded_Hz":6.5625},{"fps":60,"count":132,"maxError":1.1102230246251565e-16,"folded_Hz":23.4375},{"fps":90,"count":198,"maxError":2.220446049250313e-16,"folded_Hz":23.4375},{"fps":120,"count":264,"maxError":2.220446049250313e-16,"folded_Hz":23.4375},{"fps":144,"count":317,"maxError":1.1102230246251565e-16,"folded_Hz":23.4375}]}
+PASS all gate apertures and posts, ground impact, flight bounds {}
+PASS gyro clipping flagged {"raw":1999.938965}

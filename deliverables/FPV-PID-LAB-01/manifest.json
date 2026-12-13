@@ -1,0 +1,417 @@
+{
+  "task": "FPV-PID-LAB-01",
+  "issue": "https://github.com/Miles-J2025/Agent-External-Hub/issues/12",
+  "version": "1.0.0",
+  "tag": "FPV-PID-LAB-01-v1.0.0",
+  "release": "https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/tag/FPV-PID-LAB-01-v1.0.0",
+  "source": "https://github.com/zhaozhongyu094-afk/Agent-External-Hub/tree/FPV-PID-LAB-01-v1.0.0/deliverables/FPV-PID-LAB-01",
+  "publisher": "zhaozhongyu094-afk",
+  "license": "GPL-3.0-or-later",
+  "notices": "SOURCES.md, COPYING and licenses/",
+  "application": {
+    "name": "航迹FPV飞行与PID调试实验室.html",
+    "bytes": 237585,
+    "sha256": "7369d774b015682542be2648d2c1884ca61cff535b5bfc88f2c2395e5cb7223c",
+    "distribution": "inside FPV-PID-LAB-01-v1.0.0.zip",
+    "entry": "航迹FPV飞行与PID调试实验室.html",
+    "platform": "Windows 64-bit, Edge or Chrome, WebGL 2 with Canvas 2D fallback"
+  },
+  "assets": [
+    {
+      "name": "FPV-PID-LAB-01-v1.0.0.zip",
+      "bytes": 597171,
+      "sha256": "6df6a2728020966cb65d0936cb40a7c7afda4c7e77a811d21978bffed9818312",
+      "url": "https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/FPV-PID-LAB-01-v1.0.0/FPV-PID-LAB-01-v1.0.0.zip",
+      "type": "offline HTML, editable source, compilation inputs, tests, examples, notices, files.json",
+      "license": "GPL-3.0-or-later plus notices in source/lab/licenses"
+    },
+    {
+      "name": "FPV-PID-LAB-01-flight.mp4",
+      "bytes": 50684801,
+      "sha256": "87ea8011978d39351c5a29441a67838d8132980d9a1bbd0a9bc846194c24a6ea",
+      "url": "https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/FPV-PID-LAB-01-v1.0.0/FPV-PID-LAB-01-flight.mp4",
+      "type": "FPV flight recording",
+      "license": "Original screen recording for public viewing, download, verification and project archival. Simulation code GPL-3.0-or-later.",
+      "width": 1600,
+      "height": 900,
+      "fps": 30,
+      "seconds": 32.0,
+      "frames": 960,
+      "audio": false
+    },
+    {
+      "name": "FPV-PID-LAB-01-AB.mp4",
+      "bytes": 6101680,
+      "sha256": "251d253516f2cdd989860539dc9f96f82272c276815d6e6ec88a51a156ecbe56",
+      "url": "https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/FPV-PID-LAB-01-v1.0.0/FPV-PID-LAB-01-AB.mp4",
+      "type": "PID A/B recording",
+      "license": "Original screen recording for public viewing, download, verification and project archival. Simulation code GPL-3.0-or-later.",
+      "width": 1600,
+      "height": 900,
+      "fps": 30,
+      "seconds": 8.8,
+      "frames": 264,
+      "audio": false
+    }
+  ],
+  "machine": "model/kestrel5.json",
+  "controlHz": 4000,
+  "receiverHz": 250,
+  "seed": 10517,
+  "controller": {
+    "version": "Betaflight 4.5.1 control subset",
+    "sourceCommit": "77d01ba3b76a22909d5f09cb0628820141f95eaa",
+    "wasiSDK": "25.0",
+    "wasmSha256": "8defa53d3d70b62e4c546e3ac9b0ebfd9d528f9444c9914a5b2b43dad1366a88",
+    "adapter": "controller/lab.c, controller/bf_stubs.c and controller/single_thread.h",
+    "upstreamGlueCommit": "d395b040b13f81ffeb3cafc79a513fe212096625"
+  },
+  "reproduction": {
+    "open": "解压后在 Edge / Chrome 打开 航迹FPV飞行与PID调试实验室.html。空格解锁，T 起飞，或点体验回弹对比。",
+    "lab": "source/lab",
+    "bf": "source/bf451",
+    "appBuild": "node tools/build.mjs",
+    "controllerBuild": "python tools/build-controller.py ../bf451 <wasi-sdk-25-directory>",
+    "test": [
+      "node tests/core.mjs",
+      "node tests/physics.mjs",
+      "node tests/paths.mjs",
+      "node tests/experiments.mjs build/experiments"
+    ],
+    "verify": "python tools/verify.py <download-directory> --manifest <manifest.json>",
+    "internalFileIndex": "files.json (inside archive, 217 indexed files)"
+  },
+  "scope": "Simulation only. No serial, radio transmission, real FC writes or hardware validation. Jumper T20 hardware was unavailable. Gamepad and EdgeTX Classic HID paths tested with synthetic input.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 68,
+      "sha256": "ae827509c7759fa4f21dc24ec87302dacbf9d40e5471a05f3e80a6849fde619f"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 42,
+      "sha256": "fd7b62453d1f5a8ae39b196c9999f47c0ba8611a1ad18f985bc95bfb3a8915fc"
+    },
+    {
+      "path": "COPYING",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7239,
+      "sha256": "7a6c71102c0d874ac4727bebd8573c2b3086c12e378996b189d4ad4ca91cf905"
+    },
+    {
+      "path": "SOURCES.md",
+      "bytes": 4273,
+      "sha256": "b55518f70978199d0042781d6246237353c8cb91b68bdc94748e78ba84f8e905"
+    },
+    {
+      "path": "app/analysis.js",
+      "bytes": 4245,
+      "sha256": "06ce9e8a33fa54d9dd9d8b94ef0580881fcb8da3674f5492a3039b2b6aa68322"
+    },
+    {
+      "path": "app/config.js",
+      "bytes": 4808,
+      "sha256": "77aa509e49b3978760c87f98795a3a9fef878c1fbe40f5691ba83a076682c51f"
+    },
+    {
+      "path": "app/controller.js",
+      "bytes": 74652,
+      "sha256": "d995535465041ded3d2a182645ff1718e720290eb6d99dc7f29b12e9ed335319"
+    },
+    {
+      "path": "app/course.js",
+      "bytes": 21449,
+      "sha256": "cbe3f3e7a3f26b0893e9eb345e2a1c5b603b44ae232d05a50e911d7f2e5caa1e"
+    },
+    {
+      "path": "app/experiments.js",
+      "bytes": 5888,
+      "sha256": "0e1b40cc7a8121092235430ec4425a8164e9c1043072ec5c7aa7ce12fe01e381"
+    },
+    {
+      "path": "app/instruments.js",
+      "bytes": 12365,
+      "sha256": "19cd40a52d6eac3aa863eadfe9bfe480d171112b30e8fabc7ae9436bd0a0a7b0"
+    },
+    {
+      "path": "app/radio.js",
+      "bytes": 7297,
+      "sha256": "22b276cc8fe3aabb4fc8add8f14c78d3bf1a49db541c6b5c5f01124f0b4b6b65"
+    },
+    {
+      "path": "app/scene.js",
+      "bytes": 9858,
+      "sha256": "0a645d7fc20f2a51497a5419040b68261ff066e67804eb71b2925bdf57867a79"
+    },
+    {
+      "path": "app/sim.js",
+      "bytes": 10154,
+      "sha256": "ddda3e3131f678327a9be5626a81c1de0736afe553b9bc168caf03917e330315"
+    },
+    {
+      "path": "app/style.css",
+      "bytes": 14942,
+      "sha256": "ac1b3ad20ff5c7d84ea2d2446a0e474513d43b17c3d7d5ef0125bda4d820865e"
+    },
+    {
+      "path": "app/terrain.js",
+      "bytes": 8591,
+      "sha256": "7d3f0427cca4e12685124477a4e93c05b1812362189aa83bc85e101507ebcc64"
+    },
+    {
+      "path": "app/ui.js",
+      "bytes": 52141,
+      "sha256": "18548af6497f43017f2f26a0371030ef1a34d8bab9d400f2191937037409b9f1"
+    },
+    {
+      "path": "app/world.js",
+      "bytes": 2344,
+      "sha256": "963d5a973ddf5b0477e14832c6ebad5bc0cb167d9221e8b80b9a290a4d3c6c85"
+    },
+    {
+      "path": "build.cmd",
+      "bytes": 100,
+      "sha256": "00e9ae650babfa249731a58783d66a87bd8936837ffaebf5db885ff7c874d55c"
+    },
+    {
+      "path": "controller/bf_stubs.c",
+      "bytes": 8733,
+      "sha256": "53e37d61d238f6fd686ab3253bb6c2251e54d1ffdf55323ed90e62b8e1b42cf6"
+    },
+    {
+      "path": "controller/lab.c",
+      "bytes": 9891,
+      "sha256": "8ef912c69931fcf7ddb5f635ad8386f666ae37f107f83205c70f8cc3eaad18ac"
+    },
+    {
+      "path": "controller/single_thread.h",
+      "bytes": 425,
+      "sha256": "85dbe4c3cda33c8df2b30a96d35bdb4a1f607d4e083cdb63052ca30dd71d7b67"
+    },
+    {
+      "path": "docs/T20接入与验收.md",
+      "bytes": 5930,
+      "sha256": "632012a11c929434323460b0f647b1a6ce431639655a9dde086dfb03149d11c0"
+    },
+    {
+      "path": "docs/动力学与控制器.md",
+      "bytes": 9151,
+      "sha256": "a95ad2a62989f318359788fc268941154cf3cb7417d7d44679be2b6b22ceb20d"
+    },
+    {
+      "path": "docs/实验与实测.md",
+      "bytes": 7676,
+      "sha256": "6afab13b2fbb9e28e063682489dfccf49689fd6e8b15313524b9dbbdb5e4d9ee"
+    },
+    {
+      "path": "docs/快速开始.md",
+      "bytes": 2360,
+      "sha256": "a0545725e3f6870be374e1c39458e62157a713c4a1b17ab6a2a1e2cbdd8d6499"
+    },
+    {
+      "path": "docs/选型与实跑.md",
+      "bytes": 6757,
+      "sha256": "c61c0304fc62c4e2c1d95581c05267564e7cdb5f259c6412ea26d51d0625b2e6"
+    },
+    {
+      "path": "docs/验收设计.md",
+      "bytes": 2129,
+      "sha256": "a5e4b6e07cf8e0bd99f4ad863c4b67541200328689e175dd0b60acd3587d3c7a"
+    },
+    {
+      "path": "evidence/candidate.json",
+      "bytes": 658,
+      "sha256": "1a09de72ecda95139a31496e12f254b51132b269d1721457d46778768276228f"
+    },
+    {
+      "path": "evidence/chrome.json",
+      "bytes": 3237,
+      "sha256": "05eeb701da956f7454c045bdce2ad82fd1d8e2509446b6c16487f23fb11031bc"
+    },
+    {
+      "path": "evidence/core.txt",
+      "bytes": 1196,
+      "sha256": "9f7903f9d816906c57dbfd4ec206bed5bbbb7985f4dbbfbe7603dd95f11236a2"
+    },
+    {
+      "path": "evidence/edge.json",
+      "bytes": 3238,
+      "sha256": "768ad24969e766c80b27554918e9537d68c385d5608324a5c4d92658f1397e07"
+    },
+    {
+      "path": "evidence/experiments.csv",
+      "bytes": 17029,
+      "sha256": "c80b1082c0eb22dc346350f707907102a56593acbfbb4e08566966940211b5cf"
+    },
+    {
+      "path": "evidence/experiments.txt",
+      "bytes": 614,
+      "sha256": "bfd9735f60318436ecd0a4597a44aab78b05db1e34b77f0b731b018aa04808ba"
+    },
+    {
+      "path": "evidence/gsfpv.json",
+      "bytes": 627,
+      "sha256": "f666c0aa96a55892fec9e48851fa0b159d84b9d4a2e2aeb33cabbc4c1745b8c7"
+    },
+    {
+      "path": "evidence/keyboard.json",
+      "bytes": 459,
+      "sha256": "f047202cb8b736c76ef1c62e531e3d58ae0fa152c9d55f881a69b92706260bea"
+    },
+    {
+      "path": "evidence/oscillation.json",
+      "bytes": 12709,
+      "sha256": "d2c277315c57a05044c2e463fa9687c7900ec92ee19946413e8f5e875f0b45a3"
+    },
+    {
+      "path": "evidence/paths.csv",
+      "bytes": 905,
+      "sha256": "da2152cfc8f8a4437e5f4902b31c15db8ee227dea3b2226daa83f8d167026d29"
+    },
+    {
+      "path": "evidence/physics.txt",
+      "bytes": 1205,
+      "sha256": "0370200ce3f7fee6a5ef9dc017c4ca39c9a4647886c2631e3e7ff6e82cfdd68a"
+    },
+    {
+      "path": "evidence/rebound.csv",
+      "bytes": 32919,
+      "sha256": "dedb8f313738a70d24f12557bd9e3771317634a2b12c3f25ae590099a29bfc0b"
+    },
+    {
+      "path": "evidence/rebound.json",
+      "bytes": 12709,
+      "sha256": "e1cac5290b05c3c5fd57798c107ab52c1e538d598eb5657bbe02ef83a85ba7c2"
+    },
+    {
+      "path": "index.html",
+      "bytes": 9114,
+      "sha256": "ce340c6da55eafc064f6685f2acccde8d79bfa61dc119ce95a1bc55a024359ed"
+    },
+    {
+      "path": "licenses/llvm-compiler-rt.txt",
+      "bytes": 16708,
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    {
+      "path": "licenses/wasi-LICENSE-MIT.txt",
+      "bytes": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "path": "licenses/wasi-LICENSE.txt",
+      "bytes": 910,
+      "sha256": "2711a8b5a5cdfef0e639f96c1aca12ae23d7d64a02d0507f1bdf14d2b27bbc3a"
+    },
+    {
+      "path": "licenses/wasi-libc-bottom-half-cloudlibc-LICENSE.txt",
+      "bytes": 1292,
+      "sha256": "c8b789cf5a746611e6300a0cc7750dbf92b61912a709d04e639245f7290656d0"
+    },
+    {
+      "path": "licenses/wasi-libc-top-half-musl-COPYRIGHT.txt",
+      "bytes": 6204,
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+    },
+    {
+      "path": "model/kestrel5.json",
+      "bytes": 1317,
+      "sha256": "9d92a060b3a244c11366ba9ab0e88010de2538e1dceade2b6ee1a0497a36f793"
+    },
+    {
+      "path": "requirements-test.txt",
+      "bytes": 177,
+      "sha256": "a8255bb6e3da62e5063efd6caea0d8099b0a223405a3463d92cc10b214f5b832"
+    },
+    {
+      "path": "start.cmd",
+      "bytes": 46,
+      "sha256": "4b33bfe3491944699a2a82bacf85c822a9fb5154f103bdad007daecf8b72f684"
+    },
+    {
+      "path": "tests/browser.py",
+      "bytes": 13763,
+      "sha256": "38b931392f3859e29c18f3141ad0ea026753b93a12d84d606e1418adc5059be8"
+    },
+    {
+      "path": "tests/core.mjs",
+      "bytes": 9115,
+      "sha256": "3148b5321e2c3cedfc6cc8cdb6ad9a7d003ed0f7dde5b3e361ef1fd9e0459719"
+    },
+    {
+      "path": "tests/experiments.mjs",
+      "bytes": 4753,
+      "sha256": "297dcf9a35930642f3903cc7684c51d9e570edc0cdafbcd03bb1bd9bec9326e9"
+    },
+    {
+      "path": "tests/keyboard.py",
+      "bytes": 2482,
+      "sha256": "4fea01e64f93ac604436b5ca40fe0400e975e95ec8de4ef39c2a52f100e22840"
+    },
+    {
+      "path": "tests/paths.mjs",
+      "bytes": 1908,
+      "sha256": "a0b6c6dd91863df01c7bb190defaea74cd20eb7c0078b8d0ab80f094e50edfd4"
+    },
+    {
+      "path": "tests/physics.mjs",
+      "bytes": 4916,
+      "sha256": "38b3ad5c237c439676ec9ca6e4843c20a978c093f2e35d9e82d3d0dc2e899227"
+    },
+    {
+      "path": "tools/build-controller.py",
+      "bytes": 4403,
+      "sha256": "09e51bd419b5b04f1e2337e5f2809377e918cc556280fa1d9edc9d353f6dd8fb"
+    },
+    {
+      "path": "tools/build.mjs",
+      "bytes": 1350,
+      "sha256": "d4e278f7364567e307a912d095f388317eb37b401a3e135b6b33a5da20953143"
+    },
+    {
+      "path": "tools/capture.py",
+      "bytes": 5317,
+      "sha256": "9469c22b7f51aa42bcd49ac72bb7cfcf9f500965cac6fa60cf1dae6a55b437da"
+    },
+    {
+      "path": "tools/engine.mjs",
+      "bytes": 245,
+      "sha256": "631334a7b5b946827f2a2dca1b1f3238c060d6a4349b5a245088dc44e06cdaaa"
+    },
+    {
+      "path": "tools/package.py",
+      "bytes": 2857,
+      "sha256": "c64428456fe6118689833528292ac64b52eba968f25e2c1c8509b7bbc64972fd"
+    },
+    {
+      "path": "tools/pilot.mjs",
+      "bytes": 4254,
+      "sha256": "a00e64a621843922cdc448964055163574e6a37600bc52cb63d3f3f096b32313"
+    },
+    {
+      "path": "tools/probe-gsfpv.mjs",
+      "bytes": 1857,
+      "sha256": "b387b019758bae23dd079fe8b134143d37cbcdcaa9be90059e9efa79b955a36b"
+    },
+    {
+      "path": "tools/probe-webfpv.mjs",
+      "bytes": 2150,
+      "sha256": "2016c6a3a6e5e773a33f5af340ed3ef347d36eea5d39eb29fb56b312e0d0076a"
+    },
+    {
+      "path": "tools/serve.mjs",
+      "bytes": 1010,
+      "sha256": "e7835344d4f9e8002fbccbfa35e38d718068066ac7dd3ef625a5dfb1f67ee0bd"
+    },
+    {
+      "path": "tools/verify.py",
+      "bytes": 2734,
+      "sha256": "efe5151c845d3ff021c889c8ced342ebbbbc6f5e1ed7f86ab877ab4f23d871cb"
+    }
+  ]
+}
