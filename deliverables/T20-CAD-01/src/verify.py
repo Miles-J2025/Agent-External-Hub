@@ -79,6 +79,33 @@ def open_hits(pairs):
     return hits
 
 
+def crossings(me):
+    """Non-adjacent triangle crossings within one connected component.
+
+    Repeated pins and moulded package details may comprise separate closed
+    volumes which meet each other. Do not confuse these with a twisted shell.
+    """
+    me.calc_loop_triangles()
+    tri = [tuple(face.vertices) for face in me.loop_triangles]
+    vertices = [v.co for v in me.vertices]
+    tree = BVHTree.FromPolygons(vertices, tri, all_triangles=True)
+    candidates = [(a, b) for a, b in tree.overlap(tree) if a < b and set(tri[a]).isdisjoint(tri[b])]
+    if not candidates:
+        return 0
+    parent = list(range(len(vertices)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for a, b, c in tri:
+        parent[find(a)] = find(b)
+        parent[find(c)] = find(b)
+    return sum(find(tri[a][0]) == find(tri[b][0]) for a, b in candidates)
+
+
 def audit():
     members = [o for o in objects.values() if belongs(o)]
     outside = [
@@ -115,6 +142,19 @@ def audit():
             issues.append([o.name, wrong, loose, round(vol, 6)])
         bm.free()
     report["topology_errors"] = issues
+    graph = bpy.context.evaluated_depsgraph_get()
+    report["component_crossings"] = {}
+    for stage in ("base", "evaluated"):
+        results = {}
+        for obj in solids:
+            data = obj.data if stage == "base" else obj.evaluated_get(graph).data
+            count = crossings(data)
+            if count:
+                results[obj.name] = count
+        report["component_crossings"][stage] = results
+    report["component_scope"] = (
+        "Frame 1, non-adjacent triangles within one connected mesh component. Separate islands in one package excluded."
+    )
     report["absolute_file_browser_directories"] = sum(
         1
         for screen in bpy.data.screens
@@ -215,7 +255,7 @@ def audit():
         "Base solids, excluding pixel faces. Evaluated mesh surfaces for boards and keyed controls. 0.015 mm AABB threshold. No cable flex, full containment, tolerance, force or continuous sweep certification."
     )
     errors = []
-    if issues or outside or report["nonfinite"]:
+    if issues or outside or report["nonfinite"] or any(report["component_crossings"].values()):
         errors.append("topology/hierarchy")
     if any(
         report[k]

@@ -95,7 +95,7 @@ class Board:
             z + h / 2,
             z - h / 2,
             "FR4",
-            0.06,
+            0.004 if key == "3.Panel" else 0.06,
             side="FR4 edge",
         )
         for i, (x, y, r) in enumerate(holes):

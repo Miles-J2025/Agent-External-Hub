@@ -15,6 +15,7 @@ from core import (
     circ,
     cos,
     cyl,
+    densify,
     group,
     joint,
     line,
@@ -40,10 +41,11 @@ def sector(name, parent, center, r, h, angle, width, mat, inner=False):
     # Thin moving guards, developed along an arc, with real stick windows.
     x, y, z = center
     Y = r * radians(angle)
-    outline = rect(0, 0, width, Y * 2, 1.95)
-    holes = [circ(0, 0, 2.8, 32)] if inner else [rect(0, 0, 24.3, 7.9, 0.55)]
+    # Sample the perimeter too, so each rim follows the developed arc.
+    outline = densify(rect(0, 0, width, Y * 2, 1.95), 0.93)
+    holes = [circ(0, 0, 2.8, 32)] if inner else [densify(rect(0, 0, 24.3, 7.9, 0.55), 0.91)]
     obj = sheet(
-        name, parent, outline, holes, r, r - h, mat, 0.085, step=1.55, origin=(0, 0, 0), smooth=True
+        name, parent, outline, holes, r, r - h, mat, 0.065, step=1.02, origin=(0, 0, 0), smooth=True
     )
     for v in obj.data.vertices:
         a, b, rad = v.co
@@ -147,7 +149,7 @@ def carriage(root, s):
         for dx in (-24, 24)
         for dy in (-23.1, 23.1)
     ]
-    sheet(p + ".01 | keeper", g, square, holes, 12.35, 9.8, "Gate", 0.22)
+    sheet(p + ".01 | keeper", g, square, holes, 12.35, 9.8, "Gate", 0.15)
     # A circular face plate with faceted window and an inboard access scallop.
     window = path(
         [
@@ -276,7 +278,7 @@ def carriage(root, s):
             q = x - 20.3 + 4.3 * i
             a = p + f".brake{i + 1}"
             # bent steel leaves
-            outline = rect(q, y, 3.95, 39.82, 1.6, 6)
+            outline = densify(rect(q, y, 3.95, 39.82, 1.6, 6), 0.72)
 
             def bend(X, Y):
                 return -11.85 - 3.55 * exp(-(((Y - y) / 9.2) ** 2))

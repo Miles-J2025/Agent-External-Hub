@@ -9,12 +9,17 @@
     "06 • Open": 119,
     "07 • Exploded": 164
   },
-  "base_faces": 280015,
-  "base_vertices": 263978,
+  "base_faces": 287387,
+  "base_vertices": 268018,
   "blender": "5.2.4 LTS",
   "cameras": 18,
   "check_scope": "Base solids, excluding pixel faces. Evaluated mesh surfaces for boards and keyed controls. 0.015 mm AABB threshold. No cable flex, full containment, tolerance, force or continuous sweep certification.",
   "collections": 36,
+  "component_crossings": {
+    "base": {},
+    "evaluated": {}
+  },
+  "component_scope": "Frame 1, non-adjacent triangles within one connected mesh component. Separate islands in one package excluded.",
   "dimension_mm": {
     "assembly_XYZ": [
       186.9269,

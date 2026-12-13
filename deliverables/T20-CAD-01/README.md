@@ -4,14 +4,19 @@
 
 以 RcBoy 开箱和拆机中可互相核对的 2.4 GHz T20 为基线。外观识别点是折叠短棒、单 SMA、银色提手与黑色摇杆框。内装使用绿色板组，右杆背面可见双金属摩擦片。保留原样机的六键文字和屏幕朝向，屏上内容为自绘示例。排除 T20S 的其他摇杆组件、V2 风扇、Gemini 双天线和后期黑色替换板。
 
-## 源码检查点
+## [下载 v1.0.0](https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/tag/T20-CAD-01-v1.0.0)
 
-四个场景、内部装配、板组及拆解关键帧已经可以从本目录重建。高分辨率渲染与公开下载包正在制作，当前检查点先提供源文件和实测记录。
+推荐先打开主工程。全套文件见 [manifest.json](manifest.json)。下载文件放入同一目录后，可运行 `python src/verify_files.py downloads` 做离线校验。
 
-```sh
-blender -b -t 3 --factory-startup --disable-autoexec --python-exit-code 7 -P src/build.py -- --out out
-blender -b -t 3 --factory-startup --disable-autoexec --python-exit-code 7 out/T20.blend -P src/render.py -- --out out --views 1,11,16 --width 960 --samples 6
-```
+| 直接下载 | 内容 | 字节数 | SHA256 |
+|---|---|---:|---|
+| [Blender 主工程](https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/T20-CAD-01-v1.0.0/T20-2023-06.blend) | 四场景与完整拆解时间线 | 4918594 | `1227b4eb880fd546e03cf908b8160a8b442352a7c30769a7c3213a083cdeb96c` |
+| [GLB 通用模型](https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/T20-CAD-01-v1.0.0/T20-2023-06.glb) | 米制层级与 48 帧操作动作 | 41750408 | `8cbaa39867111f8f3838c8983a025e7bc56abb8839512e85354235349e33675b` |
+| [整机封面](https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/T20-CAD-01-v1.0.0/T20-hero.png) | 2560 × 2125 原尺寸 PNG | 4703606 | `78d756f2ac563d353966650ce1bbbb9a2ab6cb3b9b7326bac5a6fb8c5a521e85` |
+| [17 张渲染图](https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/T20-CAD-01-v1.0.0/T20-previews.zip) | 外观、内部、板组正反面、局部与爆炸图 | 55637901 | `3a8e56d1beb946b282715cd52fd7d3f83be6d47448760cc2aef4cb18109462b0` |
+| [7 秒拆解](https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/T20-CAD-01-v1.0.0/T20-motion.mp4) | 1200 × 768，24 fps，H.264 | 2291124 | `a503fb05075032679b70ad2df6717d577184801442aec209a3ee0ca2f0adfd57` |
+
+![Jumper T20 整机及操作件](https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/T20-CAD-01-v1.0.0/T20-hero.png)
 
 ## 打开与编辑
 

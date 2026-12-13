@@ -2,6 +2,8 @@
 
 from math import exp
 from core import (
+    PARTS,
+    V,
     add_ring,
     circ,
     cos,
@@ -295,6 +297,66 @@ def skin(parent, face):
         repair=True,
         sharp=42,
     )
+
+
+def finish_normals():
+    """Fair highlights around the two wells without moving mounting surfaces.
+
+    A constrained triangulation can make a ridge look stepped under a strip
+    light. Average normals over smooth neighbours, leaving hard splits alone.
+    """
+    for key in ("F01.Front tub", "B01.Rear tub"):
+        data = PARTS[key].data
+        normals = [v.normal.copy() for v in data.vertices]
+        neighbours = [[] for _ in normals]
+        protected = set()
+        for edge in data.edges:
+            a, b = edge.vertices
+            if edge.use_edge_sharp or normals[a].dot(normals[b]) < 0.75:
+                protected.update((a, b))
+            if (data.vertices[a].co - data.vertices[b].co).length < 2.52:
+                neighbours[a].append(b)
+                neighbours[b].append(a)
+        for p in data.polygons:
+            if not p.use_smooth:
+                protected.update(p.vertices)
+        free = [i for i, adj in enumerate(neighbours) if i not in protected and len(adj) >= 3]
+        for _ in range(4):
+            update = normals.copy()
+            for i in free:
+                around = V((0, 0, 0))
+                for j in neighbours[i]:
+                    if j not in protected:
+                        around += normals[j]
+                if around.length_squared > 0.1:
+                    update[i] = normals[i].lerp(around.normalized(), 0.48).normalized()
+            normals = update
+        # Keep the original corner normals on apertures and the well returns.
+        # Only the outer shoulder roll needs fairing. Per-vertex assignment
+        # would collapse the split normals at a sharp edge.
+        target = {}
+        for i in free:
+            vertex = data.vertices[i]
+            x, y, z = vertex.co
+            w = ease((abs(x) - 80.0) / 6.0)
+            if key.startswith("B"):
+                w = max(w, ease((abs(x) - 52.0) / 10.0) * ease((-y - 41.0) / 8.0))
+            if w > 0 and normals[i].dot(vertex.normal) > 0.97:
+                target[i] = vertex.normal.lerp(normals[i], w).normalized()
+        old = [n.vector.copy() for n in data.corner_normals]
+        split = [target.get(loop.vertex_index, n) for loop, n in zip(data.loops, old)]
+        data.normals_split_custom_set(split)
+        data.update()
+        for loop, n, result in zip(data.loops, old, data.corner_normals):
+            if loop.vertex_index not in target and n.dot(result.vector) < 0.9999:
+                raise ValueError("Changed a protected normal on " + key)
+        data.update()
+    # Do not interpolate the flat underside of the crown across its socket cuts.
+    deck = PARTS["T02.Deck"].data
+    for face in deck.polygons:
+        if abs(face.normal.z) > 0.99999:
+            face.use_smooth = False
+    deck.update()
 
 
 def housing(root):

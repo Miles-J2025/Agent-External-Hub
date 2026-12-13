@@ -61,6 +61,7 @@ def setup(root):
     s.render.film_transparent = False
     s.render.threads_mode = "FIXED"
     s.render.threads = 3
+    s.render.use_stamp_filename = False
     s.render.filepath = "//T20_"
     s.render.fps = 24
     s.view_settings.view_transform = "AgX"
@@ -155,6 +156,7 @@ def inspection_scenes():
         sc.render.resolution_x = w
         sc.render.resolution_y = h
         sc.render.resolution_percentage = 100
+        sc.render.use_stamp_filename = False
         sc.render.filepath = "//T20_"
         sc.view_settings.view_transform = "AgX"
         sc.view_settings.look = "AgX - Medium High Contrast"

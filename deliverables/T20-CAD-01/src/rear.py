@@ -136,7 +136,9 @@ def handle(b):
     for i, vec in enumerate(centre):
         a = V(centre[min(i + 1, len(centre) - 1)]) - V(centre[max(0, i - 1)])
         if i in (1, len(centre) - 2):
-            a = V((0, 0, 1))
+            # Tangents on the straight legs have opposite signs. Reversing
+            # either section twists the strip through its own centreline.
+            a = V((0, 0, -1 if i == 1 else 1))
         if i in (13, len(centre) - 14):
             a = V((1, 0, 0))
         r = a.normalized().cross(V((0, 1, 0)))
@@ -273,7 +275,7 @@ def powerbay(b):
                 0.42,
                 0.35,
                 "Raised ABS",
-                0.09,
+                0.059,
             )
     label("B40.Emboss", lid, (0, -26.22, -27.21), "T20", 6.4, "Edge", "-Z", thick=0.09)
     carrier = group(
@@ -331,7 +333,7 @@ def io(b):
     a = rect(0, 1.6, 50.92, 13.12, 2.37, 7)
     holes = [rect(8.1, 1.61, 11.55, 6.53, 1.34), rect(-8.22, 1.61, 11.8, 7.1, 0.38)]
     holes.extend(circ(s * 20, 1.6 - s * 2.82, 1.55, 24) for s in (-1, 1))
-    sheet("B51.Dock", module, a, holes, -24.85, -27.1, "Graphite", 0.12)
+    sheet("B51.Dock", module, a, holes, -24.85, -27.1, "Graphite", 0.018)
     for s in (-1, 1):
         ring(f"B52.Stand {s:+}", module, (s * 20, 1.6 - s * 2.82, -22.53), 2.16, 1.19, 4.66, "Edge")
     label("B53.Mark", module, (9.46, 6.31, -27.14), "OUTPUT", 2.4, "Moulded", "-Z")

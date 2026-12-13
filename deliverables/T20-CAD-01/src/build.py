@@ -46,6 +46,7 @@ def run():
     detailing.looms(f, b)
     detailing.case_details(b)
     relief.pockets()
+    housing.finish_normals()
     motion.animate(root)
     studio.setup(root)
     studio.inspection_scenes()
