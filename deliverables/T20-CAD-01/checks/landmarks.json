@@ -1,0 +1,432 @@
+{
+  "basis_mm": 185,
+  "scope": "Apparent offsets to hand-picked points. No lens, depth, tilt or perspective correction. No manufacturing accuracy claim.",
+  "views": [
+    {
+      "frame": "U1",
+      "seconds": 682,
+      "frame_px": [
+        852,
+        480
+      ],
+      "datum_px": [
+        380.5,
+        246.6
+      ],
+      "shell_px": 324,
+      "x_sign": 1,
+      "features": [
+        {
+          "object": "GL.X | fore aft",
+          "px": [
+            288,
+            225
+          ],
+          "model_xy_mm": [
+            -52.0,
+            14.0
+          ],
+          "planar_offset_mm": 1.856
+        },
+        {
+          "object": "GR.X | fore aft",
+          "px": [
+            471,
+            225
+          ],
+          "model_xy_mm": [
+            52.0,
+            14.0
+          ],
+          "planar_offset_mm": 1.698
+        },
+        {
+          "object": "H02.Emissive glass",
+          "px": [
+            382,
+            189
+          ],
+          "model_xy_mm": [
+            0.0,
+            33.7
+          ],
+          "planar_offset_mm": 1.18
+        },
+        {
+          "object": "H20.Power",
+          "px": [
+            382,
+            255
+          ],
+          "model_xy_mm": [
+            0.0,
+            -2.9
+          ],
+          "planar_offset_mm": 2.081
+        },
+        {
+          "object": "H10.trim",
+          "px": [
+            338,
+            167
+          ],
+          "model_xy_mm": [
+            -24.3,
+            41.25
+          ],
+          "planar_offset_mm": 4.201
+        },
+        {
+          "object": "H11.trim",
+          "px": [
+            426,
+            167
+          ],
+          "model_xy_mm": [
+            24.3,
+            41.25
+          ],
+          "planar_offset_mm": 4.524
+        },
+        {
+          "object": "H12.trim",
+          "px": [
+            360,
+            239
+          ],
+          "model_xy_mm": [
+            -13.0,
+            6.8
+          ],
+          "planar_offset_mm": 2.78
+        },
+        {
+          "object": "H13.trim",
+          "px": [
+            406,
+            239
+          ],
+          "model_xy_mm": [
+            13.0,
+            6.8
+          ],
+          "planar_offset_mm": 2.913
+        },
+        {
+          "object": "P.L.S1",
+          "px": [
+            358,
+            289
+          ],
+          "model_xy_mm": [
+            -13.0,
+            -20.35
+          ],
+          "planar_offset_mm": 3.863
+        },
+        {
+          "object": "P.R.S2",
+          "px": [
+            406,
+            289
+          ],
+          "model_xy_mm": [
+            13.0,
+            -20.35
+          ],
+          "planar_offset_mm": 4.163
+        },
+        {
+          "object": "P.K1.FBWA",
+          "px": [
+            310,
+            309
+          ],
+          "model_xy_mm": [
+            -39.6,
+            -33.4
+          ],
+          "planar_offset_mm": 2.324
+        },
+        {
+          "object": "P.K4.LAND",
+          "px": [
+            453,
+            309
+          ],
+          "model_xy_mm": [
+            39.6,
+            -33.4
+          ],
+          "planar_offset_mm": 2.863
+        },
+        {
+          "object": "P.K3.AUTO",
+          "px": [
+            310,
+            341
+          ],
+          "model_xy_mm": [
+            -39.6,
+            -51.5
+          ],
+          "planar_offset_mm": 2.489
+        },
+        {
+          "object": "P.K6.QRTL",
+          "px": [
+            453,
+            341
+          ],
+          "model_xy_mm": [
+            39.6,
+            -51.5
+          ],
+          "planar_offset_mm": 2.999
+        },
+        {
+          "object": "E10.Navigation wheel",
+          "px": [
+            488,
+            324
+          ],
+          "model_xy_mm": [
+            61.75,
+            -42.35
+          ],
+          "planar_offset_mm": 1.881
+        },
+        {
+          "object": "T29 | fold",
+          "px": [
+            380,
+            78
+          ],
+          "model_xy_mm": [
+            0.0,
+            95.2
+          ],
+          "planar_offset_mm": 1.106
+        }
+      ],
+      "max_mm": 4.524,
+      "rms_mm": 2.874
+    },
+    {
+      "frame": "D4",
+      "seconds": 302,
+      "frame_px": [
+        852,
+        480
+      ],
+      "datum_px": [
+        317,
+        274
+      ],
+      "shell_px": 508,
+      "x_sign": -1,
+      "features": [
+        {
+          "object": "1.Main.001 MCU | LQFP144",
+          "px": [
+            320,
+            214
+          ],
+          "model_xy_mm": [
+            0.0,
+            21.55
+          ],
+          "planar_offset_mm": 1.133
+        },
+        {
+          "object": "1.Main.005 storage envelope",
+          "px": [
+            320,
+            273
+          ],
+          "model_xy_mm": [
+            0.1,
+            0.46
+          ],
+          "planar_offset_mm": 1.196
+        },
+        {
+          "object": "4.Encoder.cell",
+          "px": [
+            142,
+            349
+          ],
+          "model_xy_mm": [
+            63.4,
+            -27.62
+          ],
+          "planar_offset_mm": 0.451
+        },
+        {
+          "object": "E10.Navigation wheel",
+          "px": [
+            154,
+            386
+          ],
+          "model_xy_mm": [
+            61.75,
+            -42.35
+          ],
+          "planar_offset_mm": 2.855
+        },
+        {
+          "object": "H40 • sounder",
+          "px": [
+            496,
+            344
+          ],
+          "model_xy_mm": [
+            -65.6,
+            -21.65
+          ],
+          "planar_offset_mm": 3.864
+        },
+        {
+          "object": "3.Panel.s0",
+          "px": [
+            316,
+            339
+          ],
+          "model_xy_mm": [
+            0.0,
+            -23.5
+          ],
+          "planar_offset_mm": 0.402
+        },
+        {
+          "object": "3.Panel.s1",
+          "px": [
+            386,
+            406
+          ],
+          "model_xy_mm": [
+            -25.84,
+            -47.84
+          ],
+          "planar_offset_mm": 0.749
+        },
+        {
+          "object": "3.Panel.s2",
+          "px": [
+            245,
+            404
+          ],
+          "model_xy_mm": [
+            25.84,
+            -47.84
+          ],
+          "planar_offset_mm": 0.626
+        },
+        {
+          "object": "2.IO.s0",
+          "px": [
+            393,
+            118
+          ],
+          "model_xy_mm": [
+            -26.59,
+            54.07
+          ],
+          "planar_offset_mm": 2.949
+        },
+        {
+          "object": "2.IO.s1",
+          "px": [
+            242,
+            119
+          ],
+          "model_xy_mm": [
+            26.59,
+            54.07
+          ],
+          "planar_offset_mm": 2.484
+        }
+      ],
+      "max_mm": 3.864,
+      "rms_mm": 2.049
+    },
+    {
+      "frame": "U3",
+      "seconds": 554,
+      "frame_px": [
+        852,
+        480
+      ],
+      "datum_px": [
+        460.3,
+        186.5
+      ],
+      "shell_px": 312,
+      "x_sign": -1,
+      "features": [
+        {
+          "object": "B16.Extrusion",
+          "px": [
+            464,
+            121
+          ],
+          "model_xy_mm": [
+            0.0,
+            35.7
+          ],
+          "planar_offset_mm": 3.829
+        },
+        {
+          "object": "B51.Dock",
+          "px": [
+            464,
+            178
+          ],
+          "model_xy_mm": [
+            0.0,
+            1.6
+          ],
+          "planar_offset_mm": 4.08
+        },
+        {
+          "object": "B37.Lid",
+          "px": [
+            461,
+            250
+          ],
+          "model_xy_mm": [
+            0.0,
+            -34.2
+          ],
+          "planar_offset_mm": 3.477
+        },
+        {
+          "object": "B18.Boss 6",
+          "px": [
+            467,
+            133
+          ],
+          "model_xy_mm": [
+            0.0,
+            30.65
+          ],
+          "planar_offset_mm": 4.115
+        },
+        {
+          "object": "B18.Boss 7",
+          "px": [
+            467,
+            153
+          ],
+          "model_xy_mm": [
+            0.0,
+            18.96
+          ],
+          "planar_offset_mm": 4.074
+        }
+      ],
+      "max_mm": 4.115,
+      "rms_mm": 3.922
+    }
+  ]
+}

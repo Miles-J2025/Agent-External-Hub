@@ -1,0 +1,16 @@
+{
+  "first": 48,
+  "last": 168,
+  "frames_checked": 121,
+  "reference_contacts": 43,
+  "new_contacts": {},
+  "landmarks": {
+    "48": 43,
+    "72": 34,
+    "94": 34,
+    "119": 31,
+    "164": 0,
+    "168": 0
+  },
+  "basis": "Different separation groups only. Base mesh triangles. Excludes curves and pixel graphics. 0.045 mm AABB threshold. Seated contacts at 48 retained by name. No swept-volume or tolerance proof."
+}

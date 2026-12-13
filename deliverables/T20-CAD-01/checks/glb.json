@@ -1,0 +1,13 @@
+{
+  "importer": "5.2.4 LTS",
+  "meshes": 1608,
+  "boards": 9,
+  "object_count": 1821,
+  "actions": 1,
+  "envelope_mm_import_XYZ": [
+    186.927,
+    95.048,
+    164.045
+  ],
+  "right_pitch_change_rad": 0.226891
+}
