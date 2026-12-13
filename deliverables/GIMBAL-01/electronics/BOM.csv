@@ -1,0 +1,26 @@
+范围,编号,物料或型号,数量,单位,计入预算CNY,采购与复核,资料或检索入口
+共用,M1,iPower GBM4108H-120T,3,颗,900,若已有三颗则不重复买。只收逐面实测与 G01/G02 一致的同批电机。300 元/颗仅为询价占位,https://www.technomotor.com/Pr_d_gci_112_id_126.html
+主选,E1,BaseCam SimpleBGC 32-bit Extended 编码器授权,1,套,2015,iFlight #276 标价 USD 275.99。确认授权与 45 方孔距、3 路独立 SPI、CAN 实装,https://shop.iflight.com/index.php?product_id=276&route=product%2Fproduct
+共用,E2,ams OSRAM AS5048A-TS_EK_AB,3,套,402,Mouser 985-AS5048A-TS_EK_AB 预算 USD 18.34/块。确认芯片为 A 版本和 G04 孔距。核对原配磁钢，勿重复采购,https://www.electronicsdatasheets.com/parts/ams-ag/AS5048A-TS_EK_AB
+共用,E2M,Ø6×2.5 直径方向两极磁钢,3,枚,25,仅缺件时购买。实测偏心、诊断和磁场，禁用普通轴向充磁圆片,https://www.basecamelectronics.com/files/Encoders/AS5048_DS000298_3-00.pdf
+主选,E3,BaseCam CAN IMU Rev.C，25×25,1,块,450,确认 ICM-42688-P 和主 IMU 模式，若套件只有 I2C IMU 则另购,https://basecamelectronics.com/can_imu/
+主选,W1,TE 1470364-6 配套 6 芯线,3,组,42,核对实际插座和端子系列，ENC_R/P/Y 对 P1 定义逐针通断验收,https://www.basecamelectronics.com/media/Extended/Ext_1.10.1_legendB1.jpg
+主选,W2,Molex 0510210400 配套 CAN 4 芯线,1,组,22,核对两端。信号双绞，另有 +5V 与地,https://www.basecamelectronics.com/media/Extended/Ext_1.10.1_legendB1.jpg
+主选,W3,三相转接及 BAT 引线,1,套,38,随板端子优先，3 个三相座、1 个电源座。核对间距与允许电流,https://www.basecamelectronics.com/media/Extended/Ext_1.10.1_legendT1.jpg
+共用,W4,47 Ω 串阻、热缩、柔性多股线及编织护套,1,批,75,47 Ω 至少 9 枚。信号 28–30 AWG 各色总计 25 m，相线 24 AWG 各色总计 6 m，电源 22 AWG 各色总计 3 m，按长度与载流复核,https://www.basecamelectronics.com/files/SimpleBGC_32bit_Encoders.pdf#page=10
+主选,B1,Tattu 850 mAh 3S1P 11.1 V 75C XT30,1,包,135,60×30×23，80g 估计。查尺寸公差、插头与平衡头，普通 4.2 V/节，避开 HV 款,https://www.genstattu.com/tattu-850mah-11-1v-75c-3s1p-lipo-battery-pack-with-xt30-plug.html
+主选,B2,XT30 配对线、2 A DC 保险与盒、直流总开关、3S 单节报警,1,套,85,开关至少 24 VDC/3 A。用有护套的成品线束，电池端防短路。保险分断能力按电池核定，外置可及,台架与停机.md
+主选,B3,兼容标准 3S LiPo 的平衡充电器及耐火充电容器,1,套,220,按原厂说明及电池内阻复核。已有可复用,https://genstattu.com/content/instock/Lipo-Manual.pdf
+结构,F1,PETG 1.75 mm,1,kg,120,一套原型，试配损耗和重打另备。可接触皮肤处磨边，避开热车内,https://prusament.com/wp-content/uploads/2022/10/PETG_Prusament_TDS_2021_10_EN.pdf
+结构,F2,SKF 625-2Z 深沟球轴承,1,只,22,5×16×5。按压盖和肩尺寸复核，留意后缀与实测游隙,https://www.tme.eu/Document/6121235c98c429bdda435f61fcd1e5df/SKF625-2Z.pdf
+结构,F3,内六角、垫片、短热熔件、隔柱、锁母,1,批,145,详见 hardware.csv，每种小件加 10% 备用。编码器附近用低磁性紧固件,hardware.csv
+结构,F4,无磁黄铜 Ø4 实心直杆,1,根,16,至少 120 mm，按清单截三段，去毛刺。不能以磁性钢销代用,hardware.csv
+结构,F5,低收缩双组分结构胶、薄型自粘硅胶和闭孔泡棉,1,批,48,厚度与裁切见装配说明。核对胶与基材相容性，避免胶进入轴承或电池,../assembly/装配与调平.md
+结构,F6,硬边带挂绳孔保护壳、独立安全绳和手柄腕带,1,套,70,认证承载强度按实际总重留裕量，单独做接坠试验。不得跨过转轴绷紧,../assembly/装配与调平.md
+结构,F7,2.5×1 尼龙扎带、0.8 mm 泡棉胶和护线圈,1,包,25,扎带至少 12 根，六个扎带座。另备侧出线口防磨条与软扎线带,../assembly/装配与调平.md
+备用单轴,A1,ESP32-DevKitC，ESP32-WROOM-32,1,块,60,普通 ESP32，勿直接换 S3 或 C3。三轴节点另需两套,https://docs.platformio.org/en/latest/boards/espressif32/esp32dev.html
+备用单轴,A2,SimpleFOCMini v1.1 DRV8313,1,块,100,按原板引脚名接线。v2.3 已换芯片。供货需核实,https://www.simplefoc.com/shop
+备用单轴,A3,SN74LVC1G08、常开使能按钮、10 kΩ、100 nF、接线小板,1,套,35,3.3 V 与门。独立断电和限流仍必需。复用一颗 E2 和一颗 M1,https://www.ti.com/product/SN74LVC1G08
+备用扩展,A4,主机、隔离 UART、独立姿态计、同步与停机接口,1,系统,,三轴研发路径另行设计，未计入单轴测试或整机主方案,README.md
+工装,T1,卡尺、百分表、非磁塞尺、扭矩工具、内六角、通断与测流工具,1,批,,借用或已有。含 1.3/1.5/2/2.5/4 mm 长杆、8 mm 螺母扳手、90° 锪孔器、热熔压头,../print/量规.md
+工装,T2,可限流并处理回灌的台源、隔离示波测流、测温、电子秤与假负载,1,批,,耗材和台架仪器不含在成机成本。未配齐时不得继续高功率试验,台架与停机.md

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>GIMBAL-01 · 整机装配与运动</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#173044;font:15px/1.55 'Microsoft YaHei','PingFang SC',sans-serif;background:#f4f7f9}
+main{display:grid;grid-template-columns:minmax(350px,1fr) 335px;height:100dvh}
+section{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#fff 0,#f6f9fa 54%,#d9e4e9 100%)}
+header{position:absolute;left:26px;top:20px;pointer-events:none}
+header strong{display:block;font:700 22px system-ui;letter-spacing:.04em}
+header small{color:#466072;font-size:14px}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+aside{background:#fff;border-left:1px solid #dce6eb;padding:27px 24px;overflow:auto}
+h1{font-size:21px;line-height:1.4;margin:0 0 7px}p{margin:4px 0 14px;color:#536c7b;font-size:14px}b{font-weight:600}
+label{display:flex;justify-content:space-between;gap:4px;align-items:center}
+fieldset{padding:17px 0;margin:0;border:0;border-top:1px solid #dae3e9}
+input[type=range]{width:100%;margin:10px 0 16px;accent-color:#116e78;cursor:pointer}
+input[type=checkbox]{width:16px;height:16px;accent-color:#116e78}
+output{font:600 14px ui-monospace,monospace;color:#116e78}
+output.warn{color:#a54b00}
+button,select{background:#fff;color:inherit;border:1px solid #bfccd4;border-radius:6px;cursor:pointer;font:inherit;padding:8px 10px}
+button:hover{background:#edf5f5}
+#buttons{display:flex;gap:7px;margin-bottom:19px}
+#buttons button{flex:1}#reset{background:#165a67;color:#fff;border-color:#165a67}
+select{margin:8px 0;width:100%;text-overflow:ellipsis}
+#msg{position:absolute;bottom:18px;left:18px;right:18px;text-align:center;font-size:13px;color:#49616e;pointer-events:none}
+#read{font-size:13px;min-height:41px}#legend span{margin-right:11px;white-space:nowrap;display:inline-block}
+i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+#legend{font-size:13px}
+@media(max-width:800px){main{display:block;height:auto}section{height:55dvh;min-height:320px;position:sticky;top:0;z-index:2}aside{border-left:0;padding:16px 20px}header{top:10px;left:12px}header strong{font-size:16px}header small{font-size:12px}#msg{bottom:8px;font-size:11px}}
+</style></head><body>
+<main><section><canvas aria-label="三轴云台三维装配" id="cad"></canvas>
+<header><strong>GIMBAL-01</strong><small id="variant">正在解码工程网格</small></header><div id="msg">正在读取本地数据</div></section>
+<aside><h1>装配与运动</h1><p>GBM4108H-120T × 3<br>vivo X100s Pro · 横置</p>
+<div id="buttons"><button id="reset">复位</button><button id="back">背面</button><button id="top">俯视</button></div>
+<fieldset><label for="part">查看零件</label><select id="part"><option value="">整机装配</option></select><p id="read"></p>
+<label for="explode">分组爆炸 <output id="exval">0%</output></label>
+<input id="explode" type="range" min="0" max="100" value="0">
+<label for="loom">显示中位线束通道<input type="checkbox" id="loom"></label>
+<label for="fix">显示紧固件<input type="checkbox" id="fix" checked></label>
+<label for="device">显示手机与禁入区<input type="checkbox" id="device" checked></label>
+</fieldset><fieldset id="motion"></fieldset>
+<p>滑杆止于机械边界。超出软件范围时角度变橙。线束仅在中位显示，分解距离仅为图示。此页不执行实时碰撞检测。</p>
+<div id="legend"><span><i style="background:#da8349"></i>横滚</span><span><i style="background:#469d99"></i>俯仰</span><span><i style="background:#36638c"></i>航向</span><span><i style="background:#384758"></i>手柄</span></div>
+</aside></main>
+<script type="application/octet-stream" id="payload">__MESH_GZIP__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), msg=$('msg'), canvas=$('cad');
+const unit=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+function mul(a,b){const c=[];for(let j=0;j<16;j+=4)for(let i=0;i<4;i++)
+ c.push(a[i]*b[j]+a[i+4]*b[j+1]+a[i+8]*b[j+2]+a[i+12]*b[j+3]);return c}
+function shift(x,y,z){let a=unit.slice();a[12]=x;a[13]=y;a[14]=z;return a}
+function turn([o,n],deg){
+ const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a),h=1-c,[x,y,z]=n;
+ const m=[c+x*x*h,y*x*h+z*s,z*x*h-y*s,0,x*y*h-z*s,c+y*y*h,z*y*h+x*s,0,x*z*h+y*s,y*z*h-x*s,c+z*z*h,0,0,0,0,1];
+ return mul(shift(...o),mul(m,shift(...o.map(k=>-k))))
+}
+function explode(i,t){
+ let [x,y,z]={H:[0,0,-110],Y:[0,0,0],P:[0,0,90],R:[0,120,90]}[i.group];
+ if(i.group==='R'&&['phone','reserve'].includes(i.role))y+=70;
+ if(i.group==='Y'){
+ if(i.name.startsWith('P_'))x=55;
+ if(i.code==='Y02_left'||i.name.startsWith('Y_bearing'))x=-40;
+ if(i.name==='Y_control'||i.name.startsWith('Y_main'))x=-110;
+ }
+ return shift(x*t,y*t,z*t)
+}
+async function run(){
+ const gl=canvas.getContext('webgl2',{antialias:true,alpha:true});
+ if(!gl||!window.DecompressionStream)throw Error('请用已启用 WebGL 2 的新版 Edge 或 Chrome 打开。');
+ const bytes=Uint8Array.from(atob($('payload').textContent.trim()),c=>c.charCodeAt(0));
+ const decoded=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ const L=new DataView(decoded).getUint32(0,true);
+ const meta=JSON.parse(new TextDecoder().decode(new Uint8Array(decoded,4,L)));
+ let p=4+L;
+ const program=gl.createProgram();
+ function compile(type,code){
+   let sh=gl.createShader(type); gl.shaderSource(sh,code);gl.compileShader(sh);
+   if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+   gl.attachShader(program,sh)
+ }
+ compile(gl.VERTEX_SHADER,`#version 300 es
+ layout(location=0) in vec3 pos;
+ uniform mat4 M; uniform mat4 V; uniform vec2 scale;
+ out vec3 q;
+ void main(){q=(V*M*vec4(pos*0.01,1.)).xyz;gl_Position=vec4(q.xy*scale,-q.z/1500.,1.);}`);
+ compile(gl.FRAGMENT_SHADER,`#version 300 es
+ precision highp float;
+ in vec3 q; uniform vec3 tint; out vec4 frag;
+ void main(){
+ vec3 n=normalize(cross(dFdx(q),dFdy(q)));
+ vec3 l=normalize(vec3(-.42,.65,.68));float s=.68+.42*max(dot(n,l),0.)+.095*n.y;
+ float shine=pow(max(dot(n,normalize(vec3(-.25,.35,1.))),0.),28.);
+ frag=vec4(tint*s+vec3(.13,.14,.15)*shine+.04*pow(1.-abs(n.z),2.),1.);}`);
+ gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
+ const U=name=>gl.getUniformLocation(program,name);
+ const M=U('M'),V=U('V'),tint=U('tint'),scale=U('scale');
+ const parts=new Map();
+ for(const item of meta.items){
+   const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+   function load(target,data){let buffer=gl.createBuffer();gl.bindBuffer(target,buffer);gl.bufferData(target,data,gl.STATIC_DRAW)}
+   load(gl.ARRAY_BUFFER,new Int16Array(decoded,p,item.n*3));
+   gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.SHORT,false,0,0);
+   p+=item.n*6;p+=p%4;
+   load(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(decoded,p,item.tri*3));p+=item.tri*12;
+   item.vao=vao;item.rgb=item.color.match(/../g).map(s=>parseInt(s,16)/255);
+   if(item.code&&!parts.has(item.code))parts.set(item.code,item)
+ }
+ if(p!==decoded.byteLength)throw Error('几何数据长度不符');
+ for(const key of [...parts.keys()].sort()){
+  let i=parts.get(key), count=meta.items.filter(j=>j.code===key).length;
+  $('part').add(new Option(key.split('_')[0]+' · '+i.label+' ×'+count,key));
+ }
+ const axes={Y:'航向',P:'俯仰',R:'横滚'};
+ for(const id in axes){
+    const d=meta.hardware[id];
+    $('motion').insertAdjacentHTML('beforeend','<label for="'+id+'">'+axes[id]+'　±'+meta.soft[id]+'°<output id="v'+id+'">0°</output></label><input type="range" min="-'+d+'" max="'+d+'" id="'+id+'" value="0">');
+ }
+ let az=.48,el=.36,zoom=1;
+ $('variant').textContent=meta.revision+'　/　'+meta.items.length+' 个实体';
+ function draw(){
+    const dpr=devicePixelRatio||1,w=Math.round(canvas.clientWidth*dpr),h=Math.round(canvas.clientHeight*dpr);
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+    gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    let focus=parts.get($('part').value),t=+$('explode').value/100,zero=t===0;
+    $('exval').textContent=Math.round(t*100)+'%';
+    let mats={H:unit},prev=unit;
+    for(const id of ['Y','P','R']){
+       let angle=+$(id).value;
+       if(angle)zero=false;
+       $('v'+id).textContent=angle+'°';$('v'+id).classList.toggle('warn',Math.abs(angle)>meta.soft[id]);
+       mats[id]=prev=mul(prev,turn(meta.axes[id],angle))
+    }
+    $('loom').disabled=!zero||!!focus;
+    let center=[0,20*t,-110],span=485+245*t;
+    if(focus){
+       const b=focus.bounds;center=b.slice(0,3).map((v,k)=>(v+b[k+3])/2);
+       span=Math.hypot(...b.slice(0,3).map((v,k)=>b[k+3]-v))*1.18;
+       $('read').textContent=focus.code+' · 显示一个实例。打印姿态见 STL。'
+    }else $('read').textContent='各轴均绕实体安装面中心转动。点击零件列表可单独查看打印件。';
+    let a=Math.cos(az),b=Math.sin(az),c=Math.cos(el),d=Math.sin(el);
+    let cam=[-a,-b*d,b*c,0,b,-a*d,a*c,0,0,c,d,0,0,0,0,1];
+    gl.uniformMatrix4fv(V,false,mul(cam,shift(...center.map(q=>-q))));
+    let gain=2*zoom*Math.min(w,h)/span;
+    gl.uniform2f(scale,gain/w,gain/h);
+    for(const i of meta.items){
+        if(focus&&focus!==i)continue;
+        if(i.role==='corridor'&&(!zero||!$('loom').checked))continue;
+        if(['phone','reserve'].includes(i.role)&&!$('device').checked)continue;
+        if(['screw','insert','hardware'].includes(i.role)&&!$('fix').checked)continue;
+        gl.uniformMatrix4fv(M,false,focus?unit:mul(explode(i,t),mats[i.group]));
+        gl.uniform3fv(tint,i.rgb);gl.bindVertexArray(i.vao);gl.drawElements(gl.TRIANGLES,i.tri*3,gl.UNSIGNED_INT,0)
+    }
+    if(gl.getError()!==gl.NO_ERROR)throw Error('WebGL 绘制失败');
+    msg.textContent='拖动旋转　·　滚轮缩放　·　双击复位';
+    document.body.dataset.ready='yes'
+ }
+ let busy=false; function schedule(){if(!busy){busy=true;requestAnimationFrame(()=>{busy=false;draw()})}}
+ function reset(){
+   zoom=1;az=.48;el=.36;
+   for(const id of ['R','Y','P','explode'])$(id).value=0;
+   $('part').value='';$('loom').checked=false;$('device').checked=$('fix').checked=true;schedule()
+ }
+ $('reset').onclick=reset;canvas.ondblclick=reset;
+ $('top').onclick=()=>{el=1.57;az=0;schedule()};
+ $('back').onclick=()=>{az+=Math.PI;el=.25;schedule()};
+ for(const a of document.querySelectorAll('input,select'))a.oninput=()=>{
+   if(a.id==='part')zoom=1;
+   if(['R','Y','P','explode'].includes(a.id)&&$('part').value){$('part').value='';zoom=1;}
+   schedule()
+ };
+ let hold=null;
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);hold=[e.clientX,e.clientY]};
+ canvas.onpointermove=e=>{if(!hold)return;
+    az-=(e.clientX-hold[0])*.009;el=Math.min(1.56,Math.max(-1.56,el+(e.clientY-hold[1])*.009));
+    hold=[e.clientX,e.clientY];schedule()};
+ canvas.onlostpointercapture=()=>hold=null;
+ canvas.onwheel=e=>{e.preventDefault();zoom=Math.min(6,Math.max(.5,zoom*Math.exp(-e.deltaY*.001)));schedule()};
+ window.addEventListener('resize',schedule);draw()
+}
+run().catch(e=>{msg.textContent=e.message;$('variant').textContent='无法加载，请检查浏览器或重新下载';document.body.dataset.ready='error'})
+</script></body></html>

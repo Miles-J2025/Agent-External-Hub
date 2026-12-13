@@ -1,0 +1,3 @@
+PASS READ_ONLY GPIO mock: no enable request for any input byte
+PASS BENCH GPIO mock: startup, missing calibration, fault, AGC, parity, release during C, jam, C, re-arm, H timeout, release during H
+PASS synthetic API v1: board, angles, battery, state, power, 5 malformed frames, whitelist

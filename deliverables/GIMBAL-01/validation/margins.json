@@ -1,0 +1,95 @@
+{
+  "stops": [
+    {
+      "joint": "R",
+      "limit_deg": -30,
+      "at_stop_tess_gap_mm": 0.0022,
+      "penetration_detected_0p5deg_past": true,
+      "soft_gap_mm": 2.9486,
+      "analytic_pin_gap_mm": 2.9469
+    },
+    {
+      "joint": "R",
+      "limit_deg": 30,
+      "at_stop_tess_gap_mm": 0.0022,
+      "penetration_detected_0p5deg_past": true,
+      "soft_gap_mm": 2.9486,
+      "analytic_pin_gap_mm": 2.9469
+    },
+    {
+      "joint": "P",
+      "limit_deg": -38,
+      "at_stop_tess_gap_mm": 0.00116,
+      "penetration_detected_0p5deg_past": true,
+      "soft_gap_mm": 3.4368,
+      "analytic_pin_gap_mm": 3.4355
+    },
+    {
+      "joint": "P",
+      "limit_deg": 38,
+      "at_stop_tess_gap_mm": 0.00116,
+      "penetration_detected_0p5deg_past": true,
+      "soft_gap_mm": 3.4368,
+      "analytic_pin_gap_mm": 3.4355
+    },
+    {
+      "joint": "Y",
+      "limit_deg": -100,
+      "at_stop_tess_gap_mm": 0.00111,
+      "penetration_detected_0p5deg_past": true,
+      "soft_gap_mm": 6.0,
+      "analytic_pin_gap_mm": 7.3111
+    },
+    {
+      "joint": "Y",
+      "limit_deg": 100,
+      "at_stop_tess_gap_mm": 0.00111,
+      "penetration_detected_0p5deg_past": true,
+      "soft_gap_mm": 6.0,
+      "analytic_pin_gap_mm": 7.3111
+    }
+  ],
+  "optics": {
+    "method": "R triangle boxes and <=14 mm cells of other AABBs, 1 degree R/P grid, all yaw by radial H envelope, rigid bodies only",
+    "origin_mm": [
+      -44.77500000000001,
+      27.997357877673846,
+      -5.005382972970297e-15
+    ],
+    "pupil_radius_mm": 22.0,
+    "limits": {
+      "home": {
+        "lower_bound_half_cone_deg": 70.586,
+        "bound_set_by": {
+          "pitch": 0,
+          "roll": 0,
+          "item": "R_jaw00"
+        }
+      },
+      "framing": {
+        "lower_bound_half_cone_deg": 58.936,
+        "bound_set_by": {
+          "pitch": 15,
+          "roll": -10,
+          "item": "Y_fixed"
+        }
+      },
+      "soft_deg": {
+        "lower_bound_half_cone_deg": 25.992,
+        "bound_set_by": {
+          "pitch": 31,
+          "roll": -24,
+          "item": "Y_deck"
+        }
+      },
+      "hard_deg": {
+        "lower_bound_half_cone_deg": 10.066,
+        "bound_set_by": {
+          "pitch": 38,
+          "roll": -30,
+          "item": "Y_arm0"
+        }
+      }
+    }
+  }
+}

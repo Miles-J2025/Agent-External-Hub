@@ -1,0 +1,301 @@
+[
+  {
+    "name": "G01_rotor",
+    "size_mm": [
+      45.918,
+      45.998,
+      2.4
+    ],
+    "triangles": 2528,
+    "volume_mm3": 3553.36,
+    "volume_error_pct": 0.0673,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "G02_stator",
+    "size_mm": [
+      45.985,
+      45.998,
+      2.4
+    ],
+    "triangles": 2684,
+    "volume_mm3": 3544.81,
+    "volume_error_pct": 0.0644,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "G03_fits",
+    "size_mm": [
+      46.0,
+      24.0,
+      6.0
+    ],
+    "triangles": 3548,
+    "volume_mm3": 5949.89,
+    "volume_error_pct": 0.007,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "G04_encoder",
+    "size_mm": [
+      32.0,
+      34.0,
+      2.4
+    ],
+    "triangles": 2372,
+    "volume_mm3": 2403.35,
+    "volume_error_pct": 0.0037,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "R02_hook",
+    "size_mm": [
+      31.0,
+      32.51,
+      20.0
+    ],
+    "triangles": 836,
+    "volume_mm3": 5612.47,
+    "volume_error_pct": 0.001,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "R01_tray",
+    "size_mm": [
+      177.05,
+      64.0,
+      21.01
+    ],
+    "triangles": 10900,
+    "volume_mm3": 70952.27,
+    "volume_error_pct": 0.0022,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "P01_bridge",
+    "size_mm": [
+      175.362,
+      175.362,
+      38.0
+    ],
+    "triangles": 8044,
+    "volume_mm3": 82389.17,
+    "volume_error_pct": 0.0071,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "D02_cap",
+    "size_mm": [
+      46.0,
+      29.0,
+      12.0
+    ],
+    "triangles": 5496,
+    "volume_mm3": 6121.49,
+    "volume_error_pct": 0.0089,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "D01_drive",
+    "size_mm": [
+      65.983,
+      65.991,
+      24.0
+    ],
+    "triangles": 6648,
+    "volume_mm3": 17314.21,
+    "volume_error_pct": 0.0691,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "D03_cup",
+    "size_mm": [
+      9.997,
+      9.999,
+      7.1
+    ],
+    "triangles": 1164,
+    "volume_mm3": 430.06,
+    "volume_error_pct": 0.0699,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "P03_idler",
+    "size_mm": [
+      56.0,
+      89.0,
+      8.0
+    ],
+    "triangles": 2884,
+    "volume_mm3": 30819.72,
+    "volume_error_pct": 0.0007,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "P02_driver",
+    "size_mm": [
+      56.0,
+      89.0,
+      8.0
+    ],
+    "triangles": 3676,
+    "volume_mm3": 32275.62,
+    "volume_error_pct": 0.0013,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "Y01_right",
+    "size_mm": [
+      65.988,
+      134.0,
+      24.0
+    ],
+    "triangles": 6644,
+    "volume_mm3": 48803.86,
+    "volume_error_pct": 0.0173,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "Y03_retainer",
+    "size_mm": [
+      33.991,
+      33.996,
+      3.0
+    ],
+    "triangles": 1560,
+    "volume_mm3": 2325.12,
+    "volume_error_pct": 0.0699,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "Y02_left",
+    "size_mm": [
+      125.0,
+      64.0,
+      16.0
+    ],
+    "triangles": 5360,
+    "volume_mm3": 61301.69,
+    "volume_error_pct": 0.0009,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "Y05_L",
+    "size_mm": [
+      123.0,
+      48.0,
+      18.0
+    ],
+    "triangles": 3256,
+    "volume_mm3": 59546.96,
+    "volume_error_pct": 0.0011,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "Y06_R",
+    "size_mm": [
+      112.0,
+      48.0,
+      18.0
+    ],
+    "triangles": 3256,
+    "volume_mm3": 55718.96,
+    "volume_error_pct": 0.0011,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "Y04_deck",
+    "size_mm": [
+      156.0,
+      60.0,
+      18.0
+    ],
+    "triangles": 8056,
+    "volume_mm3": 65631.26,
+    "volume_error_pct": 0.0005,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "H01_top",
+    "size_mm": [
+      65.983,
+      65.991,
+      15.0
+    ],
+    "triangles": 6256,
+    "volume_mm3": 16513.22,
+    "volume_error_pct": 0.0699,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "H02_grip",
+    "size_mm": [
+      46.5,
+      61.0,
+      122.0
+    ],
+    "triangles": 7132,
+    "volume_mm3": 60877.98,
+    "volume_error_pct": 0.008,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "H03_door",
+    "size_mm": [
+      45.0,
+      38.0,
+      4.0
+    ],
+    "triangles": 1980,
+    "volume_mm3": 6562.26,
+    "volume_error_pct": 0.0029,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "C01_tie",
+    "size_mm": [
+      10.8,
+      12.0,
+      12.0
+    ],
+    "triangles": 220,
+    "volume_mm3": 1117.49,
+    "volume_error_pct": 0.0212,
+    "watertight": true,
+    "bodies": 1
+  },
+  {
+    "name": "C02_flag",
+    "size_mm": [
+      8.8,
+      25.5,
+      12.0
+    ],
+    "triangles": 236,
+    "volume_mm3": 2182.37,
+    "volume_error_pct": 0.0098,
+    "watertight": true,
+    "bodies": 1
+  }
+]

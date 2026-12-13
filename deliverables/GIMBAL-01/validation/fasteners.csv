@@ -1,0 +1,102 @@
+screw,size,mate,nominal_engagement_mm,stage,approach_d_mm,length_mm,fit_after_tool
+R_slide_bolt0,M3×12 圆头内六角,R_a_nut1,3.5,phone_off,2.57,38,R_device
+R_slide_bolt1,M3×12 圆头内六角,R_a_nut0,3.5,phone_off,2.57,38,R_device
+R_slide_bolt2,M3×12 圆头内六角,R_a_nut3,3.5,phone_off,2.57,38,R_device
+R_slide_bolt3,M3×12 圆头内六角,R_a_nut2,3.5,phone_off,2.57,38,R_device
+R_jaw00_bolt0,M3×8 圆头内六角,R_jaw00_nut0,3.0,clamp,2.57,38,
+R_jaw00_bolt1,M3×8 圆头内六角,R_jaw00_nut1,3.0,clamp,2.57,38,
+R_jaw01_bolt0,M3×8 圆头内六角,R_jaw01_nut0,3.0,clamp,2.57,38,
+R_jaw01_bolt1,M3×8 圆头内六角,R_jaw01_nut1,3.0,clamp,2.57,38,
+R_jaw10_bolt0,M3×8 圆头内六角,R_jaw10_nut0,3.0,clamp,2.57,38,
+R_jaw10_bolt1,M3×8 圆头内六角,R_jaw10_nut1,3.0,clamp,2.57,38,
+R_jaw11_bolt0,M3×8 圆头内六角,R_jaw11_nut0,3.0,clamp,2.57,38,
+R_jaw11_bolt1,M3×8 圆头内六角,R_jaw11_nut1,3.0,clamp,2.57,38,
+R_imu_bolt0,M2.5×12 圆头内六角,R_imu_nut0,2.9,sensor_off,1.99,38,R_fixed
+R_imu_bolt1,M2.5×12 圆头内六角,R_imu_nut1,2.9,sensor_off,1.99,38,R_fixed
+R_b_bolt0,M3×8 圆头内六角,R_stator,3.0,cap_off,2.57,38,R_cap / R_encoder
+R_b_bolt1,M3×8 圆头内六角,R_stator,3.0,cap_off,2.57,38,R_cap / R_encoder
+R_b_bolt2,M3×8 圆头内六角,R_stator,3.0,cap_off,2.57,38,R_cap / R_encoder
+R_b_bolt3,M3×8 圆头内六角,R_stator,3.0,cap_off,2.57,38,R_cap / R_encoder
+R_cap_bolt0,M3×16 圆头内六角,R_cap_nut0,4.0,encoder,2.57,38,
+R_cap_bolt1,M3×16 圆头内六角,R_cap_nut1,4.0,encoder,2.57,38,
+R_cap_bolt2,M3×16 圆头内六角,R_cap_nut2,4.0,encoder,2.57,38,
+R_cap_bolt3,M3×16 圆头内六角,R_cap_nut3,4.0,encoder,2.57,38,
+R_pcb_bolt0,M2×5 圆头内六角,R_pcb_nut0,3.0,cap_off,1.758,38,R_fixed / R_stator / R_rotor / R_drive
+R_pcb_bolt1,M2×5 圆头内六角,R_pcb_nut1,3.0,cap_off,1.758,38,R_fixed / R_stator / R_rotor / R_drive
+R_pcb_bolt2,M2×5 圆头内六角,R_pcb_nut2,3.0,cap_off,1.758,38,R_fixed / R_stator / R_rotor / R_drive
+R_pcb_bolt3,M2×5 圆头内六角,R_pcb_nut3,3.0,cap_off,1.758,38,R_fixed / R_stator / R_rotor / R_drive
+R_a_bolt0,M3×8 沉头内六角,R_rotor,3.0,before_adapter,2.57,38,R_device
+R_a_bolt1,M3×8 沉头内六角,R_rotor,3.0,before_adapter,2.57,38,R_tray / R_device
+R_a_bolt2,M3×8 沉头内六角,R_rotor,3.0,before_adapter,2.57,38,R_device
+R_a_bolt3,M3×8 沉头内六角,R_rotor,3.0,before_adapter,2.57,38,R_tray / R_device
+P_left_beam0,M3×12 圆头内六角,P_side_nut-1_1,3.5,side,2.57,38,
+P_left_beam1,M3×12 圆头内六角,P_side_nut-1_0,3.5,side,2.57,38,
+P_right_beam0,M3×12 圆头内六角,P_side_nut1_1,3.5,side,2.57,38,
+P_right_beam1,M3×12 圆头内六角,P_side_nut1_0,3.5,side,2.57,38,
+P_pitch_fix0,M3×12 圆头内六角,P_a_nut0,3.5,pitch_before_beam,2.57,38,R_fixed
+P_pitch_fix1,M3×12 圆头内六角,P_a_nut1,3.5,pitch_before_beam,2.57,38,R_fixed
+P_pitch_fix2,M3×12 圆头内六角,P_a_nut2,3.5,pitch_before_beam,2.57,38,R_end_pad3 / R_tray / R_device
+P_pitch_fix3,M3×12 圆头内六角,P_a_nut3,3.5,pitch_before_beam,2.57,38,R_end_pad2 / R_tray / R_device
+P_axle,M5×35 圆柱头内六角,P_axle_nut,5.0,axle_before_phone,4.89,38,
+P_b_bolt0,M3×8 圆头内六角,P_stator,3.0,cap_off,2.57,38,P_cap / P_encoder
+P_b_bolt1,M3×8 圆头内六角,P_stator,3.0,cap_off,2.57,38,P_cap / P_encoder
+P_b_bolt2,M3×8 圆头内六角,P_stator,3.0,cap_off,2.57,38,P_cap / P_encoder
+P_b_bolt3,M3×8 圆头内六角,P_stator,3.0,cap_off,2.57,38,P_cap / P_encoder
+P_cap_bolt0,M3×16 圆头内六角,P_cap_nut0,4.0,encoder,2.57,38,
+P_cap_bolt1,M3×16 圆头内六角,P_cap_nut1,4.0,encoder,2.57,38,
+P_cap_bolt2,M3×16 圆头内六角,P_cap_nut2,4.0,encoder,2.57,38,
+P_cap_bolt3,M3×16 圆头内六角,P_cap_nut3,4.0,encoder,2.57,38,
+P_pcb_bolt0,M2×5 圆头内六角,P_pcb_nut0,3.0,cap_off,1.758,38,P_fixed / P_stator / P_rotor / P_drive
+P_pcb_bolt1,M2×5 圆头内六角,P_pcb_nut1,3.0,cap_off,1.758,38,P_fixed / P_stator / P_rotor / P_drive
+P_pcb_bolt2,M2×5 圆头内六角,P_pcb_nut2,3.0,cap_off,1.758,38,P_fixed / P_stator / P_rotor / P_drive
+P_pcb_bolt3,M2×5 圆头内六角,P_pcb_nut3,3.0,cap_off,1.758,38,P_fixed / P_stator / P_rotor / P_drive
+P_a_bolt0,M3×8 沉头内六角,P_rotor,3.0,before_adapter,2.57,38,R_tray
+P_a_bolt1,M3×8 沉头内六角,P_rotor,3.0,before_adapter,2.57,38,P_right
+P_a_bolt2,M3×8 沉头内六角,P_rotor,3.0,before_adapter,2.57,38,
+P_a_bolt3,M3×8 沉头内六角,P_rotor,3.0,before_adapter,2.57,38,P_right
+Y_bearing_bolt0,M3×8 圆头内六角,Y_bearing_nut0,4.0,outer,2.57,38,
+Y_bearing_bolt1,M3×8 圆头内六角,Y_bearing_nut1,4.0,outer,2.57,38,
+Y_main_bolt0,M2.5×14 圆头内六角,Y_main_nut0,2.4,outer,1.99,38,
+Y_main_bolt1,M2.5×14 圆头内六角,Y_main_nut1,2.4,outer,1.99,38,
+Y_main_bolt2,M2.5×14 圆头内六角,Y_main_nut2,2.4,outer,1.99,38,
+Y_main_bolt3,M2.5×14 圆头内六角,Y_main_nut3,2.4,outer,1.99,38,
+Y_yaw_fix0,M3×12 圆头内六角,Y_a_nut0,3.5,deck,2.57,38,
+Y_yaw_fix1,M3×12 圆头内六角,Y_a_nut1,3.5,deck,2.57,38,
+Y_yaw_fix2,M3×12 圆头内六角,Y_a_nut2,3.5,deck,2.57,38,
+Y_yaw_fix3,M3×12 圆头内六角,Y_a_nut3,3.5,deck,2.57,38,
+Y_foot_b0_0,M4×18 圆头内六角,Y_left_foot_nut0,5.2,foot,3.15,38,
+Y_foot_b0_1,M4×18 圆头内六角,Y_left_foot_nut1,5.2,foot,3.15,38,
+Y_slide_b0_00,M3×16 圆头内六角,Y_slide_nut0_00,3.5,deck,2.57,38,
+Y_slide_b0_01,M3×16 圆头内六角,Y_slide_nut0_01,3.5,deck,2.57,38,
+Y_slide_b0_10,M3×16 圆头内六角,Y_slide_nut0_10,3.5,deck,2.57,38,
+Y_slide_b0_11,M3×16 圆头内六角,Y_slide_nut0_11,3.5,deck,2.57,38,
+Y_foot_b1_0,M4×18 圆头内六角,Y_right_foot_nut0,5.2,foot,3.15,38,
+Y_foot_b1_1,M4×18 圆头内六角,Y_right_foot_nut1,5.2,foot,3.15,38,
+Y_slide_b1_00,M3×16 圆头内六角,Y_slide_nut1_00,3.5,deck,2.57,38,
+Y_slide_b1_01,M3×16 圆头内六角,Y_slide_nut1_01,3.5,deck,2.57,38,
+Y_slide_b1_10,M3×16 圆头内六角,Y_slide_nut1_10,3.5,deck,2.57,38,
+Y_slide_b1_11,M3×16 圆头内六角,Y_slide_nut1_11,3.5,deck,2.57,38,
+Y_b_bolt0,M3×8 圆头内六角,Y_stator,3.0,cap_off,2.57,38,Y_cap / Y_encoder
+Y_b_bolt1,M3×8 圆头内六角,Y_stator,3.0,cap_off,2.57,38,Y_cap / Y_encoder
+Y_b_bolt2,M3×8 圆头内六角,Y_stator,3.0,cap_off,2.57,38,Y_cap / Y_encoder
+Y_b_bolt3,M3×8 圆头内六角,Y_stator,3.0,cap_off,2.57,38,Y_cap / Y_encoder
+Y_cap_bolt0,M3×16 圆头内六角,Y_cap_nut0,4.0,encoder,2.57,38,H_grip
+Y_cap_bolt1,M3×16 圆头内六角,Y_cap_nut1,4.0,encoder,2.57,38,H_grip
+Y_cap_bolt2,M3×16 圆头内六角,Y_cap_nut2,4.0,encoder,2.57,38,H_grip
+Y_cap_bolt3,M3×16 圆头内六角,Y_cap_nut3,4.0,encoder,2.57,38,H_grip
+Y_pcb_bolt0,M2×5 圆头内六角,Y_pcb_nut0,3.0,cap_off,1.758,38,Y_fixed / Y_stator / Y_rotor / Y_drive
+Y_pcb_bolt1,M2×5 圆头内六角,Y_pcb_nut1,3.0,cap_off,1.758,38,Y_fixed / Y_stator / Y_rotor / Y_drive
+Y_pcb_bolt2,M2×5 圆头内六角,Y_pcb_nut2,3.0,cap_off,1.758,38,Y_fixed / Y_stator / Y_rotor / Y_drive
+Y_pcb_bolt3,M2×5 圆头内六角,Y_pcb_nut3,3.0,cap_off,1.758,38,Y_fixed / Y_stator / Y_rotor / Y_drive
+Y_a_bolt0,M3×8 沉头内六角,Y_rotor,3.0,before_adapter,2.57,38,Y_deck
+Y_a_bolt1,M3×8 沉头内六角,Y_rotor,3.0,before_adapter,2.57,38,
+Y_a_bolt2,M3×8 沉头内六角,Y_rotor,3.0,before_adapter,2.57,38,Y_deck
+Y_a_bolt3,M3×8 沉头内六角,Y_rotor,3.0,before_adapter,2.57,38,
+H_neck0,M3×28 圆头内六角,H_neck_nut0,4.0,neck,2.57,38,
+H_neck1,M3×28 圆头内六角,H_neck_nut1,4.0,neck,2.57,38,
+H_neck2,M3×28 圆头内六角,H_neck_nut2,4.0,neck,2.57,38,
+H_neck3,M3×28 圆头内六角,H_neck_nut3,4.0,neck,2.57,38,
+H_floor_b0,M3×8 圆头内六角,H_floor_nut0,3.5,floor,2.57,38,
+H_floor_b1,M3×8 圆头内六角,H_floor_nut1,3.5,floor,2.57,38,
+H_floor_b2,M3×8 圆头内六角,H_floor_nut2,3.5,floor,2.57,38,
+H_floor_b3,M3×8 圆头内六角,H_floor_nut3,3.5,floor,2.57,38,
