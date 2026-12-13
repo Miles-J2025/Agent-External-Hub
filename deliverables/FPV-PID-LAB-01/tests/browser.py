@@ -111,8 +111,16 @@ def check_browser(b):
         assert p.locator('#legend').inner_text().strip()
     p.locator('#inspect').select_option('b')
     p.locator('#zoom').select_option('.5')
+    # The plot computes the zoomed axis on draw. Use that axis for the click.
+    p.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done())))")
+    assert abs(float(p.locator('#timeline').input_value())-.954)<.001
     p.locator('#plot').click(position={'x':110,'y':53})
-    assert float(p.locator('#timeline').input_value())<.95
+    # The next draw publishes the new cursor to the slider and elapsed label.
+    p.wait_for_function("""() => {
+        const t=Number(document.getElementById('timeline').value);
+        const label=parseFloat(document.getElementById('elapsed').textContent);
+        return t>=.704 && t<.80 && Math.abs(t-label)<.006;
+    }""",timeout=5000)
     p.locator('#logs').click()
     first=save_download(p,'pack','replay.json')
     raw=save_download(p,'csvB','B.csv')

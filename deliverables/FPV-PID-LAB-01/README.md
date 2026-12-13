@@ -69,4 +69,8 @@ $app = 'build/航迹FPV飞行与PID调试实验室.html'
 
 从 PR 的本目录取得 manifest.json，在源码目录执行 `python tools/verify.py 下载目录`。只验证软件包可加 `--zip-only`。发行 ZIP 内用 files.json 逐项校验，外层清单单独随 Release 提供，避免自引用。解压后若从 source/lab 运行验证脚本，另传 `--manifest 已下载的清单路径`。
 
+[公开下载复验](evidence/public-recheck.json) 使用匿名下载后解压的原版 HTML。Edge 与 Chrome 各通过 15 项检查，重建的 HTML 与发行文件逐字节一致。ZIP 中附带的旧版测试脚本在点击曲线后立即读取滑块，可能赶在下一帧之前读到旧值。复验时请从本 PR 运行 `tests/browser.py`，把上面命令的 `$app` 指向解压后的 HTML。新版脚本等到时间标签和滑块同步再判断位置。软件、控制器与参数均未改变。
+
+如需精确重建 v1.0.0 压缩包，请使用 [发行提交](https://github.com/zhaozhongyu094-afk/Agent-External-Hub/tree/22322ee62c1aaa561d5d6d42507681ffd684fcc2/deliverables/FPV-PID-LAB-01) 或 ZIP 的 `source/lab`。清单中的源码哈希对应发行提交，PR 另含发布后的测试修订、说明和复验记录。
+
 重新打包时，先按 [SOURCES.md](SOURCES.md) 生成精简的 bf451 编译输入，运行 `node tools/build.mjs` 后用 `python tools/package.py ../bf451 build/release`。该命令的第一个参数必须是随包的精简目录或由构建脚本生成的同类目录，不能传完整 Git 仓。环境与归档工具版本不同可能改变压缩字节，应用 SHA-256 和各项内容校验可分别核对。
