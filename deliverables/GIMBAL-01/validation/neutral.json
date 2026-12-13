@@ -1,0 +1,865 @@
+{
+  "method": "OpenCASCADE BRep common; report solid volumes > 0.0001 mm3",
+  "items": 339,
+  "all_pairs": 57291,
+  "box_candidates": 828,
+  "invalid": [],
+  "overlaps_mm3": [],
+  "tools": [
+    {
+      "screw": "R_slide_bolt0",
+      "stage": "phone_off",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_device"
+      ]
+    },
+    {
+      "screw": "R_slide_bolt1",
+      "stage": "phone_off",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_device"
+      ]
+    },
+    {
+      "screw": "R_slide_bolt2",
+      "stage": "phone_off",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_device"
+      ]
+    },
+    {
+      "screw": "R_slide_bolt3",
+      "stage": "phone_off",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_device"
+      ]
+    },
+    {
+      "screw": "R_jaw00_bolt0",
+      "stage": "clamp",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "R_jaw00_bolt1",
+      "stage": "clamp",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "R_jaw01_bolt0",
+      "stage": "clamp",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "R_jaw01_bolt1",
+      "stage": "clamp",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "R_jaw10_bolt0",
+      "stage": "clamp",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "R_jaw10_bolt1",
+      "stage": "clamp",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "R_jaw11_bolt0",
+      "stage": "clamp",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "R_jaw11_bolt1",
+      "stage": "clamp",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "R_imu_bolt0",
+      "stage": "sensor_off",
+      "bit_envelope_mm": 1.99,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_fixed"
+      ]
+    },
+    {
+      "screw": "R_imu_bolt1",
+      "stage": "sensor_off",
+      "bit_envelope_mm": 1.99,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_fixed"
+      ]
+    },
+    {
+      "screw": "R_b_bolt0",
+      "stage": "cap_off",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_cap",
+        "R_encoder"
+      ]
+    },
+    {
+      "screw": "R_b_bolt1",
+      "stage": "cap_off",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_cap",
+        "R_encoder"
+      ]
+    },
+    {
+      "screw": "R_b_bolt2",
+      "stage": "cap_off",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_cap",
+        "R_encoder"
+      ]
+    },
+    {
+      "screw": "R_b_bolt3",
+      "stage": "cap_off",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_cap",
+        "R_encoder"
+      ]
+    },
+    {
+      "screw": "R_cap_bolt0",
+      "stage": "encoder",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "R_cap_bolt1",
+      "stage": "encoder",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "R_cap_bolt2",
+      "stage": "encoder",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "R_cap_bolt3",
+      "stage": "encoder",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "R_pcb_bolt0",
+      "stage": "cap_off",
+      "bit_envelope_mm": 1.758,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_fixed",
+        "R_stator",
+        "R_rotor",
+        "R_drive"
+      ]
+    },
+    {
+      "screw": "R_pcb_bolt1",
+      "stage": "cap_off",
+      "bit_envelope_mm": 1.758,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_fixed",
+        "R_stator",
+        "R_rotor",
+        "R_drive"
+      ]
+    },
+    {
+      "screw": "R_pcb_bolt2",
+      "stage": "cap_off",
+      "bit_envelope_mm": 1.758,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_fixed",
+        "R_stator",
+        "R_rotor",
+        "R_drive"
+      ]
+    },
+    {
+      "screw": "R_pcb_bolt3",
+      "stage": "cap_off",
+      "bit_envelope_mm": 1.758,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_fixed",
+        "R_stator",
+        "R_rotor",
+        "R_drive"
+      ]
+    },
+    {
+      "screw": "R_a_bolt0",
+      "stage": "before_adapter",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_device"
+      ]
+    },
+    {
+      "screw": "R_a_bolt1",
+      "stage": "before_adapter",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_tray",
+        "R_device"
+      ]
+    },
+    {
+      "screw": "R_a_bolt2",
+      "stage": "before_adapter",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_device"
+      ]
+    },
+    {
+      "screw": "R_a_bolt3",
+      "stage": "before_adapter",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_tray",
+        "R_device"
+      ]
+    },
+    {
+      "screw": "P_left_beam0",
+      "stage": "side",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "P_left_beam1",
+      "stage": "side",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "P_right_beam0",
+      "stage": "side",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "P_right_beam1",
+      "stage": "side",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "P_pitch_fix0",
+      "stage": "pitch_before_beam",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_fixed"
+      ]
+    },
+    {
+      "screw": "P_pitch_fix1",
+      "stage": "pitch_before_beam",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_fixed"
+      ]
+    },
+    {
+      "screw": "P_pitch_fix2",
+      "stage": "pitch_before_beam",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_end_pad3",
+        "R_tray",
+        "R_device"
+      ]
+    },
+    {
+      "screw": "P_pitch_fix3",
+      "stage": "pitch_before_beam",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_end_pad2",
+        "R_tray",
+        "R_device"
+      ]
+    },
+    {
+      "screw": "P_axle",
+      "stage": "axle_before_phone",
+      "bit_envelope_mm": 4.89,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "P_b_bolt0",
+      "stage": "cap_off",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "P_cap",
+        "P_encoder"
+      ]
+    },
+    {
+      "screw": "P_b_bolt1",
+      "stage": "cap_off",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "P_cap",
+        "P_encoder"
+      ]
+    },
+    {
+      "screw": "P_b_bolt2",
+      "stage": "cap_off",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "P_cap",
+        "P_encoder"
+      ]
+    },
+    {
+      "screw": "P_b_bolt3",
+      "stage": "cap_off",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "P_cap",
+        "P_encoder"
+      ]
+    },
+    {
+      "screw": "P_cap_bolt0",
+      "stage": "encoder",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "P_cap_bolt1",
+      "stage": "encoder",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "P_cap_bolt2",
+      "stage": "encoder",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "P_cap_bolt3",
+      "stage": "encoder",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "P_pcb_bolt0",
+      "stage": "cap_off",
+      "bit_envelope_mm": 1.758,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "P_fixed",
+        "P_stator",
+        "P_rotor",
+        "P_drive"
+      ]
+    },
+    {
+      "screw": "P_pcb_bolt1",
+      "stage": "cap_off",
+      "bit_envelope_mm": 1.758,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "P_fixed",
+        "P_stator",
+        "P_rotor",
+        "P_drive"
+      ]
+    },
+    {
+      "screw": "P_pcb_bolt2",
+      "stage": "cap_off",
+      "bit_envelope_mm": 1.758,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "P_fixed",
+        "P_stator",
+        "P_rotor",
+        "P_drive"
+      ]
+    },
+    {
+      "screw": "P_pcb_bolt3",
+      "stage": "cap_off",
+      "bit_envelope_mm": 1.758,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "P_fixed",
+        "P_stator",
+        "P_rotor",
+        "P_drive"
+      ]
+    },
+    {
+      "screw": "P_a_bolt0",
+      "stage": "before_adapter",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "R_tray"
+      ]
+    },
+    {
+      "screw": "P_a_bolt1",
+      "stage": "before_adapter",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "P_right"
+      ]
+    },
+    {
+      "screw": "P_a_bolt2",
+      "stage": "before_adapter",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "P_a_bolt3",
+      "stage": "before_adapter",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "P_right"
+      ]
+    },
+    {
+      "screw": "Y_bearing_bolt0",
+      "stage": "outer",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_bearing_bolt1",
+      "stage": "outer",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_main_bolt0",
+      "stage": "outer",
+      "bit_envelope_mm": 1.99,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_main_bolt1",
+      "stage": "outer",
+      "bit_envelope_mm": 1.99,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_main_bolt2",
+      "stage": "outer",
+      "bit_envelope_mm": 1.99,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_main_bolt3",
+      "stage": "outer",
+      "bit_envelope_mm": 1.99,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_yaw_fix0",
+      "stage": "deck",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_yaw_fix1",
+      "stage": "deck",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_yaw_fix2",
+      "stage": "deck",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_yaw_fix3",
+      "stage": "deck",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_foot_b0_0",
+      "stage": "foot",
+      "bit_envelope_mm": 3.15,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_foot_b0_1",
+      "stage": "foot",
+      "bit_envelope_mm": 3.15,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_slide_b0_00",
+      "stage": "deck",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_slide_b0_01",
+      "stage": "deck",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_slide_b0_10",
+      "stage": "deck",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_slide_b0_11",
+      "stage": "deck",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_foot_b1_0",
+      "stage": "foot",
+      "bit_envelope_mm": 3.15,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_foot_b1_1",
+      "stage": "foot",
+      "bit_envelope_mm": 3.15,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_slide_b1_00",
+      "stage": "deck",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_slide_b1_01",
+      "stage": "deck",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_slide_b1_10",
+      "stage": "deck",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_slide_b1_11",
+      "stage": "deck",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_b_bolt0",
+      "stage": "cap_off",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "Y_cap",
+        "Y_encoder"
+      ]
+    },
+    {
+      "screw": "Y_b_bolt1",
+      "stage": "cap_off",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "Y_cap",
+        "Y_encoder"
+      ]
+    },
+    {
+      "screw": "Y_b_bolt2",
+      "stage": "cap_off",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "Y_cap",
+        "Y_encoder"
+      ]
+    },
+    {
+      "screw": "Y_b_bolt3",
+      "stage": "cap_off",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "Y_cap",
+        "Y_encoder"
+      ]
+    },
+    {
+      "screw": "Y_cap_bolt0",
+      "stage": "encoder",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "H_grip"
+      ]
+    },
+    {
+      "screw": "Y_cap_bolt1",
+      "stage": "encoder",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "H_grip"
+      ]
+    },
+    {
+      "screw": "Y_cap_bolt2",
+      "stage": "encoder",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "H_grip"
+      ]
+    },
+    {
+      "screw": "Y_cap_bolt3",
+      "stage": "encoder",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "H_grip"
+      ]
+    },
+    {
+      "screw": "Y_pcb_bolt0",
+      "stage": "cap_off",
+      "bit_envelope_mm": 1.758,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "Y_fixed",
+        "Y_stator",
+        "Y_rotor",
+        "Y_drive"
+      ]
+    },
+    {
+      "screw": "Y_pcb_bolt1",
+      "stage": "cap_off",
+      "bit_envelope_mm": 1.758,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "Y_fixed",
+        "Y_stator",
+        "Y_rotor",
+        "Y_drive"
+      ]
+    },
+    {
+      "screw": "Y_pcb_bolt2",
+      "stage": "cap_off",
+      "bit_envelope_mm": 1.758,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "Y_fixed",
+        "Y_stator",
+        "Y_rotor",
+        "Y_drive"
+      ]
+    },
+    {
+      "screw": "Y_pcb_bolt3",
+      "stage": "cap_off",
+      "bit_envelope_mm": 1.758,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "Y_fixed",
+        "Y_stator",
+        "Y_rotor",
+        "Y_drive"
+      ]
+    },
+    {
+      "screw": "Y_a_bolt0",
+      "stage": "before_adapter",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "Y_deck"
+      ]
+    },
+    {
+      "screw": "Y_a_bolt1",
+      "stage": "before_adapter",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "Y_a_bolt2",
+      "stage": "before_adapter",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": [
+        "Y_deck"
+      ]
+    },
+    {
+      "screw": "Y_a_bolt3",
+      "stage": "before_adapter",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "H_neck0",
+      "stage": "neck",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "H_neck1",
+      "stage": "neck",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "H_neck2",
+      "stage": "neck",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "H_neck3",
+      "stage": "neck",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "H_floor_b0",
+      "stage": "floor",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "H_floor_b1",
+      "stage": "floor",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "H_floor_b2",
+      "stage": "floor",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    },
+    {
+      "screw": "H_floor_b3",
+      "stage": "floor",
+      "bit_envelope_mm": 2.57,
+      "reach_mm": 38,
+      "remove_or_fit_later": []
+    }
+  ]
+}

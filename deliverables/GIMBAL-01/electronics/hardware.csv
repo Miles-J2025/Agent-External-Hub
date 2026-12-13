@@ -1,0 +1,29 @@
+item,qty,where
+M2 非磁垫 0.40,12,P_shim0 P_shim1 P_shim2 P_shim3 R_shim0 R_shim1 R_shim2 R_shim3 Y_shim0 Y_shim1 Y_shim2 Y_shim3
+M2.5 尼龙隔柱 10,4,Y_main_post0 Y_main_post1 Y_main_post2 Y_main_post3
+M2.5 尼龙隔柱 7.5,2,R_imu_post0 R_imu_post1
+M2.5×12 圆头内六角,2,R_imu_bolt0 R_imu_bolt1
+M2.5×14 圆头内六角,4,Y_main_bolt0 Y_main_bolt1 Y_main_bolt2 Y_main_bolt3
+M2.5×4 热熔嵌件,6,R_imu_nut0 R_imu_nut1 Y_main_nut0 Y_main_nut1 Y_main_nut2 Y_main_nut3
+M2×3 热熔嵌件,12,P_pcb_nut0 P_pcb_nut1 P_pcb_nut2 P_pcb_nut3 R_pcb_nut0 R_pcb_nut1 R_pcb_nut2 R_pcb_nut3 Y_pcb_nut0 Y_pcb_nut1 Y_pcb_nut2 Y_pcb_nut3
+M2×5 圆头内六角,12,P_pcb_bolt0 P_pcb_bolt1 P_pcb_bolt2 P_pcb_bolt3 R_pcb_bolt0 R_pcb_bolt1 R_pcb_bolt2 R_pcb_bolt3 Y_pcb_bolt0 Y_pcb_bolt1 Y_pcb_bolt2 Y_pcb_bolt3
+M3 加大垫 Ø8×0.5,24,P_left_ws0 P_left_ws1 P_pitch_ws0 P_pitch_ws1 P_pitch_ws2 P_pitch_ws3 P_right_ws0 P_right_ws1 R_slide_washer0 R_slide_washer1 R_slide_washer2 R_slide_washer3 Y_slide_w0_00 Y_slide_w0_01 Y_slide_w0_10 Y_slide_w0_11 Y_slide_w1_00 Y_slide_w1_01 Y_slide_w1_10 Y_slide_w1_11 Y_yaw_ws0 Y_yaw_ws1 Y_yaw_ws2 Y_yaw_ws3
+M3 垫 Ø7×0.5,12,H_floor_ws0 H_floor_ws1 H_floor_ws2 H_floor_ws3 R_jaw00_washer0 R_jaw00_washer1 R_jaw01_washer0 R_jaw01_washer1 R_jaw10_washer0 R_jaw10_washer1 R_jaw11_washer0 R_jaw11_washer1
+M3 垫 Ø8×1,6,H_neck_ws0 H_neck_ws1 H_neck_ws2 H_neck_ws3 Y_bearing_ws0 Y_bearing_ws1
+M3×12 圆头内六角,16,P_left_beam0 P_left_beam1 P_pitch_fix0 P_pitch_fix1 P_pitch_fix2 P_pitch_fix3 P_right_beam0 P_right_beam1 R_slide_bolt0 R_slide_bolt1 R_slide_bolt2 R_slide_bolt3 Y_yaw_fix0 Y_yaw_fix1 Y_yaw_fix2 Y_yaw_fix3
+M3×16 圆头内六角,20,P_cap_bolt0 P_cap_bolt1 P_cap_bolt2 P_cap_bolt3 R_cap_bolt0 R_cap_bolt1 R_cap_bolt2 R_cap_bolt3 Y_cap_bolt0 Y_cap_bolt1 Y_cap_bolt2 Y_cap_bolt3 Y_slide_b0_00 Y_slide_b0_01 Y_slide_b0_10 Y_slide_b0_11 Y_slide_b1_00 Y_slide_b1_01 Y_slide_b1_10 Y_slide_b1_11
+M3×28 圆头内六角,4,H_neck0 H_neck1 H_neck2 H_neck3
+M3×4 热熔嵌件,54,H_floor_nut0 H_floor_nut1 H_floor_nut2 H_floor_nut3 H_neck_nut0 H_neck_nut1 H_neck_nut2 H_neck_nut3 P_a_nut0 P_a_nut1 P_a_nut2 P_a_nut3 P_cap_nut0 P_cap_nut1 P_cap_nut2 P_cap_nut3 P_side_nut-1_0 P_side_nut-1_1 P_side_nut1_0 P_side_nut1_1 R_a_nut0 R_a_nut1 R_a_nut2 R_a_nut3 R_cap_nut0 R_cap_nut1 R_cap_nut2 R_cap_nut3 R_jaw00_nut0 R_jaw00_nut1 R_jaw01_nut0 R_jaw01_nut1 R_jaw10_nut0 R_jaw10_nut1 R_jaw11_nut0 R_jaw11_nut1 Y_a_nut0 Y_a_nut1 Y_a_nut2 Y_a_nut3 Y_bearing_nut0 Y_bearing_nut1 Y_cap_nut0 Y_cap_nut1 Y_cap_nut2 Y_cap_nut3 Y_slide_nut0_00 Y_slide_nut0_01 Y_slide_nut0_10 Y_slide_nut0_11 Y_slide_nut1_00 Y_slide_nut1_01 Y_slide_nut1_10 Y_slide_nut1_11
+M3×8 圆头内六角,26,H_floor_b0 H_floor_b1 H_floor_b2 H_floor_b3 P_b_bolt0 P_b_bolt1 P_b_bolt2 P_b_bolt3 R_b_bolt0 R_b_bolt1 R_b_bolt2 R_b_bolt3 R_jaw00_bolt0 R_jaw00_bolt1 R_jaw01_bolt0 R_jaw01_bolt1 R_jaw10_bolt0 R_jaw10_bolt1 R_jaw11_bolt0 R_jaw11_bolt1 Y_b_bolt0 Y_b_bolt1 Y_b_bolt2 Y_b_bolt3 Y_bearing_bolt0 Y_bearing_bolt1
+M3×8 沉头内六角,12,P_a_bolt0 P_a_bolt1 P_a_bolt2 P_a_bolt3 R_a_bolt0 R_a_bolt1 R_a_bolt2 R_a_bolt3 Y_a_bolt0 Y_a_bolt1 Y_a_bolt2 Y_a_bolt3
+M4 垫 Ø9×0.8,4,Y_foot_w0_0 Y_foot_w0_1 Y_foot_w1_0 Y_foot_w1_1
+M4×18 圆头内六角,4,Y_foot_b0_0 Y_foot_b0_1 Y_foot_b1_0 Y_foot_b1_1
+M4×6 热熔嵌件,4,Y_left_foot_nut0 Y_left_foot_nut1 Y_right_foot_nut0 Y_right_foot_nut1
+M5 内圈隔套 Ø7×5,2,P_axle_s0 P_axle_s1
+M5 垫 Ø10×1,1,P_axle_w2
+M5 大垫 Ø15×1,2,P_axle_w0 P_axle_w1
+M5 防松螺母,1,P_axle_nut
+M5×35 圆柱头内六角,1,P_axle
+径向两极磁钢,3,P_magnet R_magnet Y_magnet
+铝隔柱 Ø8×18,4,H_neck_post0 H_neck_post1 H_neck_post2 H_neck_post3
+黄铜杆 Ø4×35.30,3,P_rod R_rod Y_rod

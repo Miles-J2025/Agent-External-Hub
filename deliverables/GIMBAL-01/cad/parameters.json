@@ -55,6 +55,27 @@
     "magnet_h": 2.5,
     "air_gap": 1.5
   },
+  "mechanism": {
+    "rod_d": 4.0,
+    "flange_d": 66,
+    "stop_radius": 28.5,
+    "stop_d": 7.5,
+    "hard_deg": {"R": 30, "P": 38, "Y": 100},
+    "soft_deg": {"R": 24, "P": 31, "Y": 85},
+    "bridge_half": 106,
+    "pivot_height": 126,
+    "pad_front": 4,
+    "pad_lip": 1,
+    "pad_edge": 1,
+    "jaw_centres": [-63,60],
+    "roll_x": 1.75,
+    "roll_z": 0,
+    "pitch_y": 1.2,
+    "pitch_z": 0.20,
+    "yaw_x": 14,
+    "yaw_y": 0.1
+  },
+  "pack": {"width":30,"thickness":23,"height":60,"mass_g":80,"capacity_Ah":0.85},
   "print": {
     "hole_series": [
       3.2,

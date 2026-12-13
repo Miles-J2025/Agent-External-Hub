@@ -1,0 +1,1082 @@
+{
+  "task": "GIMBAL-01",
+  "version": "G01-R1",
+  "tag": "GIMBAL-01-r1",
+  "issue": "https://github.com/Miles-J2025/Agent-External-Hub/issues/3",
+  "source": "https://github.com/zhaozhongyu094-afk/Agent-External-Hub/tree/GIMBAL-01-r1/deliverables/GIMBAL-01",
+  "release": "https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/tag/GIMBAL-01-r1",
+  "units": "mm, g, degrees",
+  "license": "LicenseRef-GIMBAL-01-Project",
+  "terms": "LICENSE.md",
+  "references": [
+    "https://basecamelectronics.com/can_imu/",
+    "https://basecamelectronics.com/downloads/32bit/",
+    "https://basecamelectronics.com/simplebgc32ext/",
+    "https://brushlessgimbal.ca/BRUSHLESS-GIMBAL-PTZ/Gimbal-Brushless-Motor/IPower-GBM4108H-120T-I-FLIGHT-Gimbal-Motor-Hollow-Shaf",
+    "https://community.robotshop.com/forum/t/ipower-gbm4108h-120t-gimbal-motor/29373",
+    "https://datasheet.datasheetarchive.com/originals/dk/DKDS-7/120560.pdf#page=5",
+    "https://datasheet.datasheetarchive.com/originals/dk/DKDS-7/120560.pdf#page=6",
+    "https://docs.platformio.org/en/latest/boards/espressif32/esp32dev.html",
+    "https://docs.simplefoc.com/foc_current_torque_mode",
+    "https://docs.simplefoc.com/mini_v11_connect_hardware",
+    "https://docs.simplefoc.com/simplefocmini",
+    "https://documents.klium.nl/0c4b4108-3bb7-48a0-99f5-ff56011d7019/en/technical-data-sheet-skf-625-2z-625--2z-en.pdf",
+    "https://genstattu.com/content/instock/Lipo-Manual.pdf",
+    "https://github.com/Miles-J2025/Agent-External-Hub/issues/3",
+    "https://github.com/Miles-J2025/Agent-External-Hub/issues/3#issuecomment-7657169544",
+    "https://github.com/basecamelectronics/sbgc32-serial-api",
+    "https://github.com/jpmalkiewicz/brushless-gimbal-brugi-code",
+    "https://github.com/olliw42/storm32bgc",
+    "https://github.com/simplefoc/Arduino-FOC",
+    "https://prusament.com/wp-content/uploads/2022/10/PETG_Prusament_TDS_2021_10_EN.pdf",
+    "https://prusament.com/wp-content/uploads/2022/10/PETG_Prusament_TDS_2021_10_EN.pdf#page=2",
+    "https://shop.iflight.com/index.php?product_id=217&route=product%2Fproduct",
+    "https://shop.iflight.com/index.php?product_id=276&route=product%2Fproduct",
+    "https://shop.iflight.com/ipower-motor-gm4108h-120t-gimbal-motor-with-as5048a-encoder-pro243",
+    "https://www.basecamelectronics.com/files/CAN_IMU/CAN_IMU_revC_3D.zip",
+    "https://www.basecamelectronics.com/files/Encoders/AS5048_DS000298_3-00.pdf",
+    "https://www.basecamelectronics.com/files/Encoders/AS5048_DS000298_3-00.pdf#page=31",
+    "https://www.basecamelectronics.com/files/Extended/SBGC_Extended_1_10_3D_models.zip",
+    "https://www.basecamelectronics.com/files/SBGC_CAN_Modular_System_Connection_Diagram.pdf",
+    "https://www.basecamelectronics.com/files/SimpleBGC_2_6_Serial_Protocol_Specification.pdf",
+    "https://www.basecamelectronics.com/files/SimpleBGC_32bit_Encoders.pdf",
+    "https://www.basecamelectronics.com/files/SimpleBGC_32bit_Encoders.pdf#page=10",
+    "https://www.basecamelectronics.com/files/v3/SimpleBGC_32bit_manual_eng.pdf#page=18",
+    "https://www.basecamelectronics.com/media/Extended/Ext_1.10.1_legendB1.jpg",
+    "https://www.basecamelectronics.com/media/Extended/Ext_1.10.1_legendT1.jpg",
+    "https://www.electronicsdatasheets.com/parts/ams-ag/AS5048A-TS_EK_AB",
+    "https://www.genstattu.com/tattu-850mah-11-1v-75c-3s1p-lipo-battery-pack-with-xt30-plug.html",
+    "https://www.simplefoc.com/shop",
+    "https://www.technomotor.com/En_Pr_d_gci_112_id_126.html",
+    "https://www.technomotor.com/En_Pr_d_gci_112_id_136.html",
+    "https://www.technomotor.com/Pr_d_gci_112_id_126.html",
+    "https://www.technomotor.com/SdwlUploads/Ed/image/20240719/1721372911540553.png",
+    "https://www.technomotor.com/SdwlUploads/Ed/image/20240807/1723020478178922.png",
+    "https://www.ti.com/product/DRV8313",
+    "https://www.ti.com/product/SN74LVC1G08",
+    "https://www.tme.eu/Document/6121235c98c429bdda435f61fcd1e5df/SKF625-2Z.pdf",
+    "https://www.vivo.com.cn/vivo/3D/x100spro",
+    "https://www.vivo.com.cn/vivo/param/x100spro"
+  ],
+  "scope": "All tracked files in this task except manifest.json itself. SHA256 over published raw bytes. No third-party input assets.",
+  "verification": "validation/README.md",
+  "evidence": "Software only; printing, power, fit, temperatures and maintainer acceptance not verified.",
+  "dependencies": {
+    "python": "3.13.9",
+    "cad": [
+      "cadquery==2.8.0",
+      "cadquery-ocp==7.9.3.1.1",
+      "trimesh==5.2.5",
+      "numpy==2.5.5",
+      "scipy==1.18.1",
+      "rtree==1.4.1",
+      "python-fcl==0.7.0.11",
+      "pillow==13.0.0",
+      "vtk==9.6.2"
+    ],
+    "slicer": "PrusaSlicer 2.9.8",
+    "firmware": [
+      "platformio==6.1.19",
+      "intelhex==2.3.0",
+      "pyserial==3.5",
+      "espressif32@7.0.1",
+      "Arduino-ESP32 2.0.17",
+      "askuric/Simple FOC@2.3.3"
+    ],
+    "optional": [
+      "Blender 5.2.4 LTS",
+      "playwright==1.66.0",
+      "Chromium 159",
+      "Zig 0.13.0",
+      "Windows Tk 8.6"
+    ]
+  },
+  "commands": [
+    "python verify.py --downloads DOWNLOAD_DIRECTORY",
+    "python -m pip install -r cad/requirements.txt -r electronics/build-requirements.txt",
+    "python cad/gauges.py",
+    "python reproduce.py --slicer prusa-slicer --variants --firmware",
+    "python pack.py",
+    "python validation/review.py",
+    "python validation/review.py --part P01_bridge",
+    "python validation/webtest.py --chromium CHROMIUM_EXECUTABLE",
+    "blender -b --factory-startup -t 2 --python-exit-code 2 -P assembly/render.py -- assembly exploded motor rear"
+  ],
+  "assets": [
+    {
+      "path": "GIMBAL-01-print.zip",
+      "bytes": 1067478,
+      "sha256": "4bc20e3df1f29a4d142b11bb1c3b459e3d8550a016cac719140ab57b73c9d5f8",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "pack.py",
+      "url": "https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/GIMBAL-01-r1/GIMBAL-01-print.zip"
+    },
+    {
+      "path": "GIMBAL-01.step",
+      "bytes": 10956387,
+      "sha256": "dd7d3a2f3387d6ae637e4af3077567df5c1817118d90e8dc5495d4b04104ff51",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py",
+      "url": "https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/GIMBAL-01-r1/GIMBAL-01.step"
+    },
+    {
+      "path": "GIMBAL-01-viewer.html",
+      "bytes": 3520536,
+      "sha256": "6579476e02bd7132e5b082115dc6dc074ddd4f78bf70ed0269b522d946c59166",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "assembly/viewer.py",
+      "url": "https://github.com/zhaozhongyu094-afk/Agent-External-Hub/releases/download/GIMBAL-01-r1/GIMBAL-01-viewer.html"
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 68,
+      "sha256": "c09372f8548ff55407930c409e7b2814958731ab8ac2493af49e1ed8e490042b",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 75,
+      "sha256": "c0b6dec039dbb440dbbd2b6eba5ea6a66f97944207ec546982e8e3818215cee2",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 1069,
+      "sha256": "5a4b0f36a47107d6268de87b524ec580f162626ca42ebd56bcc7f94a2f0c6fc3",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4856,
+      "sha256": "8b846339e169a417ce50d841f3979cb4ef0f09d3bc7e2167f23a44961db2780d",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "assembly/motion.py",
+      "bytes": 4102,
+      "sha256": "6f82a704bf05c2b71c8098275a8550c7ccc90f7e0c3cc08550d1fc815e102787",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "assembly/render.py",
+      "bytes": 8189,
+      "sha256": "277ee104f1231770ec0860100348e0a0e1e2b25bb06d82f4cc484e158447c536",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "assembly/view.html",
+      "bytes": 11605,
+      "sha256": "22a62a3c8387226356d80c99ba04737cf5eae762e049848a63356634fb012f24",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "assembly/viewer.py",
+      "bytes": 2027,
+      "sha256": "34cae92955906afede0a15bc28e6bd262ef94fc4dde0f399431d7809220295ba",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "assembly/分组爆炸.png",
+      "bytes": 484642,
+      "sha256": "0d1714bd9187c00d99b841ff7534744c5331e79e02609c45516f4955c12ba193",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "assembly/render.py / Blender"
+    },
+    {
+      "path": "assembly/总装.png",
+      "bytes": 583368,
+      "sha256": "690ce5041e4fbd757b574070910667c627209b72de852d8a8ff31d06d8873ba2",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "assembly/render.py / Blender"
+    },
+    {
+      "path": "assembly/背面走线.png",
+      "bytes": 569855,
+      "sha256": "dc8453f738901dc49473a264d4d06b744cc5d9813eeaf3d46ec3e6b6ee46a294",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "assembly/render.py / Blender"
+    },
+    {
+      "path": "assembly/装配与调平.md",
+      "bytes": 12436,
+      "sha256": "bac9b703a5ceba6f36d8c207214def58c86411153f41dc5a3f1561edd18bdb88",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "assembly/轴端爆炸.png",
+      "bytes": 291553,
+      "sha256": "c4aeceeff79ae9d91a2d4d5d75e789022badfa88374e5ec56f361527f89ca21f",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "assembly/render.py / Blender"
+    },
+    {
+      "path": "assembly/运动范围.svg",
+      "bytes": 23327,
+      "sha256": "ecd6f1dd5d4a281b33811a3a061ae18b68fe9ef6ca3ae222c3949eda01bbd8da",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "assembly/motion.py"
+    },
+    {
+      "path": "cad/README.md",
+      "bytes": 3895,
+      "sha256": "a6687396a24cb691aa6af6b9787577edb2b6049b4027ac5da596301f0cafb96c",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "cad/build.py",
+      "bytes": 5596,
+      "sha256": "cf7e52aed5eb7c99cea79e59bbfe9680ef46fd91e3ddcb37eea07c2133626639",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "cad/check.py",
+      "bytes": 2395,
+      "sha256": "96398bd7105902a4eb700d0b2f40fea2fbbda1b377c5c2587c8181139e556508",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "cad/clips.py",
+      "bytes": 1395,
+      "sha256": "88377305ba169d0f78798ae60e9e8e00ab5072f1e2970dc5fea23c2df2cad041",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "cad/cradle.py",
+      "bytes": 4652,
+      "sha256": "b6d2c1849914038197a0d556b39b4bff619c2e9a46e05fcddd5806ae97c980f4",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "cad/gauges.py",
+      "bytes": 3073,
+      "sha256": "1dde975a4d003d7cd5b0d67248c596ea5ab9f6e706b403c622d9f6afc1900ffb",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "cad/handle.py",
+      "bytes": 3466,
+      "sha256": "430a8182629d459fca2f33ec4b4eb20259231ef843dac8d26080c45b4084efd0",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "cad/joints.py",
+      "bytes": 5766,
+      "sha256": "8e7c352645757918eb2fedac3f478973f2392a720cd9df452c69b03d9b25b46f",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "cad/kernel.py",
+      "bytes": 7051,
+      "sha256": "077413d1322fa7c69dfce64672dfbbfe71dd92b7a7a2aab7a92892c7e9443c9f",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "cad/loom.py",
+      "bytes": 1801,
+      "sha256": "cd39a82fa145c8c2a56ede20e3cb8711c375b92b3fcc4e09e47baa4de5d4aa9d",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "cad/model.py",
+      "bytes": 791,
+      "sha256": "3a11621c5866157a0c95c70d86dfe458c468c580757ff34d5eeaab42195fb936",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "cad/parameters.json",
+      "bytes": 1859,
+      "sha256": "6cfc041c883fec6124771f790cf7093ff05335dfd33b77af736136c544d0e163",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "cad/requirements.txt",
+      "bytes": 142,
+      "sha256": "d7d44e9c9c5ebe2e9f8736c8e634f95ced0885ee5b126baecf35cc2d489a0445",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "cad/routes.py",
+      "bytes": 4556,
+      "sha256": "a316e98702f6f4c0144b7c603a10e8a0d6273e6272aa6a506291b42739c4d55e",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "cad/yoke.py",
+      "bytes": 7989,
+      "sha256": "7dda5f1d98faa147a62197180728b9c406ddbce591dfb5450b713a1a9d79df9c",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "electronics/BOM.csv",
+      "bytes": 5175,
+      "sha256": "a19e5f237f3c621d38c658a7fba8c52f4bd1744149de7b93260a550eb54f2fd0",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "electronics/README.md",
+      "bytes": 9108,
+      "sha256": "6c8245775f8f78c204d593c346c8b40d1f01abc7150b20a062656142e59740c4",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "electronics/bench/platformio.ini",
+      "bytes": 267,
+      "sha256": "46287f33cb3e51cbc937263d32a76698ee198f5c7e8d128f17c1544828276624",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "electronics/bench/src/main.cpp",
+      "bytes": 5879,
+      "sha256": "b78d280f5d26ac1ca3769a035997aca7a25c52f8962c4520b4b30b6e9d58c773",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "electronics/build-requirements.txt",
+      "bytes": 49,
+      "sha256": "d6dce1322a2840af791df5041ab34be08abd834aa799e45808cf279408514ddd",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "electronics/diagnose.py",
+      "bytes": 3546,
+      "sha256": "110865c8e72d24b79e3259c86b22b10cce0dc76124e625fcad2799bad3c44bdd",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "electronics/hardware.csv",
+      "bytes": 3717,
+      "sha256": "114e9dfea465e7971195c1bd5b0c5a78de8e5fcb99571879473995bf0719e335",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py + validation/fit.py"
+    },
+    {
+      "path": "electronics/wiring.svg",
+      "bytes": 7527,
+      "sha256": "c989dc1344fd1a45d6f634d1db844a6c9c492bfed34eedebb1e5a52d3ad6d449",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "electronics/台架与停机.md",
+      "bytes": 8387,
+      "sha256": "fd26c078e7e5d6d76b1924322c3eafe82924ad9cf03b98c7047a584ad69a07fa",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "pack.py",
+      "bytes": 2330,
+      "sha256": "052de5020021817f9817a22a518fa4eea79de56c179ee52b16ba321bb338885a",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "print/README.md",
+      "bytes": 4827,
+      "sha256": "79015d3f06d9e1853f8e145eda3efe0982bb31ca65d81f398306ce225f5bde6c",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "print/fit.ini",
+      "bytes": 684,
+      "sha256": "15cdd3d844df4ae30f337ff05e17fbe28a44d52beefe1327333eeb267a6a8966",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "print/parts.csv",
+      "bytes": 2049,
+      "sha256": "d22d98e637d6278386dd243562da261cac241c610174703b04f17cbdc1a0fb8f",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py + validation/fit.py"
+    },
+    {
+      "path": "print/量规.md",
+      "bytes": 2944,
+      "sha256": "a570d76e0e93b453453f9fd1501c767e97a13b7cd69c0b06f19920678df4a007",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "reproduce.py",
+      "bytes": 1536,
+      "sha256": "72b97ddc9b19d41eaff6fbcd1c2c18a35b1393d727fb041f3f6283e4219fac62",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "research/参数与证据.md",
+      "bytes": 7332,
+      "sha256": "a165fe62c6f129ffde5a41d088affcaf6fd006ab2b238b184af7c513138c51a4",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "research/设计取舍.md",
+      "bytes": 4057,
+      "sha256": "c152c3849ca47140e4ef91cd52118bf6524abc32a81ad4f7aa3f245e303b17db",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "validation/README.md",
+      "bytes": 7452,
+      "sha256": "74c34bd8525f0646a92ba365e97c7ffa11bb3323a12890fde3c76e51c4418fc8",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "validation/fasteners.csv",
+      "bytes": 7774,
+      "sha256": "f3d685d37a58d869c5d173b7d0651fda311ba36f901ece6a89fd0ddc99eeb240",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "measured software output; see validation/README.md"
+    },
+    {
+      "path": "validation/fit.py",
+      "bytes": 5818,
+      "sha256": "3070a7f3d280f6416bd2d4d03cde8a82d7fbb970d43ee7b6b96aea7842325f45",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "validation/holes.csv",
+      "bytes": 807,
+      "sha256": "d3f5fcc0419de8ad40e5f84d41124163c05af7de2860bc33ae32cba84cf033be",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "measured software output; see validation/README.md"
+    },
+    {
+      "path": "validation/host/Arduino.h",
+      "bytes": 1159,
+      "sha256": "38fead23e673b51702b5e5a23dbe7f26227d53c96f99386127088f2ae3709e22",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "validation/host/SPI.h",
+      "bytes": 553,
+      "sha256": "5481cf8b10383310901946a8fab403ad047da83c0c25d748f106af7a23ca00e7",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "validation/host/SimpleFOC.h",
+      "bytes": 1315,
+      "sha256": "0d9004f2e9593524068f281097899a8080357c418f624f94fcbf23659ba0ee03",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "validation/host/test.cpp",
+      "bytes": 1689,
+      "sha256": "ce7a006079d7dbe880c008282839546331fe2b527bfc2abf06e142f974ec7be2",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "validation/loads.json",
+      "bytes": 6473,
+      "sha256": "2ed0e179e600ac7128bbe303dc0c5dc5ef8b36fa0d4c70cbdd31006644d3edd4",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "measured software output; see validation/README.md"
+    },
+    {
+      "path": "validation/loads.py",
+      "bytes": 10232,
+      "sha256": "a370df550078e92a862aab49223d1b8b200a005c1b3b4f10e0c18dc089dcdd96",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "validation/margins.json",
+      "bytes": 2296,
+      "sha256": "d5e04d70fa7e896a83784acb4ea8df3dc755e1fd21e2de59061ace4f4e834d57",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "measured software output; see validation/README.md"
+    },
+    {
+      "path": "validation/margins.py",
+      "bytes": 5098,
+      "sha256": "26c2f71926813b8db39316b44cfa464b6b5ea1b080ef8d8a84f1438125901e6f",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "validation/mass.csv",
+      "bytes": 31222,
+      "sha256": "59b98c020f2bf6b8e17f7d9ccc0c41d409035871257c5bc87ba7d87e0098bceb",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "measured software output; see validation/README.md"
+    },
+    {
+      "path": "validation/mesh.json",
+      "bytes": 4968,
+      "sha256": "b20d51717fdf6a03980cff8a2484d30dff16433b3fd4600babb47e977f01a928",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "measured software output; see validation/README.md"
+    },
+    {
+      "path": "validation/neutral.json",
+      "bytes": 18005,
+      "sha256": "a3388c4e625013f322ca91d8054ffb14b731a7344de305897c1cb4c4e7d467f2",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "measured software output; see validation/README.md"
+    },
+    {
+      "path": "validation/offline.log",
+      "bytes": 288,
+      "sha256": "9e11baaec005ae6c32a7457d4163e95fb7f25fe85df75b30456411cbb3a0c518",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "measured software output; see validation/README.md"
+    },
+    {
+      "path": "validation/platformio.log",
+      "bytes": 13836,
+      "sha256": "e3991181ff7a69f1b49a90a2e823daad1b034e871d7190f8a0b096303c7fbb8f",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "measured software output; see validation/README.md"
+    },
+    {
+      "path": "validation/review.py",
+      "bytes": 10252,
+      "sha256": "50d347e8f93995b6228528108a95dd38eae163d728eaba46e3a23baf629eaee4",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "validation/slice.csv",
+      "bytes": 2358,
+      "sha256": "b6fcc22b0b09a80d6e3f88bdae3e76221025066064c79973820a177eb8fcd42a",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "measured software output; see validation/README.md"
+    },
+    {
+      "path": "validation/slice.py",
+      "bytes": 4231,
+      "sha256": "2caf0789a0304a87843d728b86f250a4012613c2581bffb0c89d0ebcfcfc765c",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "validation/step.json",
+      "bytes": 439,
+      "sha256": "24dcaf28a0c83be638bd150334861e418230f06f5e06a4d9a405fad1a5f28530",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "measured software output; see validation/README.md"
+    },
+    {
+      "path": "validation/sweep.json",
+      "bytes": 13854,
+      "sha256": "2dd18d54806e861e5938b34715258864051484116943cb6afbe2c9b2b24e88f5",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "measured software output; see validation/README.md"
+    },
+    {
+      "path": "validation/sweep.py",
+      "bytes": 5981,
+      "sha256": "c839409105b4c908a76d34fca3d239326a2ad7f2e7931d78db88fb7287bf5f70",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "validation/trim.json",
+      "bytes": 1450,
+      "sha256": "1fb25e1a8573de5d0a1065320e1a822a716297e5908204759348c912e7829213",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "measured software output; see validation/README.md"
+    },
+    {
+      "path": "validation/trim.py",
+      "bytes": 4242,
+      "sha256": "2e3599616199f1392ee1f3981aab164a768c9329ffa76e16f39ca639e08971d0",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "validation/variants.json",
+      "bytes": 5922,
+      "sha256": "1f3b1515a175a27e02024433b8304c77e04a179dc15dca52f5eb37fb5fe0b147",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "measured software output; see validation/README.md"
+    },
+    {
+      "path": "validation/variants.py",
+      "bytes": 1672,
+      "sha256": "a0cb135576ad2be613d3cdb931036a5d408f43603cc5ab811c550dc40d83a2cd",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "validation/walls.json",
+      "bytes": 7573,
+      "sha256": "0a6f149188d054e051dd14e8b6f63233a2c15939f9e01d80f09447218a491087",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "measured software output; see validation/README.md"
+    },
+    {
+      "path": "validation/walls.py",
+      "bytes": 2543,
+      "sha256": "e276d3bff4db1da6534844a5c6cb5c00f595e128d43ba6c538676e364b0e0b97",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "validation/webtest.log",
+      "bytes": 197,
+      "sha256": "ff68b0aba1f517192788cf2886bb18146feea85c15d898c22c777d06674a1ecb",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "measured software output; see validation/README.md"
+    },
+    {
+      "path": "validation/webtest.py",
+      "bytes": 2572,
+      "sha256": "b013b300a6e7ec8542f06a22cacb890a061ed9993cd2fab20b5d5c671ca96abd",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "validation/wires.json",
+      "bytes": 4256,
+      "sha256": "207a9d7b62c5ff85513d4ecdee06fbdb1003eb1b210586d644d02e1768d4402a",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "measured software output; see validation/README.md"
+    },
+    {
+      "path": "validation/wires.py",
+      "bytes": 6099,
+      "sha256": "6cd4391b7d0efc1cd3a21d858cabe920495f10434c6f64d47772170841dab5b4",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "validation/切片复核.png",
+      "bytes": 45904,
+      "sha256": "74f3444ce7f59dc62d4c1d1c05acfdcfcfff1d2a3864bee8d64d3913b13ec0f5",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "review.py / PrintWindow"
+    },
+    {
+      "path": "validation/工程校核.md",
+      "bytes": 9678,
+      "sha256": "6264d4eb38d7c2608b7d89aa54b9ed7d3a94439ef102fe1627e388711770e47e",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "validation/行程复核.png",
+      "bytes": 49949,
+      "sha256": "3dd3a177a4fb057d3e5405aacdb5c6d51ed15f662ae7ff20e42c747bc9a274fb",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "review.py / PrintWindow"
+    },
+    {
+      "path": "validation/验收索引.md",
+      "bytes": 1965,
+      "sha256": "7a20bd8a84b2096b27d5aa18d795eb4800cf1c690fb0437becfd2287ec9bcdbf",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 1528,
+      "sha256": "2dbceacf88d276661f2b037419e56951f9c5fd4506a7c6dfe7e0f9c894a0d5f5",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "original"
+    }
+  ],
+  "print_archive": [
+    {
+      "path": "LICENSE.md",
+      "bytes": 1069,
+      "sha256": "5a4b0f36a47107d6268de87b524ec580f162626ca42ebd56bcc7f94a2f0c6fc3",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "pack.py"
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "bytes": 3205,
+      "sha256": "2df45ab4f9f665f7ba515861b5fb9a101a7c6983a4df2668eb7c6580b569edde",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "pack.py"
+    },
+    {
+      "path": "cad/parameters.json",
+      "bytes": 1859,
+      "sha256": "6cfc041c883fec6124771f790cf7093ff05335dfd33b77af736136c544d0e163",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "pack.py"
+    },
+    {
+      "path": "print/README.md",
+      "bytes": 4827,
+      "sha256": "79015d3f06d9e1853f8e145eda3efe0982bb31ca65d81f398306ce225f5bde6c",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "pack.py"
+    },
+    {
+      "path": "print/fit.ini",
+      "bytes": 684,
+      "sha256": "15cdd3d844df4ae30f337ff05e17fbe28a44d52beefe1327333eeb267a6a8966",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "pack.py"
+    },
+    {
+      "path": "print/mesh/gauges/G01_rotor.stl",
+      "bytes": 126484,
+      "sha256": "f35e566d842ddd60c4d369fbd2199e0c6e0df3d4d6da5e567973ad0781d12e85",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/gauges/G02_stator.stl",
+      "bytes": 134284,
+      "sha256": "7302f9fb955a07d431e2d5e686ec108c12a69992a0267cd8e8f21d12dffc8c45",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/gauges/G03_fits.stl",
+      "bytes": 177484,
+      "sha256": "46e4aa7776973a1ff56f1a2e617cca97f55372fa1074e05384845e93c53a38b7",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/gauges/G04_encoder.stl",
+      "bytes": 118684,
+      "sha256": "13840f05afd316beaa0d967a8fe52b0a19ec777f7a72eedd773118967068ca1b",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/measure_first/C01_tie.stl",
+      "bytes": 11084,
+      "sha256": "052aaecb74b2827415b5113138bc99588bcd2323ad56af81d4e879209e0bbfbc",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/measure_first/C02_flag.stl",
+      "bytes": 11884,
+      "sha256": "975b58294aa227ee2571a16c1c77b0046e1e1a21121cd04c0b43ff7a48671e9f",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/measure_first/D01_drive.stl",
+      "bytes": 332484,
+      "sha256": "99c37b36366e05858137d805936766c2dc14305043b960a4077da796147b7a0e",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/measure_first/D02_cap.stl",
+      "bytes": 274884,
+      "sha256": "f3cc746b723dac1ccd51b046897f456f7820f0b6492b668feba3f18120e4485c",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/measure_first/D03_cup.stl",
+      "bytes": 58284,
+      "sha256": "5441ff52a756c0a9e46ef4eb3a14d2b3850e57cc71e61c9391b2c0b35dc037bb",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/measure_first/H01_top.stl",
+      "bytes": 312884,
+      "sha256": "3e7ffe3e6966c48ffc30bbe97a8ca0f9fbe0b33a1cf873485871a84e110f5d5b",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/measure_first/H02_grip.stl",
+      "bytes": 356684,
+      "sha256": "506cdb390e149a0e856bfacd1ebd802d1aa75ddd7732f24052e9765efd11e1b6",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/measure_first/H03_door.stl",
+      "bytes": 99084,
+      "sha256": "d9256e559862aad3f70d67eb7e0bae0c7cdda26d2499f3f747c70da1013b1f2d",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/measure_first/P01_bridge.stl",
+      "bytes": 402284,
+      "sha256": "be8990d7b88c3bab6ca9da286f80c1a1335c5fa34895350b550e03112ef64833",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/measure_first/P02_driver.stl",
+      "bytes": 183884,
+      "sha256": "29910b58f92e34f7111bc525408dce24a1e2e5ed11db5f7078ed90c7edbf1dfa",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/measure_first/P03_idler.stl",
+      "bytes": 144284,
+      "sha256": "34fa58510bdae64970d14a237c33ea4c7b4aee4cf4ede364c7b72f92e558c592",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/measure_first/R01_tray.stl",
+      "bytes": 545084,
+      "sha256": "df9334cee353dde67637afdb68e9ebc2a77eea444ebab1b0817fa08c2cb0d6e5",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/measure_first/R02_hook.stl",
+      "bytes": 41884,
+      "sha256": "434b4c1e440a0da68a5b33db801537fe29cd460e2fa1181be50ea54de2f2f7c8",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/measure_first/Y01_right.stl",
+      "bytes": 332284,
+      "sha256": "9e0b49315b2dd1a60104250b54552ed0df79e5060965af014699192a50f96578",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/measure_first/Y02_left.stl",
+      "bytes": 268084,
+      "sha256": "81ae9a27c11ba9b387e13be974945c6d422d20faa52dd882841c233b1615ec84",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/measure_first/Y03_retainer.stl",
+      "bytes": 78084,
+      "sha256": "5fd42c3e092b504a69f97c9c43ca73526d5f2e6b301a18c1579b138a724c5a99",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/measure_first/Y04_deck.stl",
+      "bytes": 402884,
+      "sha256": "527e43c28ebd84564a7b5f1dc4c69a83d262a54c92f5a5a2fc59c5285b83f128",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/measure_first/Y05_L.stl",
+      "bytes": 162884,
+      "sha256": "43ceeb8799ce92f2dba79ec0c735b7eaaf9c8a1d9ffef60c94f9932e87c74e96",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/mesh/measure_first/Y06_R.stl",
+      "bytes": 162884,
+      "sha256": "b8af4b332c970b74add19903df1985ec0a25dedd31b4192de592328c39a73a70",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "cad/build.py"
+    },
+    {
+      "path": "print/parts.csv",
+      "bytes": 2049,
+      "sha256": "d22d98e637d6278386dd243562da261cac241c610174703b04f17cbdc1a0fb8f",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "pack.py"
+    },
+    {
+      "path": "print/量规.md",
+      "bytes": 2944,
+      "sha256": "a570d76e0e93b453453f9fd1501c767e97a13b7cd69c0b06f19920678df4a007",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "pack.py"
+    },
+    {
+      "path": "validation/mesh.json",
+      "bytes": 4968,
+      "sha256": "b20d51717fdf6a03980cff8a2484d30dff16433b3fd4600babb47e977f01a928",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "pack.py"
+    },
+    {
+      "path": "validation/slice.csv",
+      "bytes": 2358,
+      "sha256": "b6fcc22b0b09a80d6e3f88bdae3e76221025066064c79973820a177eb8fcd42a",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "pack.py"
+    },
+    {
+      "path": "validation/walls.json",
+      "bytes": 7573,
+      "sha256": "0a6f149188d054e051dd14e8b6f63233a2c15939f9e01d80f09447218a491087",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "pack.py"
+    },
+    {
+      "path": "请先读我.txt",
+      "bytes": 504,
+      "sha256": "36aa9042b253cc6db993a5e1b845159772fade5d60df84483234f6d91101e152",
+      "version": "G01-R1",
+      "license": "LicenseRef-GIMBAL-01-Project",
+      "origin": "pack.py"
+    }
+  ]
+}

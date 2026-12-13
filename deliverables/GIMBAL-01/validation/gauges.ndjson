@@ -1,4 +1,0 @@
-{"name": "G01_rotor", "size_mm": [45.918, 45.998, 2.4], "triangles": 2528, "volume_mm3": 3553.36, "volume_error_pct": 0.0673, "watertight": true, "bodies": 1}
-{"name": "G02_stator", "size_mm": [45.985, 45.998, 2.4], "triangles": 2684, "volume_mm3": 3544.81, "volume_error_pct": 0.0644, "watertight": true, "bodies": 1}
-{"name": "G03_fits", "size_mm": [46.0, 24.0, 6.0], "triangles": 3548, "volume_mm3": 5949.89, "volume_error_pct": 0.007, "watertight": true, "bodies": 1}
-{"name": "G04_encoder", "size_mm": [32.0, 34.0, 2.4], "triangles": 2372, "volume_mm3": 2403.35, "volume_error_pct": 0.0037, "watertight": true, "bodies": 1}
